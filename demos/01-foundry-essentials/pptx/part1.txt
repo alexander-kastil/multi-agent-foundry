@@ -1,0 +1,123 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Foundry essentials for agent developers
+### The project, model, SDK and tooling every later module builds on
+- **Project and model**: one Foundry project endpoint, model deployments and model router
+- **Code**: the Foundry SDK in Python and C#, and the Responses API with conversations and streaming
+- **Operations**: Foundry Toolkit, `azd ai`, the Foundry MCP server and the context you send with every call
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/00-01-foundry-essentials.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### From one project endpoint to the context of every call
+- Start with one **Foundry project** and its endpoint, then let **model router** pick the model per call
+- Reach both from code with the **Foundry SDK**, and in .NET through `IChatClient`
+- Carry a conversation with the **Responses API** and stream the answer
+- Operate the project from VS Code, `azd ai` and the **Foundry MCP server**
+- Decide what goes into every call with **context engineering**: measure, trim, compact and cache
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The project endpoint
+### One URL names the resource and the project
+- **PROJECT_ENDPOINT** in `.env` is the only value that identifies your project in code
+- The host starts with the **Foundry resource** name; the last path segment is the **project**
+- `/openai/v1/` and `/openai/v1/responses` are **derived** from the same value
+- The Foundry SDK, the Responses API, agents, evaluations and the Foundry MCP server all start from it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/01-01-project-endpoint.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Control plane and data plane roles
+### Which Foundry role covers which actions
+- The **control plane** creates deployments and projects; the **data plane** builds agents, runs evaluations and uploads files
+- **Foundry User** at the project scope is all a day-to-day developer needs
+- **Foundry Account Owner** manages accounts, projects and models; **Foundry Owner** covers both planes
+- **Foundry Agent Consumer** is the narrower role for principals that only call agents
+- Scripts assign roles by **role definition ID**, which stayed the same through the rename
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/01-02-planes-and-roles.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# From sign-in to the first call
+### Credential, token, role assignment and project
+- **DefaultAzureCredential** uses your `az login` session locally and a managed identity in Azure
+- The access token's **audience** is `https://ai.azure.com`
+- A **role assignment** at the resource, resource group or subscription flows down to the project
+- The **first data plane call** prints `output   : ready` without any key
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/01-03-token-to-call.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# How model router serves a call
+### One deployment name in, the serving model in response.model
+- You call the router like any model: the **deployment name** goes into `model`
+- Model router **2025-11-18** reads each prompt and forwards it to the most suitable model in its pool
+- The pool spans OpenAI, Anthropic, xAI, DeepSeek, Meta and Fireworks; **Claude models** are deployed first
+- **Automatic failover** sends a request to the next most suitable model in the same routing mode
+- `response.model` names the model that served the call
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/02-01-router-request-flow.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Routing modes and a model subset
+### The four router deployments of the demo
+- **Balanced** is the default: within a small quality range of the best model, the most cost-effective one wins
+- **Quality** picks the highest-rated model and ignores cost
+- **Cost** accepts a larger quality band and picks the cheapest model in it
+- A **model subset** restricts the router to the listed models, which double as the fallback set
+- Mode and subset are **deployment settings**, set with a `routing` block
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/02-02-routing-modes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Project client and OpenAI-compatible client
+### Two clients from one endpoint and one credential
+- `AIProjectClient` takes the **project endpoint** and `DefaultAzureCredential` once
+- The **project client** handles deployments, connections, project properties and tracing
+- The **OpenAI-compatible client** handles the Responses API, conversations, agents, evaluations and model calls
+- You get it from the project client: `get_openai_client()` in Python, `GetProjectOpenAIClient()` in C#
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/03-01-two-clients.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The function calling loop
+### By hand in Python, as middleware in C#
+- The model returns a **function_call** item with a `call_id`
+- Your code runs the function, here `lookup_weather`
+- A second `responses.create` sends a **function_call_output** item with the same `call_id`
+- The answer comes from the data your function returned
+- In C#, **UseFunctionInvocation()** runs the same loop and `AIFunctionFactory.Create` turns a method into the tool
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/03-02-function-calling-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The .NET packages behind IChatClient
+### From application code down to the project endpoint
+- Application code depends only on **IChatClient** from Microsoft.Extensions.AI
+- The **adapter** `AsIChatClient` turns the Foundry Responses client into an `IChatClient`
+- **Azure.AI.Extensions.OpenAI** 2.0.0 provides the OpenAI-compatible clients, `Azure.AI.Projects` 2.0.1 the project client
+- The **10.4.1** adapter pair and Azure.AI.Extensions.OpenAI 2.0.0 both resolve `OpenAI` 2.9.1
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/03-03-ichatclient-stack.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

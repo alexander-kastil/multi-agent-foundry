@@ -10,11 +10,13 @@ media-source: nano-banana
 media-file: demos/05-orchestration/pptx/images/99-01-takeaways.jpg
 visual-prompt: >
   ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no
-  collage. Three software engineers, two women and a man in their late twenties to early thirties, stand
-  at a high light-oak table beside a large window in a bright modern team space after a successful run:
-  one woman turns her laptop so the others can see it, the man nods, and the second woman smiles with a
-  coffee cup in her hand. The three people are in the centre of the frame, green plants and daylight
-  behind them. The laptop screen stays blank of any text, and the cup and the table carry no text or logo.
+  collage. Two software engineers, a man in his early thirties and a woman in her late twenties in modern
+  work-casual clothes, sit side by side on a pale mint upholstered booth bench at a light-oak table in a
+  bright booth by a window on the engineering floor and check a migrated workflow against the original
+  before the old one is retired: two open laptops stand next to each other in front of them, both screens
+  show the same softly blurred column of three short pastel rows, each row ending in a matching mint or
+  light blue dot, and she points from a row on her screen to the same row on his while he nods. Both people
+  are in the centre of the frame, faces and hands fully visible, green plants and daylight behind them.
   Modern, light, bright and friendly: high-key natural daylight, white and light-oak contemporary
   interior, soft pastel accents in light blue, mint and lavender, green plants, 2020s design. Screens show
   only soft blurred shapes and colours, never readable UI. 2:3 portrait, people centered in the frame,
@@ -24,8 +26,8 @@ order: 19
 source: demos/05-orchestration/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "What to take into the hosting module". Content card: five
-  short bullets on the left on plain white, the provided photograph of three engineers at a high table in
-  a bright team space as a side accent on the right, no text over the photo. Use exactly the one image
+  short bullets on the left on plain white, the provided photograph of two engineers comparing the same
+  results on two laptops in a bright booth as a side accent on the right, no text over the photo. Use exactly the one image
   given for this card; do not generate or add any other images, icons or logos.
 ---
 

@@ -1,0 +1,119 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Agent Framework: Agents, Tools & Skills
+### Building the agent layer one concern at a time
+- One **Agent** class owns instructions, tools, sessions and middleware; the chat client decides where the model runs
+- **Sessions, context providers and middleware** carry state, memory and guardrails around every run
+- **Tools, skills and the harness agent** let it act, follow procedures and run long tasks
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/00-01-agent-framework.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### The path through the module
+- **Chat clients** decide where the model runs; the agent code stays the same
+- **Sessions and context providers** carry history, preferences and memory between runs
+- **Middleware** wraps every run, tool call and model request from the outside
+- **Tools, MCP and approvals** let the agent act, with a human in front of what cannot be undone
+- **Skills and the harness agent** load procedures on demand and run long tasks with plans, todos and compaction
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Agent and chat client
+### Swapping the client changes where the model runs
+- An **Agent** owns instructions, tools, sessions and middleware
+- **FoundryChatClient** calls a Foundry deployment through the Responses endpoint
+- The two **OpenAI clients** speak the Responses API and Chat Completions
+- **AnthropicClient** runs Claude from the beta `agent-framework-anthropic` package
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/01-01-agent-chat-client.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Who owns the agent definition
+### FoundryChatClient keeps it in your code, FoundryAgent keeps it in Foundry
+- With **FoundryChatClient**, instructions, tools, middleware and sessions live in your process
+- **FoundryAgent** connects to a Prompt Agent or Hosted Agent stored in Foundry
+- The **stored definition** supplies the model, instructions and hosted tools
+- Local `tools=` callables only implement functions the agent already declares
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/01-02-agent-definition-owner.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Where the history lives
+### On the service, or inside the session
+- With **service-managed** history the session only holds the conversation's `resp_` ID
+- `FoundryChatClient` and the OpenAI Responses client store history on the service by default
+- `options={"store": False}` keeps every message in the session's **state**
+- `InMemoryHistoryProvider` writes those messages, so the session grows with every turn
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/02-01-where-history-lives.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Saving and resuming a session
+### to_dict, from_dict and the service conversation ID
+- `session.to_dict()` turns the whole session into JSON you can write to a file
+- **AgentSession.from_dict()** rebuilds it in a new process with the same agent setup
+- **get_session** rebuilds a session from the service conversation ID alone
+- Keep service IDs in **your own storage**, keyed by the authenticated user
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/02-02-save-resume-session.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The provider lifecycle
+### before_run builds the request, after_run stores what happened
+- Providers attach through **context_providers** and run in list order
+- `before_run` adds instructions, messages, tools or middleware to the `SessionContext`
+- `after_run` stores what happened once the model call returns
+- Provider state lives in **session.state**, one slice per `source_id`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/03-01-provider-lifecycle.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# History and memory
+### A replayed transcript or facts recalled across sessions
+- **History** replays the transcript stored under one session ID
+- `FileHistoryProvider` writes one JSON Lines file per session; Redis and Cosmos change the store
+- **Memory** extracts durable facts and recalls only the relevant ones
+- `FoundryMemoryProvider` shares facts across sessions within one `scope`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/03-02-history-and-memory.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Three interception points
+### What one run with one tool call passes through
+- **Agent middleware** wraps one `agent.run` call and runs once per run
+- **Function middleware** wraps one tool invocation and runs once per tool call
+- **Chat middleware** wraps each request to the model, including the one that sends the tool result back
+- One run with one tool passes agent middleware once, function middleware once and chat middleware twice
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/04-01-interception-points.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Registration scope and order
+### Agent-level middleware wraps run-level middleware
+- Middleware registers on the **Agent** for every run, or on a single `agent.run` call
+- Code before `await call_next()` runs on the way in, code after it on the way out
+- The order is A1, A2, R1, R2, the agent, then back out through R2, R1, A2, A1
+- Policies that must always apply go on the agent, per-request behavior on the run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/04-02-registration-order.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

@@ -1,0 +1,112 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 9 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Three ways to carry history
+### What turn 2 sends and where the earlier turns live
+- A model call is **stateless**: you decide where the history of turn 1 lives
+- **`previous_response_id`**: send the new input and the id of the last response, which is stored by default
+- **Conversation**: send the conversation id; the service keeps one durable object with its items
+- **Client-side** with `store=False`: resend every earlier message; the service keeps nothing
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/04-01-carry-history.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Conversations and their items
+### The service prepends the stored items and appends the new turn
+- A **conversation** is a durable object that stores items: messages, tool calls, tool outputs and model output
+- The service **prepends** the stored items to the input of every response that references it
+- After the response completes, it **appends** the new input and output items
+- `items.create` adds items by hand, up to 20 per call
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/04-02-conversation-items.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Streaming event sequence
+### Only response.output_text.delta carries text
+- `stream=True` returns **server-sent events** instead of a finished response
+- Every **added** event has a matching **done** event, nested from response to output item to content part
+- Only **`response.output_text.delta`** carries text; a client can ignore the other types
+- `response.completed` carries the **usage**; C# delivers each event as a typed update class
+- First token after **1.75 s**, completed after 2.63 s in the demo run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/04-03-streaming-events.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Foundry MCP server
+### Management tools that run with your own Entra permissions
+- A Microsoft-hosted **MCP server (preview)** at `https://mcp.ai.azure.com`, 80 tools in the live list
+- Every client sends a **bearer token** for the audience `https://mcp.ai.azure.com`
+- Calls run with **your permissions** through the Entra on-behalf-of flow
+- **Reader** is enough for read tools such as `model_deployment_get`
+- **Contributor** is needed to create, invoke and delete a prompt agent
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/05-01-foundry-mcp-server.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Agent Inspector and a local agent
+### Three terminals: the agent, a question and the inspector
+- **Terminal 1** starts the local agent on `localhost:8088` with the Responses protocol
+- **Terminal 2** posts a question to `/responses` with `ask.py` or `dotnet run -- ask`
+- The output items show the **tool ran first**: `function_call`, `function_call_output`, `message`
+- **Terminal 3** runs `azd ai inspector launch`, which serves the UI at `http://127.0.0.1:8087`
+- The inspector shows the **request**, the tool call, the streamed events and the final output
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/05-02-agent-inspector.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Trimming and compaction compared
+### The same 20-turn history sent whole, trimmed and compacted
+- The full history: **20 turns**, 80 items, 11,322 input tokens, and the answer is right
+- **Trim by turn** to the last 4: 2,287 input tokens, but turn 1 is gone and the model does not know
+- **Compact**: the 40 messages stay, the 40 tool items collapse into one encrypted `compaction` item
+- The next turn costs **1,259 input tokens** and still knows booking reference ZX-4417
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/06-01-trim-compact.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Server-side compaction in a loop
+### The window drops back once it crosses compact_threshold
+- `context_management` with a **`compact_threshold`** of 6,000 tokens on every request, no extra call
+- Day 11 sends **7,024** input tokens, and its output holds a `compaction` item before the message
+- The loop **drops everything before the latest compaction item**: the window falls from 40 items to 2
+- From day 12 the window grows again at the same rate, and day 14 still knows **ZX-4417**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/06-02-server-compaction.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Prompt caching and the stable prefix
+### A cache hit needs an identical first 1,024 tokens
+- Prompt caching **reuses** the computation for a prefix the service has seen, and the answer stays the same
+- A hit needs at least **1,024 tokens**, and the first 1,024 must match an earlier request
+- Calls 2 and 3 read **1,792** cached tokens: 1,024 plus six 128-token steps
+- With the **question first**, the first 1,024 tokens differ and nothing is cached
+- Put **stable content first**: instructions, tools and reference text before the user turn
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/06-03-stable-prefix.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What the agent modules build on
+- One **project endpoint** in `PROJECT_ENDPOINT` reaches models, agents, evaluations and tools
+- **Model router** picks the model per call; a subset limits the pool and doubles as the failover set
+- The **Foundry SDK** reaches the project, and `IChatClient` keeps .NET code provider-neutral
+- The **Responses API** keeps history by id, in a conversation or in your code, and streams the answer
+- Measure `input_tokens`, then **trim, compact or cache**; operate it all with `azd ai` and the Foundry MCP server
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/01-foundry-essentials/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

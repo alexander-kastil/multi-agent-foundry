@@ -1,0 +1,99 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 8 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Services in azure.yaml
+### An agent service that uses a project service
+- The agent service has `host: azure.ai.agent`, `kind: hosted` and a **codeConfiguration** block
+- It uses a **project service** with `host: azure.ai.project` that holds the project endpoint
+- `env` maps the **model deployment name**; the endpoint reaches the agent as `FOUNDRY_PROJECT_ENDPOINT`
+- Deploying under an existing **agent name** creates a new version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/03-02-azure-yaml-services.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Announcement approval orchestration
+### Draft, review and wait, then publish or rewrite for up to three rounds
+- The orchestration `announcement_approval` **drafts**, requests a review, then waits
+- The wait races the `ApprovalDecision` event against a **72 hour timer**, with no code running
+- A rejection rewrites the draft **in the same session**, for up to three rounds
+- Both agent calls go to the **durable entity** `dafx-AnnouncementWriter`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/04-01-approval-orchestration.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Restarting the host during the approval wait
+### The instance waits in the scheduler, not in the process
+- After the rejection, the status reads **waiting for review, round 2**
+- `Ctrl+C` stops the host and `func start` **brings it back**
+- The status call returns **the same round** after the restart
+- On **Flex Consumption** the app scales to zero while the record waits
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/04-02-restart-timeline.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The self-hosted Responses route
+### Framework helpers convert the request, your code decides what reaches the agent
+- `responses_to_run` and `responses_from_run` **convert** the request and the result
+- Your **allowlist** passes only `max_tokens`, so `temperature` never reaches the model
+- `AgentState` loads and saves the **session** by response or conversation id
+- The agent and its `lookup_ticket` tool **run in your process**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/05-01-responses-route.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Continuing a conversation by id
+### previous_response_id changes every turn, a conversation id stays the same
+- `previous_response_id` points at the **last response**, so the id changes every turn
+- `conversation` names a **stable** `conv_` id for every turn
+- A request carries one of the two, they are **mutually exclusive**
+- The server **loads, runs and saves** the session under that id
+- An id is **not proof of ownership**: authenticate and authorize first
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/05-02-conversation-ids.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Agent card discovery
+### Fetch the card, then send work to the interface it names
+- The server publishes its **agent card** at `/.well-known/agent-card.json`
+- The card lists the name, the **skills** and the interface URL with its binding
+- `A2AAgent` sends a **message** to that URL over JSON-RPC
+- The reply is a **message or a task** with state and artifacts
+- Instructions, tools and model **stay on the server**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/06-01-card-discovery.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Routing between remote A2A agents
+### Each A2AAgent becomes a tool for the router
+- `A2ACardResolver` reads both **agent cards** before routing
+- `as_tool()` turns each `A2AAgent` into a **function tool**
+- The router asks for a **title first**, then passes it to the outline agent
+- One answer carries **both** the title and the outline
+- A third specialist is **one more URL** in `REMOTES`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/06-02-router-remote-agents.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# A2A in Foundry Agent Service
+### Incoming calls on m6h2-a2a-agent, outgoing calls through the A2A tool
+- One PATCH adds an **agent card** and the **a2a protocol** next to responses
+- Step 4 calls the agent directly with an **Entra token** and protocol 1.0
+- Step 5 calls it from `m6h2-a2a-caller` through a **RemoteA2A connection**
+- The **A2A tool** calls with the caller's own agent identity
+- Every calling identity needs the **Foundry Agent Consumer** role
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/06-03-foundry-a2a.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

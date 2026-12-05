@@ -1,0 +1,94 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 8 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Hosting, Durable Agents & Protocols
+### Where an agent runs, what wakes it and how others reach it
+- **Foundry runs it**: hosted agents with their own Entra identity, routines and the `azd ai agent` loop
+- **You run it**: durable agents on Azure Functions and self-hosted endpoints in ASP.NET Core and FastAPI
+- **Others reach it**: other agents over **A2A**, people at a screen over **AG-UI**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/00-01-hosting-protocols.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### From hosting that Foundry runs to the protocols between agents and people
+- **Foundry runs it**: hosted agents, routines on a timer, schedule or GitHub event, and the `azd ai agent` loop
+- **You run the host**: durable agents on Azure Functions with the Durable Task Scheduler, and self-hosted Responses endpoints
+- **Agent to agent**: A2A agent cards and endpoints, then a registry, shared state and conflict rules for a network
+- **Agent to person**: AG-UI endpoints for agents and workflows, with CopilotKit in the browser
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Session sandbox lifecycle
+### What runs once per version and what runs per session
+- Each new version pulls the image or builds the ZIP, creates the **agent identity** and publishes the endpoint
+- Every session gets its own **VM-isolated sandbox** with a persistent `$HOME` and `/files`
+- After an **idle timeout** of 2 to 60 minutes (15 by default) the platform deprovisions the sandbox
+- When the same session returns, the platform **restores** its sandbox
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/01-01-sandbox-lifecycle.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Running the agent locally and hosted
+### The same main.py, with settings the platform injects
+- `ResponsesHostServer` serves `main.py` on **port 8088** with settings from `.env`
+- The same code builds into a **container image** for linux/amd64
+- The demo deploys a **ZIP** with `create_version_from_code`, and `remote_build` installs the packages
+- Once hosted, the platform **injects** the `FOUNDRY_*` settings; you declare only the model deployment name
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/01-02-local-and-hosted.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Agent identity and roles
+### Who needs which role, and what the agent's identity can reach
+- People need two roles: **Foundry Project Manager** to deploy, Foundry Agent Consumer to call
+- The **agent identity** is a service principal per agent that your container runs as
+- The **project managed identity** does platform work such as pulling the image
+- Models work through the project endpoint; your own resources need a **role you assign**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/01-03-agent-identity-roles.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# How a routine runs
+### A trigger fires, the action calls one agent, the run lands in the history
+- Exactly **one trigger**: `timer` fires once, `schedule` follows a cron expression, `github_issue` reacts to an issue
+- Exactly **one action**: `invoke_agent_responses_api` calls one prompt agent or hosted agent
+- A **dispatch** starts a test run now, even on a disabled routine when it carries a payload
+- The **run history** records each run's source, phase and response id
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/02-01-routine-run-flow.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Delivery attempts and retries
+### Up to five attempts with exponential backoff
+- Delivery makes up to **five attempts** with exponential backoff from 5 to 60 seconds
+- HTTP 408, 429 and 5xx are **retried**
+- Any other 4xx **fails the run** at once
+- Each attempt has a **30 second timeout** that covers acceptance of the background request
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/02-02-delivery-retries.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The azd ai agent loop
+### From scaffold to a monitored hosted agent
+- `init` writes **azure.yaml** against the existing project and model deployment
+- `run` starts the host on **port 8088**, and `invoke --local` calls it
+- `azd deploy` creates a **version** and waits until it is active
+- `invoke`, `monitor` and `doctor` **operate** the hosted agent
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/03-01-azd-agent-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

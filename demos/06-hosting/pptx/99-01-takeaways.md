@@ -10,20 +10,22 @@ media-source: nano-banana
 media-file: demos/06-hosting/pptx/images/99-01-takeaways.jpg
 visual-prompt: >
   ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no
-  collage. Two software engineers in their late twenties, a man and a woman, at a light-oak high table in a
-  bright lounge by a tall window: he holds a tablet towards her, she reads it, smiles and gives a thumbs up,
-  the tablet screen showing only a soft blurred pastel sidebar shape. Both people centred in the frame, faces
-  and hands fully visible, an armchair and a green plant behind them. Modern, light, bright and friendly:
+  collage. Two software engineers in their late twenties, a man and a woman in modern work-casual clothes,
+  sit at the corner of a round light-oak table in a small bright meeting room and decide where their support
+  desk agent will run: two printed architecture sketches lie side by side on the table between them, each
+  showing only a few pastel boxes joined by thin grey lines, with no letters, words or numbers anywhere, and
+  she rests her hand on one sketch while he nods and smiles. Both people centred in the frame, faces and
+  hands fully visible, a white wall with a tall green plant behind them. Modern, light, bright and friendly:
   high-key natural daylight, white and light-oak contemporary interior, soft pastel accents in light blue,
   mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes and colours, never
   readable UI. 2:3 portrait, contemporary editorial photography. Avoid: readable text, logos, watermarks,
-  dark or moody lighting, vintage or retro decor, grime, clutter.
+  extra people, dark or moody lighting, vintage or retro decor, grime, clutter.
 order: 23
 source: demos/06-hosting/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "Pick where the agent runs, then how it is reached". Side-accent
-  layout: the five bullets on the left on plain white, the provided portrait photograph of two engineers at a
-  high table with a tablet filling the right side, no text over the photo. Use exactly the one image given for
+  layout: the five bullets on the left on plain white, the provided portrait photograph of two engineers
+  choosing between two printed sketches at a round table filling the right side, no text over the photo. Use exactly the one image given for
   this card; do not generate or add any other images, icons or logos.
 ---
 

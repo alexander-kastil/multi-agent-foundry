@@ -1,0 +1,84 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 7 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# MCP tool triggers
+### How a decorated function becomes a tool and reads its blob
+- **`mcp_tool`** turns a function into a tool: its name, docstring and parameters become the definition
+- The host answers **`tools/list`** and runs the matching function for each `tools/call`
+- **`{mcptoolargs.snippetname}`** puts a tool argument into a normal blob binding
+- No storage code: the function receives the blob content and returns it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/04-01-function-to-tool.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Connecting a Foundry agent
+### The function key travels in a project connection
+- `agent.py` creates a **prompt agent** whose `MCPTool` names the connection
+- The **project connection** `m2-func-mcp-key` holds the key as `x-functions-key`
+- **Agent Service** attaches the header on every call to `/runtime/webhooks/mcp`
+- The host checks the **system key** `mcp_extension`; without it the answer is `401`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/04-02-foundry-agent-connection.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Resilience layers in the server
+### The breaker wraps the retry, and the tool returns a status
+- The **circuit breaker** wraps the retrying call, so one tool call counts once
+- **Retry** covers transient errors only: 3 attempts, 200 ms base delay, jitter
+- The **router** picks an instance by p95 latency or weight and skips unhealthy ones
+- The tool never raises: every failure becomes a result with a **status**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/05-01-resilience-layers.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Outage and recovery in the probe
+### Three slow failures open the circuit and two successes close it
+- With the outage on, each failing call makes **3 attempts** and takes about 0.9 s
+- After **3 failed calls** the circuit is `open`
+- The open circuit answers in milliseconds with `service_circuit_open` and `retry_after_seconds`
+- After the **10 s** recovery timeout, a trial call and a second success close it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/05-02-outage-timeline.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The toolbox endpoint
+### Two MCP servers behind one managed URL
+- The toolbox `m2-docs-and-snippets` bundles the **Microsoft Learn** server and the **snippets** function app
+- Every client calls the **consumer endpoint** with an Entra token for `https://ai.azure.com/.default`
+- Tool names start with the **server label** and three underscores, as in `snippets___get_snippet`
+- The snippets tools go through the **project connection**, so no client sees the function key
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/06-01-toolbox-endpoint.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Versions and promotion
+### The consumer endpoint follows the default version
+- Every `create_version` adds an **immutable version** and leaves the default alone
+- Test a new version first on its **version endpoint**, `/versions/2/mcp`
+- `update(default_version="2")` **promotes** it: the consumer endpoint now serves version 2
+- The agent stays as it is; roll back with `update` and the earlier version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/06-02-version-promotion.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What makes a tool server ready for agents
+- Give each tool **one job**, a verb-and-noun name and described parameters
+- Use **Streamable HTTP** for any server a Foundry agent must reach
+- Accept only tokens issued for your server, and keep keys in a **project connection**
+- Return a **structured fallback** when the backend fails, and tell the agent what it means
+- Publish shared tools once in a **toolbox** and promote new versions
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

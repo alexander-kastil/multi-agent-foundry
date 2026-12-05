@@ -1,0 +1,122 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Stopping a run early
+### A guardrail answers before the model is called
+- The guardrail reads the last user message and looks for a blocked word
+- To refuse, it sets **context.result** and raises `MiddlewareTermination`
+- The rest of the chain and the model call are skipped, and the caller receives that result
+- Prefer the agent layer: stopping inside a tool loop can leave a tool call without a result
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/04-03-early-termination.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Where tools run
+### Your process calls function and local MCP tools, Foundry runs hosted tools
+- **Function tools** made with `@tool` run in your process; the model sees only name, description and result
+- `MCPStdioTool` starts a local MCP server as a child process, `MCPStreamableHTTPTool` connects to a remote one from your process
+- **Hosted tools** such as the code interpreter and hosted MCP run on the model service
+- Trace context reaches only the MCP connections your process opens
+- Every tool with side effects needs an approval, wherever it runs
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/05-01-where-tools-run.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Approving a tool call
+### The run stops until a human answers on the same session
+- `approval_mode="always_require"` stops the agent before the tool executes
+- The pending call comes back in **result.user_input_requests**
+- A human approves or rejects, and `to_function_approval_response` sends the answer on the same session
+- Loop until no request is left, because the model may ask again after a rejection
+- The confirmation `HB-2935` appears only after an approve
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/05-02-approval-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Progressive disclosure
+### What the hut-booking skill puts into context, stage by stage
+- **Advertise**: name and description go into the prompt on every run, about 100 tokens per skill
+- **Load**: `load_skill` brings the full `SKILL.md` body, ideally under 5000 tokens
+- **Read resources**: `read_skill_resource` fetches a reference or asset file only when needed
+- **Run scripts**: `run_skill_script` executes a bundled script such as `price_quote.py`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/06-01-progressive-disclosure.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Input tokens per loading stage
+### What run_progressive.py measured for one hut quote
+- **Without skills**: a greeting costs 31 input tokens
+- **Advertise only**: 682 tokens with the skill descriptions and the three skill tool definitions
+- **Model call 2**: 990 tokens once the loaded `SKILL.md` joins the context
+- **Model call 3**: 1244 tokens with the policy, the template and the script result
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/06-02-tokens-per-stage.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Mixed skill sources
+### File and code-defined skills in one provider, read-only tools approved automatically
+- **FileSkillsSource** reads `hut-booking` and `trail-safety` from disk and runs their scripts through `run_script`
+- **InMemorySkillsSource** adds the code-defined `altitude` skill, whose `convert` script runs in your process
+- **AggregatingSkillsSource** combines both inside `DeduplicatingSkillsSource` and one `SkillsProvider`
+- **read_only_tools_auto_approval_rule** approves `load_skill` and `read_skill_resource`; `run_skill_script` still asks
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/06-03-mixed-skill-sources.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Plan and execute modes
+### One session carries the todos, the mode and a standing approval
+- **Plan mode**: the agent checks the stages, writes its own todos and stops before booking
+- **set_agent_mode** switches the session to `execute`, which lets the agent act
+- **Standing approval**: one `create_always_approve_tool_response` covers all three `reserve_hut` calls
+- **AgentSession** holds history, todos, mode and approvals, so reuse one per conversation
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/07-01-plan-execute-modes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Todo-driven looping
+### The harness runs the agent again while todos remain open
+- **Recording progress** in todos does not run the agent again
+- **loop_should_continue** with `todos_remaining` checks for open todos in `execute` mode
+- **loop_next_message** sends a reminder of the open todos and runs the agent again
+- **loop_max_iterations** bounds the loop, so always set it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/07-02-todo-driven-looping.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# History compaction
+### Input tokens per question, with and without compaction
+- **Without compaction** every turn sends the whole history again: about 940 more tokens per question
+- **max_context_window_tokens** and **max_output_tokens** switch compaction on in the harness
+- With a 4000 token window the last turn falls from **5639 to 2888** tokens
+- One **ContextWindowCompactionStrategy** compacts before each model call and after the run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/07-03-history-compaction.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What to take into your own agent projects
+- Choose the chat client by who owns the agent: **your code or Foundry**
+- Keep one **AgentSession** per conversation and save it to resume after a restart
+- Put memory in **context providers** and guardrails in **middleware**, outside the instructions
+- Put **approvals** in front of actions that cannot be undone, and package procedures as **skills**
+- Use a **harness agent** when a task needs a plan, todos and compaction
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/04-agent-framework/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

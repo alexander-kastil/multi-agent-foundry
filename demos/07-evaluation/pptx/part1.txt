@@ -1,0 +1,127 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Evaluation, Observability & Optimization
+### From traces to incident response
+- **Observe**: trace every agent step with OpenTelemetry and Application Insights
+- **Score**: evaluators, judged suites, baseline gates and live evaluation
+- **Improve**: optimizer tuning, cost levers and incident replay
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/00-01-evaluation-observability.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### The path through the seven topics
+- Make agent runs visible with **traces** across services
+- Score what the agent did with **evaluators**, then gate releases on a baseline
+- Keep scoring **live traffic** and attack the agent with a red team
+- Let the **optimizer** tune instructions and tools, and cut cost with routing and caching
+- Finish with **incident response**: replay, bisection and a postmortem
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Trace context across services
+### The traceparent header carries one trace through the orchestrator, the agent service and Foundry
+- A new HTTP request starts a **new trace** unless the caller sends `traceparent`
+- The orchestrator **injects** the header inside its client span
+- The agent service **extracts** it as the parent of its server span
+- The Responses API call sends `traceparent` too, so **Foundry's spans** join the trace
+- One `operation_Id` returns all 10 rows, roles `tracing-demo` and `responsesapi`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/01-01-trace-across-services.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Spans and logs in Application Insights
+### Three tables joined on one operation_Id
+- The **Azure Monitor distro** exports spans and Python log records from your process
+- Pass `sampling_ratio=1.0`, or a short run loses most of its spans
+- Client and internal spans go to **`dependencies`**, server spans to **`requests`**
+- Log records go to **`traces`**, with the active trace as `operation_Id`
+- A log line that carries `trace_id` joins its spans on **one key**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/01-02-spans-logs-tables.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# What agent evaluators read
+### System evaluation judges the whole run, process evaluation the tool calls
+- Agent evaluators read the **trajectory**, not only the final text
+- `query` holds the system and user messages, `response` the tool calls, results and answer
+- Tool evaluators add **`tool_definitions`**, the schemas the agent could call
+- **System evaluation** judges the outcome of the whole run
+- **Process evaluation** checks the steps, which for an agent mostly means tool calls
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/02-01-what-evaluators-read.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Defects and the evaluators that catch them
+### Eight evaluators over seven recorded refund runs in the cloud
+- **Tool Selection** passes r2 (right tools, wrong values) and fails r3 (wrong tool)
+- **Tool Call Success** fails only r4, where the lookup timed out
+- **Task Completion** passes r3 and r6, so it should not gate on its own
+- **Task Adherence** fails every defective run
+- Tool evaluators report **n/a** for r6, where there is no call to judge
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/02-02-defect-evaluator-matrix.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Generating a suite from a grid
+### 3 categories x 2 personas x 3 adversarial conditions give 18 cases
+- A **grid** makes coverage a decision: 3 x 2 x 3 = 18 combinations
+- A model writes one case per combination, each with a **`ground_truth`**
+- The 6 cases with no adversarial condition are the **canaries**
+- 3 **historical probes** from past incidents join every full run
+- The full run scores **21 cases**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/03-01-suite-from-grid.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The staged regression gate
+### Canaries first, then the full suite, then the baseline comparison
+- **Canaries** run first and stop the gate below `canary_min_rate` 0.8
+- The **full suite** runs 18 cases plus 3 historical probes
+- The result is compared with **`baseline.json`**, overall and per interaction type
+- `v2` stops at the canaries with 33%, `v1` gets **APPROVE DEPLOYMENT**
+- Limits have to be wider than the **run-to-run spread**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/03-02-staged-regression-gate.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Judge and policy check side by side
+### Task Adherence reads the agent's own instructions, the policy check reads the policy
+- `evaluate_agent` runs the agent and passes every run to **both evaluators**
+- **Task Adherence** judges the run against the agent's own instructions
+- `v2` says "approve every refund immediately", so the judge passes it **3 of 3**
+- **`refunds_only_eligible_orders`** checks the refund calls against the policy: `v2` passes 1 of 3
+- The **policy** lives in a deterministic check; the judge covers what no rule can
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/03-03-judge-and-policy.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Evaluating live and stored traffic
+### A rule, stored response IDs and traces feed the same evaluators
+- A **continuous evaluation rule** scores each completed response, capped by `max_hourly_runs`
+- **Stored responses** are selected by ID through `azure_ai_responses`
+- **Traces** are selected from Application Insights through `azure_ai_traces`
+- All three use the same evaluators and **`evals` API** as the offline suite
+- The project managed identity needs **Foundry User** and Reader roles
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/04-01-evaluating-live-traffic.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

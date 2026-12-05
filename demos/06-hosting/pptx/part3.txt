@@ -1,0 +1,84 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 7 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Capability routing in the registry
+### Healthy, fresh and unexpired agents get the work
+- The registry turns each **agent card** into an entry: capabilities, endpoint and health data
+- An entry qualifies when it is `healthy`, its heartbeat is younger than **120 s** and it is within its **300 s** time to live
+- Among the candidates, **round robin** over a sorted list keeps the result reproducible
+- A `draining` agent stops getting new work, and a crashed one drops out without deregistering
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/07-01-capability-routing.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Shared state with ETags
+### A write with a stale etag is rejected, re-read and retried
+- Every read returns the document and its **`_etag`**, and every write sends that etag back
+- The store accepts a write only while the document is still at that version
+- A stale etag gets **412 Precondition Failed**, and the agent reads again and retries
+- Each successful write publishes a **cache invalidation** message
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/07-02-etag-writes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Conflict detection and resolution
+### Two detection tiers, priority ranks and an audit entry per decision
+- **Rule-based tier**: `increase` or `buy` against `decrease` or `sell` is a conflict at confidence 1.0, with no model call
+- **Semantic tier**: a model judges the prose and returns `CONSISTENT`, `INCONSISTENT` or `COMPLEMENTARY` with a confidence
+- **Priority ranks**: the higher rank wins, and equal ranks escalate to `orchestrator-synthesis`
+- **Audit trail**: every decision records tenant, agents, confidence, resolution and both outputs
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/07-03-conflict-resolution.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The AG-UI event stream
+### One request, then typed events until the run ends
+- The client posts **one JSON request** with `threadId`, `runId` and the messages, and keeps the connection open
+- The server answers with **Server-Sent Events**, one JSON object per `data:` line
+- `RUN_STARTED` and `RUN_FINISHED` frame the run, and tool calls and text messages stream in between
+- The client decides how to draw each event type
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/08-01-event-stream.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Approval as an interrupt
+### close_ticket waits for the client's answer before it runs
+- A tool with **`approval_mode="always_require"`** does not run when the model calls it
+- The run ends with an **interrupt** in the outcome of `RUN_FINISHED`, and there is no `TOOL_CALL_RESULT`
+- The client resumes the thread with the interrupt id and a decision in a **`resume`** entry
+- `"approved": false` gives no tool result, and `"status": "cancelled"` abandons the run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/08-02-approval-interrupt.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Workflow step events
+### STEP_STARTED and STEP_FINISHED for every executor
+- `AgentFrameworkWorkflow` serves the ticket workflow on `/workflow`, with a new instance per thread
+- Each superstep and each executor, **triage** then **reply**, opens and closes with step events
+- The step events are enough to draw a **progress indicator** of which agent is working
+- The C# `AsAIAgent()` route streams `TEXT_MESSAGE_*` only, authored by triage and reply
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/08-03-workflow-steps.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### Pick where the agent runs, then how it is reached
+- **Foundry hosting**: a hosted agent runs your code under its own Entra identity, and a routine starts it on a timer, a schedule or a GitHub event
+- **Durable state**: an orchestration waits for a reviewer without holding a process and survives a restart
+- **Self-hosting**: the agent is a library in your web server, which owns routing, authentication and storage
+- **A2A at scale**: a registry routes by capability and health, ETags guard shared state, and the tenant is part of every key
+- **AG-UI**: one request, a stream of typed events, and approvals that arrive as interrupts
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/06-hosting/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

@@ -1,4 +1,4 @@
-# Implementing Multi-Agent Solutions using Microsoft Foundry & Microsoft Agent Framework
+# Multi-Agent Solutions with Microsoft Foundry & Microsoft Agent Framework
 
 This four-day class is for software architects and engineers who build, orchestrate and operate agentic applications with Microsoft Foundry and the Microsoft Agent Framework. Every topic is taught with a runnable demo in Python and C#.
 

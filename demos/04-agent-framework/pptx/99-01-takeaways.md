@@ -10,21 +10,25 @@ media-source: nano-banana
 media-file: demos/04-agent-framework/pptx/images/99-01-takeaways.jpg
 visual-prompt: >
   ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no
-  collage. Two software engineers, a man in his early thirties and a woman in her late twenties, stand at a
-  light-oak standing desk by a large window in a bright open-plan office after a successful run: he points at
-  an open laptop while she holds a coffee cup and nods, both relaxed and smiling. Both people are in the centre
-  of the frame, green plants behind them. The laptop screen stays blank of any readable text. Modern, light,
-  bright and friendly: high-key natural daylight, white and light-oak contemporary interior, soft pastel accents
-  in light blue, mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes and
-  colours, never readable UI. 2:3 portrait, people centred in the frame, contemporary editorial photography.
-  Avoid: readable text, logos, watermarks, extra people, dark or moody lighting, vintage or retro decor, grime,
-  clutter.
+  collage. Three software engineers, two women and a man in their late twenties and early thirties in modern
+  work-casual clothes, sit side by side on a long upholstered bench at a white table in a small bright reading
+  nook of the office lined with light-oak shelves, turning the hut desk's booking procedure into a skill for
+  their agent: one woman holds open a plain white ring binder of booking rules and runs her finger down one
+  page, the man types the rule into the open laptop in front of him, its screen turned three-quarters toward
+  the camera and showing only a softly blurred file tree beside a short text panel, and the second woman reads
+  along and nods. All three people are in the centre of the frame, faces and hands fully visible, green plants
+  on the shelves. The binder pages show only faint grey lines, with no letters, words or numbers anywhere.
+  Modern, light, bright and friendly: high-key natural daylight, white and light-oak contemporary interior,
+  soft pastel accents in light blue, mint and lavender, green plants, 2020s design. Screens show only soft
+  blurred shapes and colours, never readable UI. 2:3 portrait, people centred in the frame, contemporary
+  editorial photography. Avoid: readable text, logos, watermarks, extra people, dark or moody lighting,
+  vintage or retro decor, grime, clutter.
 order: 20
 source: demos/04-agent-framework/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "What to take into your own agent projects". Content card: five
-  short bullets on the left on plain white, the provided photograph of two engineers at a standing desk as a
-  side accent on the right, no text over the photo. Use exactly the one image given for this card; do not
+  short bullets on the left on plain white, the provided photograph of three engineers turning a booking
+  procedure binder into a skill as a side accent on the right, no text over the photo. Use exactly the one image given for this card; do not
   generate or add any other images, icons or logos.
 ---
 

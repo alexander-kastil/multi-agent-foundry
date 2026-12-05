@@ -10,20 +10,24 @@ media-source: nano-banana
 media-file: demos/03-agent-service/pptx/images/99-01-takeaways.jpg
 visual-prompt: >
   ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no
-  collage. Three software engineers in their late twenties and early thirties, two women and one man, around
-  a light-oak shared desk by a tall window at the end of a workshop day: one turns her laptop towards the
-  other two, who lean in, nod and smile, the laptop screen showing only soft blurred pastel shapes. All three
-  people centred in the frame, faces and hands fully visible, bright window light behind them. Modern, light,
-  bright and friendly: high-key natural daylight, white and light-oak contemporary interior, soft pastel
-  accents in light blue, mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes
-  and colours, never readable UI. 2:3 portrait, contemporary editorial photography. Avoid: readable text,
-  logos, watermarks, dark or moody lighting, vintage or retro decor, grime, clutter.
+  collage. Three software engineers in their late twenties and early thirties, two women and one man in modern
+  work-casual clothes, stand around a long light-oak workbench in a bright project room with tall windows, the
+  pale grey flysheet of a four-season tent spread across the bench: one woman runs her thumb along a seam of
+  the flysheet while the man beside her holds a tablet showing their support agent's answer as soft blurred
+  pastel lines beside two small highlighted source blocks, checking the agent's cited answer on seam failures
+  against the real tent, and the second woman leans in and nods. All three people centred in the frame, faces
+  and hands fully visible, bright window light behind them. The flysheet shows only plain grey fabric and
+  seams, with no letters, words or logos anywhere. Modern, light, bright and friendly: high-key natural
+  daylight, white and light-oak contemporary interior, soft pastel accents in light blue, mint and lavender,
+  green plants, 2020s design. Screens show only soft blurred shapes and colours, never readable UI. 2:3
+  portrait, contemporary editorial photography. Avoid: readable text, logos, watermarks, extra people, dark or
+  moody lighting, vintage or retro decor, grime, clutter.
 order: 23
 source: demos/03-agent-service/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "What to take into the next module". Side-accent layout: the
-  five bullets on the left on plain white, the provided portrait photograph of three engineers around a laptop
-  filling the right side, no text over the photo. Use exactly the one image given for this card; do not
+  five bullets on the left on plain white, the provided portrait photograph of three engineers checking a tent
+  seam against their agent's answer filling the right side, no text over the photo. Use exactly the one image given for this card; do not
   generate or add any other images, icons or logos.
 ---
 

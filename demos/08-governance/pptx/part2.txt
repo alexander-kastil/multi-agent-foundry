@@ -1,0 +1,110 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 9 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Tenant from a verified token
+### Why the agent cannot read another tenant's review
+- `jwt.decode` checks **signature, audience, issuer and expiry** before any data access
+- The verified tenant goes into the **`current_tenant`** context variable
+- The tools have **no tenant parameter**, so the model has nothing to spoof
+- The repository reads only the **partition of the request's tenant**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/04-02-tenant-from-token.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The dependency and contract gate
+### Deployment waves from the manifest, breaking changes with their dependents
+- The manifest lists each agent with its `depends_on`; `deployment_waves` turns it into **waves** that deploy in parallel
+- The same graph writes the deploy workflow, so `needs:` always matches the manifest
+- A removed tool, a new required parameter or a removed response field is **breaking**; added optional fields are not
+- Each breaking change names its **dependents**, and the gate exits with code 1
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/05-01-dependency-contract-gate.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The canary gate on agent versions
+### Production stays pinned while the candidate is tested
+- Pin the stable endpoint to the **stable version** before the canary exists
+- Both versions answer `eval-set.jsonl`, each named in the **agent reference**
+- **accuracy** and `schema_valid_rate` may not drop more than 5 points
+- A pass moves the pin to the canary; a failure leaves it on the stable version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/05-02-canary-gate.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The version selector on the stable endpoint
+### Pin, promote and roll back without changing the URL
+- Every change creates an immutable **agent version**; the endpoint URL stays the same
+- The default rule `@latest` serves a new version the moment it exists
+- **Pinning** sends 100 percent of the traffic to one named version
+- A call that names a version in its `agent_reference` bypasses the selector
+- Promotion and rollback are the same call with a different version number
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/06-01-version-selector.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Token limits per tenant
+### A gateway in front of the agent answers 429 or 403
+- Every caller of a model deployment shares its tokens-per-minute quota
+- Over the **monthly quota**: 403, and the client stops
+- Over **tokens per minute**: 429 with `retry_after`, retried with exponential backoff and jitter
+- **Chargeback** prices each tenant from `response.usage` plus a share of the compute cost
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/06-02-token-gateway.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Retiring an agent version
+### Deprecate, warn, block, archive, repoint, delete
+- At least **90 days** between deprecation and deletion
+- A tenant with a pin keeps working and sees a **deprecation warning**
+- A tenant without a pin gets **HTTP 410** with the replacement
+- Archive the manifest, **repoint** the stable endpoint, then delete the version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/06-03-retirement-sequence.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The counterfactual consistency probe
+### The same code with a junior header, a senior header and no header
+- Change only the attribute that must not matter, then compare the outputs
+- The **anonymized** review is the baseline for both comparisons
+- Flag when cosine **similarity** drops below 0.95 or the **quality gap** is above 5
+- A flag sends the submission to a human
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/07-01-consistency-probe.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The audit trail
+### Every decision names its agent version, its input hash and its submission
+- One JSON line per review call in `out/audit.jsonl`
+- `agent_id` names the pinned **agent version**, and its metadata carries the prompt label
+- `input_hash` is a SHA-256 of the exact text; the log stores no code
+- `correlation_id` groups the three reviews of one **submission**
+- `audit_report.py` answers its questions from the log alone
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/07-02-audit-trail.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What each layer leaves in your project
+- Attach a **guardrail** to the agent, and rerun the attack corpus after every prompt change
+- Give every agent its own **identity**, and read the tenant only from a verified token
+- Turn each release risk into a **gate** that exits non-zero
+- Move traffic with the **version selector**, and retire versions with at least 90 days notice
+- Probe for unequal treatment, and log the **agent version** behind every decision
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

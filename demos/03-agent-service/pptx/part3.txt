@@ -1,0 +1,84 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 7 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Memory scope per user
+### How the x-memory-user-id header keeps users apart in one agent version
+- The memory search tool uses the scope `{{$userId}}`
+- Each request names its user in the **`x-memory-user-id`** header
+- carol's preference carries over into a new conversation
+- dave's scope is empty, so the agent says it remembers nothing
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/06-02-memory-scope.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The inner tool loop
+### The agent asks for the tool, your code runs it
+- The agent decides when to call `get_market_data`, and **your code** runs it
+- Each `function_call` is answered with a `function_call_output` carrying the same **`call_id`**
+- The loop ends when a response holds **no function call**
+- Every outer loop in this topic calls this one `run_turn`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/07-01-inner-tool-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Plan, reflect and fork on one response chain
+### Each turn names the response before it
+- **Plan then act**: a JSON plan first, then a second turn that executes it
+- Between the two turns your code can add validation, approval or cost limits
+- Reflection stops at **confidence 8** or after three cycles, whichever comes first
+- Two **background branches** start from the same response id and never see each other
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/07-02-response-chain.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Persist and resume a session
+### The application keeps the ids, Foundry keeps the history
+- `loops.py` writes the **conversation id**, the last response id and metadata to `sessions.json`, then exits
+- `resume.py` is a **separate process** that loads the entry by session name
+- A question that names no ticker still gets **GOOG** and its 24.8 P/E
+- Store the **agent version** with the id to know which version produced the history
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/07-03-persist-resume.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Events of a realtime voice session
+### The same loop for every turn, over one WebSocket
+- Wait for the **session-ready** event before the first turn
+- Send the turn with `conversation.item.create`, then ask for a reply with `response.create`
+- Collect **`response.audio.delta`** chunks and the transcript until `response.done`
+- Audio is **PCM16, mono, 24 kHz**; the demo saves each reply as a WAV file
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/08-01-realtime-session-events.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Voice settings in the agent metadata
+### The voice travels with the agent version
+- Voice, turn detection, noise suppression and echo cancellation go under **`microsoft.voice-live.configuration`**
+- A metadata value holds at most **512 characters**, so longer JSON continues in numbered keys
+- The client names the agent, its version and the project, and sets **no voice** itself
+- `session.updated` reports the stored voice; the facts in the answer come from the **instructions**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/08-02-voice-settings-metadata.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What to take into the next module
+- Publish **agent versions** and pin calls with `name:version`
+- Attach built-in tools instead of hosting a tool server
+- Ground answers in **knowledge bases** and measured hybrid retrieval
+- Carry context with memory stores and stored conversation ids
+- Put **voice** in front of an agent with Voice Live or a voice-based prompt agent
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

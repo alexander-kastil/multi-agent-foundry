@@ -21,7 +21,7 @@ Speed up developer onboarding (Codespaces + local) by publishing a ready-to-use 
 ### 4. Clone & Branch
 
 ```bash
-git clone https://github.com/alexander-kastil/pro-code-agents.git
+git clone https://github.com/alexander-kastil/multi-agent-foundry.git
 cd pro-code-agents
 git checkout -b image-maintenance
 ```

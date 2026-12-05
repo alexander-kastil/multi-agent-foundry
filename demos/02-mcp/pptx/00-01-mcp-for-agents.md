@@ -9,15 +9,15 @@ visual-type: photo
 media-source: nano-banana
 media-file: demos/02-mcp/pptx/images/00-01-mcp-for-agents.jpg
 visual-prompt: >
-  ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no collage. Two software engineers, a woman and a man around thirty, modern work-casual, stand at a light-oak standing desk in a bright modern engineering studio. She types on a laptop while he points at a large wall display that shows softly blurred connected blocks, one block in the middle linked to several smaller ones; both are focused and relaxed. The laptop screen, the wall display and the coffee cups show no readable text, badges or logos. Modern, light, bright and friendly: high-key natural daylight, white and light-oak contemporary interior, soft pastel accents in light blue, mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes and colours, never readable UI. 2:3 portrait, people centred in the frame, contemporary editorial photography. Avoid: readable text, logos, watermarks, extra people, dark or moody lighting, vintage or retro decor, grime, clutter.
+  ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no collage. Two software engineers, a woman and a man around thirty, modern work-casual, sit side by side at a wide light-oak pair-programming desk in a bright modern engineering studio, each with a keyboard, facing one large plain white monitor with no logo on it that is turned three-quarters toward the camera. She has just asked their agent about a member of the restaurant team, and the answer has come back from the HR directory server they are building: the monitor shows a softly blurred chat whose newest answer is a staff profile card with a small round avatar and a few faint grey lines. He leans back in his chair and smiles while she keeps one hand on her keyboard and turns to him, pleased. The monitor shows only colour fields, soft shapes and faint grey lines, with no letters, words or numbers anywhere. Modern, light, bright and friendly: high-key natural daylight, white and light-oak contemporary interior, soft pastel accents in light blue, mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes and colours, never readable UI. 2:3 portrait, people centred in the frame, contemporary editorial photography. Avoid: readable text, logos, watermarks, extra people, dark or moody lighting, vintage or retro decor, grime, clutter.
 order: 1
 source: demos/02-mcp/readme.md
 gamma_prompt: >
   Title slide "MCP servers for Foundry agents" with subtitle "From the first line of code to a hosted,
   secured and shared endpoint" and three short bullets about building and debugging servers,
   protecting and hosting them, and hardening and publishing them. Text on the left half on plain white,
-  the provided photograph of two engineers at a standing desk in front of a wall display as a side
-  accent on the right half, no text over it. Use exactly the one image given for this card; do not
+  the provided photograph of two engineers at a pair-programming desk reading the HR server's answer
+  on one large monitor as a side accent on the right half, no text over it. Use exactly the one image given for this card; do not
   generate or add any other images, icons or logos.
 ---
 

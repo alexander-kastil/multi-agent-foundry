@@ -1,0 +1,95 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 8 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# The Computer Use loop
+### Your application executes every action the model proposes
+- The agent runs on `computer-use-preview`, which needs an **access request** before you can deploy it
+- Each `computer_call` holds **one action**: click, type, scroll or screenshot
+- Your code runs it in a **sandbox** and sends a new screenshot back as `computer_call_output`
+- `pending_safety_checks` pause the loop until **a person** approves
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/03-02-computer-use-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Playwright workspace and connections
+### What provision.azcli creates before an agent can browse
+- A **Playwright workspace** hosts the managed browsers, here `m3-playwright` in West Europe
+- The project **managed identity** holds the Playwright Workspace Contributor role on it
+- `m3-browser-mcp` (kind `PlaywrightWorkspace`) serves the Python **`BrowserAutomationTool`**
+- `m3-playwright-mcp` (kind `remote-tool`) serves the C# **`McpTool`**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/03-03-workspace-connection-setup.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Reasoning effort levels
+### What minimal, low and medium spend on one two-hop question
+- **minimal** sends `intents`, makes no model call and returns extracted passages
+- **low** lets `gpt-5.4` decompose the question and write an answer with `ref_id` citations
+- **medium** spends more reasoning on planning and iteration
+- **Higher effort** answers richer questions and costs more tokens and time
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/04-01-reasoning-effort.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Connecting an agent to a knowledge base
+### The MCP tool, the project connection and two role assignments
+- The agent gets one **MCPTool** restricted to `knowledge_base_retrieve`
+- The project connection `m3-outdoor-kb-mcp` is a **RemoteTool** connection with the project managed identity
+- The project identity needs **Search Index Data Reader** on the search service
+- The search service identity needs **Cognitive Services User** on the Foundry resource
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/04-02-knowledge-base-connection.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Hybrid search with Reciprocal Rank Fusion
+### How a keyword hit and a vector list merge into one order
+- The **keyword leg** finds the exact code: Atorvastatin 40 mg tablets at rank 1
+- The **vector leg** ranks by meaning and puts the code match further down
+- **RRF** adds `1 / (k + rank)` per leg, with `k = 60` and a weight on the vector leg
+- With weight 0.3, keyword rank 1 outweighs any single vector rank, so hybrid keeps the exact match first
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/05-01-hybrid-rank-fusion.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Reranking with the semantic ranker
+### The top 50 hybrid results rescored for one monitoring question
+- **Retrieval** casts a wide net, and the reranker orders what it caught
+- The **semantic ranker** rescores the top 50 results of a hybrid query
+- `@search.rerankerScore` runs from 0 to 4, separate from the RRF score
+- Serum potassium and kidney function rise from below the hybrid top 5
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/05-02-semantic-reranking.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Routing questions to knowledge sources
+### Model confidence per source decides which indexes are searched
+- A router asks the model for the **probability** that each source is needed
+- Sources above **0.7** are searched in parallel
+- If none qualifies, the router **widens** to sources above 0.4, then to all sources
+- The five demo questions searched 1.6 of 3 sources on average
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/05-03-source-routing.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The three memory phases
+### How a conversation becomes memories and how search brings them back
+- **Extraction** pulls candidate facts out of the conversation
+- **Consolidation** merges duplicates and resolves conflicts
+- One conversation produced all three types: `user_profile`, `chat_summary` and `procedural`
+- **Retrieval** returns the static profile for a scope, or contextual memories for the latest messages
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/06-01-three-memory-phases.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

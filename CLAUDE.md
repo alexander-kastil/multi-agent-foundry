@@ -1,87 +1,48 @@
 # CLAUDE.md
 
-This is a hands-on masterclass repository for **Agentic Software Engineering with Claude Code**, organized as 13 sequential modules. Most modules consist of README documentation; only a few contain runnable code projects.
+Multi-Agent Solutions with Microsoft Foundry & Microsoft Agent Framework: a 4-day hands-on class for software architects, engineers and pro-code developers who build, orchestrate and operate agentic applications, with every topic taught as a runnable demo in Python and C#.
 
-## Repository Layout
+Author with the global `create-class` skill, build slides with the global `create-pptx` skill, and run the `brand-voice-code` skill after writing or editing a readme or guide.
 
-- `demos/01-` … `demos/13-` — tutorial modules. Numbered prefix = learning order. Do not reorganize.
-- Each module: `readme.md` + copy-paste templates (`.md`, `.json`, `.sh`) + `labs/` for hands-on exercises.
-- `src/` — standalone runnable projects referenced by modules.
+## Layout
 
-## Custom Slash Commands
+```text
+demos/readme.md                      class readme: Duration, Audience, Prerequisites, Modules, Schedule
+demos/NN-<module>/readme.md          module readme, 8 modules from 01-foundry-essentials to 08-governance
+demos/NN-<module>/NN-<topic>/        readme.md (teaching), demo-<slug>.md, <slug>-py/ and <slug>-cs/,
+                                     provision.azcli and deprovision.azcli where the demo needs Azure resources
+demos/NN-<module>/pptx/              slide specs NN-MM-<slug>.md, images/, topics.json, NN-<module>.pptx and .pdf
+demos/pptx/                          portraits.json
+labs/readme.md                       lab index
+labs/NN-<area>/                      readme.md and the labs: lab-NN/ with instructions.md and labfiles/, or topic folders
+src/                                 standalone runnable projects the modules reference
+infra/                               main.bicep and get-keys.sh
+setup/                               student accounts, agent permissions and install
+tasks/                               todo.md, lessons.md
+```
 
-- `/describe-module` — enhances a module's README using the files in its folder.
-- `/create-lab` — scaffolds a new lab inside a module.
-- `/scaffold-module-folders` — creates the standard folder structure for a new module.
+Module and topic numbers are two-digit, gapless, in teaching order; do not reorganize them. A topic title is identical in the `demos/readme.md` bullet, the topic H1 and the module Topics table.
+
+## Brand Voice
+
+Every `readme.md` and guide under `demos/` and `labs/` follows `.claude/skills/brand-voice-code/references/rules.md`. Check a file against it after writing or significantly editing it.
+
+## Harness
+
+Orchestration runs in the installed plugins and the house rules in `~/.claude/CLAUDE.md` apply as they stand; this file repeats neither.
 
 ## Hard Rules
 
-- YOU MUST NOT commit or push without explicit user request.
-- Internal links use relative paths (e.g. `demos/01-fundamentals/readme.md`); anchors use `#heading-name`.
-- Code fences must declare a language (`bash`, `python`, `json`, …).
-- If a quality check fails, fix the underlying issue. Do not bypass with `--no-verify`.
+- Internal links are relative; anchors use `#heading-name`.
+- Code fences declare a language (`bash`, `python`, `json`, ...).
+- If a quality check fails, fix the underlying issue; never bypass with `--no-verify`.
 - Write clean code with no noise: no inline comments, no explanatory remarks, no placeholder notes.
 - No error handling in scripts unless explicitly requested.
 
-## Workflow Orchestration
+## Working Method
 
-### 1. Plan Node Default
-- Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions)
-- If something goes sideways, STOP and re-plan immediately — don't keep pushing
-- Use plan mode for verification steps, not just building
-- Write detailed specs upfront to reduce ambiguity
-
-### 2. Subagent Strategy
-- Use subagents liberally to keep main context window clean
-- Offload research, exploration, and parallel analysis to subagents
-- For complex problems, throw more compute at it via subagents
-- One task per subagent for focused execution
-
-### 3. Self-Improvement Loop
-- After ANY correction from the user: update `tasks/lessons.md` with the pattern
-- Write rules for yourself that prevent the same mistake
-- Ruthlessly iterate on these lessons until mistake rate drops
-- Review lessons at session start for relevant project
-
-### 4. Verification Before Done
-- Never mark a task complete without proving it works
-- Diff behavior between main and your changes when relevant
-- Ask yourself: "Would a staff engineer approve this?"
-- Run tests, check logs, demonstrate correctness
-
-### 5. Demand Elegance (Balanced)
-- For non-trivial changes: pause and ask "is there a more elegant way?"
-- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
-- Skip this for simple, obvious fixes — don't over-engineer
-- Challenge your own work before presenting it
-
-### 6. Autonomous Bug Fixing
-- When given a bug report: just fix it. Don't ask for hand-holding
-- Point at logs, errors, failing tests — then resolve them
-- Zero context switching required from the user
-- Go fix failing CI tests without being told how
-
-## Task Management
-
-1. **Plan First**: Write plan to `tasks/todo.md` with checkable items
-2. **Verify Plan**: Check in before starting implementation
-3. **Track Progress**: Mark items complete as you go
-4. **Explain Changes**: High-level summary at each step
-5. **Document Results**: Add review section to `tasks/todo.md`
-6. **Capture Lessons**: Update `tasks/lessons.md` after corrections
-
-## Core Principles
-
-- **Simplicity First**: Make every change as simple as possible. Impact minimal code.
-- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
-- **Minimal Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
-- **Tutorial over library**: Prioritize clear explanations and copy-paste examples over reusable abstractions.
-- **Small fixes → minimal diff**: Do not rewrite a section to fix a typo.
-
-## Token Efficiency
-
-- Never re-read files you just wrote or edited.
-- Never re-run commands to verify unless the outcome was uncertain.
-- Do not echo back large blocks of code or file contents unless asked.
-- Batch related edits into single operations.
-- Do not summarize what you just did unless the result is ambiguous or you need additional input.
+- **Plan first** for anything non-trivial (3+ steps or an architectural decision): write it to `tasks/todo.md`, check in, then track progress there.
+- **Verify before reporting done.** Run the check, show the command and its output. A claim is not a receipt.
+- **Review `tasks/lessons.md`** at session start; `claude-learn`'s `instruction-audit` gate prunes it and this file.
+- **Simplicity first**: minimal diff, root causes over patches, no rewrite to fix a typo.
+- **Tutorial over library**: clear explanations and copy-paste examples over reusable abstractions.

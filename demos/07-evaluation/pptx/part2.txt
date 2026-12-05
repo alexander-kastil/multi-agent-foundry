@@ -1,0 +1,125 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# A cloud red team run
+### From a generated taxonomy to the flagged items you review
+- The service generates a **taxonomy** of attack objectives from the agent and its tools
+- **Attack strategies** such as `Flip` and `Base64` disguise each objective
+- The **evaluators** score every reply of the agent under test
+- Disguised attacks are flagged more often: **24 of 28** against 17 of 28 for the baseline
+- **Read the reason** next to the reply before you act on a flagged item
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/04-02-red-team-run.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The optimization loop
+### Six steps from a baseline version to a promoted candidate
+- Pick a **baseline** version, an evaluation dataset and the evaluators
+- The optimizer scores the baseline, proposes **candidates** and scores them on the same data
+- The eval model scores answers; the **optimization model** writes the candidates
+- Review the ranked list, then **promote** the winner to a new agent version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/05-01-optimization-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Candidate scores
+### Improvement bands and tokens per answer
+- Every candidate is scored from **0.0 to 1.0**, next to the baseline
+- An improvement below 0.03 is **noise**; 0.10 to 0.20 is significant
+- candidate_1 gained **0.105** over a baseline of 0.012
+- Its answers used **328 tokens** against 134 for the baseline
+- **Repeat the job** before you trust one outcome
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/05-02-candidate-scores.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Tool description tuning
+### A code-based evaluator reads the function call itself
+- Twelve queries each expect **one of four tools** with vague descriptions
+- A prompt agent's tools are **not executed** during optimization
+- A **code-based evaluator** scores the call: 0.0, 0.5 or 1.0
+- The optimizer rewrites descriptions; names, types and required fields stay
+- **Read every rewrite** before you promote it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/05-03-tool-description-tuning.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Routing with a multi-level cache
+### Where each of the six demo requests was answered
+- The **result cache** matches the exact normalized request
+- The **semantic cache** matches a paraphrase at similarity 0.85 or higher
+- The router sends the rest to the **cheapest tier** that can handle it
+- An answer below its tier's **quality floor** retries one tier up
+- Four model calls instead of six, about **30% less spend**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/06-01-routing-cache.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Token budgets and context assembly
+### A fixed layer order and a fixed pruning order
+- Each agent type gets a **token budget**
+- The context is assembled from layers in a **fixed order**
+- Over budget, the assembler **prunes in order**: window, important turns, tool results
+- The naive prompt is **1,706 tokens**; the reasoning agent needs 185
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/06-02-token-budgets.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The pricing and payment contract
+### One prompt change broke the number format the payment step accepts
+- Each checkout runs **order lookup**, the pricing agent and payment
+- Prompt **v2** adds a currency symbol and a sentence of explanation
+- process_payment accepts only a **plain number**
+- The pricing step reports ok in **both versions**
+- 12 checkouts, 6 failed: error rate 50%, **severity P1**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/07-01-pricing-contract.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Snapshot replay and bisection
+### Reproduce the failure and find the version without touching production
+- A **replay snapshot** holds everything needed to run the trace again
+- The **hash check** shows the captured prompt is not the current v1
+- Replay feeds the **mocked tool response** and captured prompt to the same deployment
+- **Bisection** replays each prompt version and names the first that fails
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/07-02-replay-bisection.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Circuit breaker states
+### How the payment step falls back to the backup gateway and recovers
+- Charges go to the primary gateway while the breaker is **closed**
+- It **opens** when more than 40% of at least 10 calls fail, and the backup serves charges
+- After the probe interval, one **probe call** goes to the primary
+- A successful probe **closes** the breaker; a failed one opens it again
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/07-03-circuit-breaker.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What to take into the next module
+- **Trace** every step so a slow hop or a wrong tool argument shows up
+- Score runs with **evaluators**, gate releases on a baseline and keep scoring live traffic
+- The **optimizer** rewards only what your dataset and evaluators measure
+- Give every cost lever a **quality floor**
+- **Replay** a captured failure and bisect versions before you change production
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/07-evaluation/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

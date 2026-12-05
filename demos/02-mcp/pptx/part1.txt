@@ -1,0 +1,94 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 8 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# MCP servers for Foundry agents
+### From the first line of code to a hosted, secured and shared endpoint
+- **Build and debug** servers in C# and Python with the MCP Inspector
+- **Protect** them with Microsoft Entra ID and **host** them on Azure Functions
+- **Harden** them against backend failures and **publish** them once through a Foundry toolbox
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/00-01-mcp-for-agents.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### The path through the module
+- Build one HR server in **C# and Python** with tools, resources and prompts
+- Compare **stdio** and **Streamable HTTP**, and debug with the MCP Inspector
+- Protect the server with **Microsoft Entra ID** and host it on **Azure Functions**
+- Harden it against backend outages, then publish it once in a **Foundry toolbox**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Tool schemas from C# and Python
+### What tools/list returns for search_employees in each SDK
+- **Attributes in C#**: `[McpServerTool]` and `[Description]` set the name and the description
+- **Decorators in Python**: the docstring and the type hints become description and JSON Schema
+- **Annotations**: `ReadOnly = true` and `read_only_hint=True` both become `readOnlyHint`
+- **Argument names**: `searchTerm` in C#, `search_term` in Python, so clients read `tools/list`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/01-01-tool-schemas.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# How an agent calls an MCP tool
+### agent.py, a Foundry model and the HR server in eight messages
+- **Discovery**: `MCPStreamableHTTPTool` lists the tools and their schemas
+- **Choice**: the model reads the schemas and asks for `search_employees`
+- **Execution**: the agent runs the `tools/call` and hands the result back
+- **Proof**: the answer names Marie Dubois, whose data exists only in the server
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/01-02-agent-tool-call.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Server processes per transport
+### stdio starts one per client, Streamable HTTP shares one
+- **stdio**: the client launches the server as a child process
+- **Standard streams**: stdin and stdout carry JSON-RPC, stderr carries the logs
+- **Streamable HTTP**: one server on `127.0.0.1:47004` serves every client
+- **Process ids**: new on every stdio run, the same on every HTTP run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/02-01-server-processes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Two protocol eras on the wire
+### A session handshake in 2025-11-25, self-contained requests in 2026-07-28
+- **2025-11-25**: `initialize` returns an `Mcp-Session-Id` that every later request repeats
+- **2026-07-28**: no handshake and no session, one `POST` per call
+- **Routing headers**: `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` mirror the body
+- **Both eras**: the C# and Python SDKs answer both on the same endpoint
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/02-02-protocol-eras.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Requests through the protected server
+### Five demo requests and the stage of mcp-auth-cs that answers each
+- **No token**: `401` with a `resource_metadata` pointer
+- **Other audience**: a valid Entra token for Azure Resource Manager also gets `401`
+- **Read token**: `list_employees` runs, `add_employee` gets `403 insufficient_scope`
+- **Step-up**: with `hr.write` the same call returns `Added Ida Berger`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/03-01-protected-requests.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# From app registration to token checks
+### How the Entra settings of m2-mcp-hr-api reach the token and the server
+- **Audience**: the Application ID URI and v2 tokens make `aud` the API's client ID
+- **Issuer**: v2 tokens carry the v2.0 issuer that `ValidIssuer` expects
+- **Scopes**: the Azure CLI, pre-authorized for `hr.read`, gets a token with `scp` `hr.read`
+- **Claim names**: `MapInboundClaims = false` keeps `scp` readable for the scope check
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/02-mcp/pptx/images/03-02-registration-token-checks.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

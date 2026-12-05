@@ -30,7 +30,8 @@ Every topic pairs learning prose with a runnable demo against a Microsoft Foundr
 
 | Command | Usage |
 |---|---|
-| `/microsoft-agent-framework` | Load the Agent Framework and Foundry skill before you scaffold, fix or deploy agent code |
+| `/microsoft-agents:maf-agents` | Load the Agent Framework skill before you scaffold or fix agent code |
+| `/microsoft-agents:foundry-agents` | Load the Foundry skill before you deploy agent code |
 | `/find-skills` | Search for installable skills that match an agent task, for example MCP or evaluation helpers |
 | `/model` | Switch the Claude model while you iterate on agent instructions and tool descriptions |
 | `/cost` | Check the token cost of a session, useful next to the compaction and progressive disclosure demos |

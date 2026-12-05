@@ -1,0 +1,119 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Workflows & Multi-Agent Orchestration
+### Business processes on the Agent Framework workflow engine
+- **Workflows** as typed graphs, with checkpoints and human requests
+- **Orchestration builders** for sequential, concurrent, handoff, group chat and Magentic patterns
+- **Applied patterns**: planners, resilient hubs and declarative YAML workflows
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/00-01-workflows-orchestration.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### The path through the module
+- **Workflows**: executors, edges and supersteps, then checkpoints and human requests
+- **Orchestration builders** for sequential, concurrent, handoff, group chat and Magentic patterns
+- **Task decomposition** with a planner whose dependency graph runs in waves
+- **Resilience** with status envelopes, a circuit breaker, a quorum and a supervisor
+- **Declarative YAML and functional workflows**, and the migration of portal workflows
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Supersteps in a fan-out run
+### Three one-second checks finish in one second
+- Each **superstep** routes every pending message, then runs all target executors at the same time
+- A **barrier** waits for all of them before the next superstep starts
+- `add_fan_out_edges` puts the duplicate, vendor and budget checks into one superstep: 1.0s instead of 3.0s
+- `add_fan_in_edges` hands `aggregate` one list, and it runs once, after the barrier
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/01-01-supersteps-fan-out.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Executors and agent nodes
+### An agent takes the same place in the graph as a function
+- The **type contract**: `WorkflowContext[Invoice]` sends invoices, `WorkflowContext[Never, str]` yields text
+- `send_message` feeds the next node, `yield_output` reaches the caller of `workflow.run`
+- An **agent** passed to `add_edge` becomes an agent executor, fed by an `AgentExecutorRequest`
+- `build()` checks that the message types match across every edge
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/01-02-executors-agent-nodes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# One approval across two processes
+### The pending request waits in the checkpoint folder
+- `submit.py` runs intake, the summarizer agent and the approval gate, then exits at the **request**
+- **FileCheckpointStorage** writes one checkpoint per superstep; superstep 3 holds the open request
+- `decide.py` builds a new workflow object and resumes from the latest checkpoint
+- The request comes back with the same id, and `responses=` delivers the answer
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/02-01-approval-two-processes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Resume and rewind
+### Pick the checkpoint that matches what should run again
+- Any checkpoint is a valid **start point** for `decide.py`
+- **Resume** at superstep 3: same request id, the stored summary, no new agent call
+- **Rewind** to superstep 1: the summarizer runs again and raises a new request
+- Agent calls after the chosen superstep repeat and are billed
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/02-02-resume-and-rewind.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Three orchestration builders
+### Pass in agents, get back an ordinary workflow
+- **SequentialBuilder** runs writer, reviewer and polisher in list order; each sees the earlier conversation
+- **ConcurrentBuilder** sends one proposal to finance, security and compliance at once, then aggregates
+- **HandoffBuilder** lets `triage_agent` pass the conversation to `billing_agent` or `technical_agent`
+- Each builder returns an ordinary `Workflow` with events, outputs, checkpoints and requests
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/03-01-orchestration-builders.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Handoff with a tool approval
+### The driver loop answers every request the workflow raises
+- `triage_agent` hands the duplicate-charge question to **billing_agent**
+- `lookup_charges` is `never_require` and runs without a pause
+- `issue_refund` is `always_require`: the workflow pauses for a **function approval**
+- A **HandoffAgentUserRequest** asks for the user's reply; `terminate()` ends the conversation
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/03-02-handoff-tool-approval.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Speaker selection in group chat
+### Round robin and an orchestrator agent on the same slogan team
+- **Selection function**: plain Python maps the round number to the next speaker
+- Round robin ran **four turns**, although the reviewer approved in turn 2
+- **Agent orchestrator**: a model reads the chat, picks the speaker and can end it
+- The orchestrated chat ended after **two turns** with the approved slogan
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/04-01-speaker-selection.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Magentic manager loop
+### Task ledger, plan review and a progress ledger every round
+- **Task ledger**: known facts, facts to look up and a plan, announced as `PLAN_CREATED`
+- **Plan review** pauses with `request_info`: `approve()` proceeds, `revise()` replans
+- **Progress ledger** answers five questions every round and names the next speaker
+- Too many stalls reset and replan; **loop limits** bound the whole run
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/04-02-manager-loop.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

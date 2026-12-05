@@ -10,13 +10,16 @@ media-source: nano-banana
 media-file: demos/07-evaluation/pptx/images/00-01-evaluation-observability.jpg
 visual-prompt: >
   ONE single continuous photograph taken with one camera in one moment: no split screen, no diptych, no
-  collage. Two software engineers, a woman and a man in their late twenties to mid thirties in modern
-  work-casual clothes, stand at a tall light-oak standing desk in front of a large wall monitor that
-  shows softly blurred trace timelines and bar charts in pastel colours; she points at one tall bar on
-  the chart while he holds an open laptop and nods. Both people centred in the frame, seen from the side
-  at eye level, the monitor behind them. Modern, light, bright and friendly: high-key natural daylight,
-  white and light-oak contemporary interior, soft pastel accents in light blue, mint and lavender, green
-  plants, 2020s design. Screens show only soft blurred shapes and colours, never readable UI. 2:3
+  collage. Two software engineers, a man in his early thirties and a woman in her late twenties in modern
+  work-casual clothes, sit side by side at a long shared light-oak worktable in a bright open engineering
+  studio, each behind an open plain silver laptop with no logo on it. She has just sent one request from
+  her laptop, and both lean towards his screen, turned three-quarters toward the camera, where that one
+  request appears as a softly blurred cascade of nested horizontal pastel bars stepping down to the
+  right, one bar far longer than the rest in soft amber; he taps the trackpad to open the amber bar while
+  she watches with a curious smile. Both people centred in the frame, faces and hands fully visible, seen
+  from the front at eye level, a tall green plant behind them. Modern, light, bright and friendly:
+  high-key natural daylight, white and light-oak contemporary interior, soft pastel accents in light
+  blue, mint and lavender, green plants, 2020s design. Screens show only soft blurred shapes and colours, never readable UI. 2:3
   portrait, contemporary editorial photography. Avoid: readable text, logos, watermarks, extra people,
   dark or moody lighting, vintage or retro decor, grime, clutter.
 order: 1
@@ -24,8 +27,8 @@ source: demos/07-evaluation/readme.md
 gamma_prompt: >
   Title slide "Evaluation, Observability & Optimization" with subtitle "From traces to incident
   response". Side-accent layout: title, subtitle and three bullets on the left on plain white, the
-  provided portrait photograph of two engineers at a wall monitor filling the right side, no text over
-  the photo. Use exactly the one image given for this card; do not generate or add any other images,
+  provided portrait photograph of two engineers following one request's trace at their laptops filling
+  the right side, no text over the photo. Use exactly the one image given for this card; do not generate or add any other images,
   icons or logos.
 ---
 

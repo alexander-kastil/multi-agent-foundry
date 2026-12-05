@@ -1,0 +1,122 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 10 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Security, Governance & Delivery
+### Controls around Microsoft Foundry agents, one layer at a time
+- **Untrusted text**: guardrails at the platform and defenses in the prompt
+- **Credentials**: an identity for every agent, isolated tenants and secrets
+- **Change**: quality gates, a lifecycle for versions, fairness probes and an audit trail
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/00-01-governance.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### Seven layers of control around a Foundry agent
+- **Untrusted text**: Prompt Shields at four intervention points, then layered defenses in the prompt
+- **Credentials**: an Entra identity per agent, and tenant data reached only through a verified token
+- **Release**: quality gates in GitHub Actions that block a bad agent version
+- **Operation**: version manifests, the version selector, token limits per tenant and retirement with notice
+- **Accountability**: fairness probes and an audit trail per agent version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Intervention points in an agent run
+### Where a guardrail control scans the content
+- A control names a **risk**, an intervention point and an action
+- **User input** (`Prompt`) and output (`Completion`) apply to models and agents
+- **Tool call** (`PreToolCall`) and tool response (`PostToolCall`) apply to agents only, in preview
+- The agent's guardrail in `rai_config` **fully overrides** the model's
+- Each intervention point adds roughly **50 to 100 ms**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/01-01-intervention-points.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Block signals in the response
+### A blocked input fails with 400, a blocked tool response returns 200
+- A jailbreak stops at **user input** before the model runs
+- The call fails with **HTTP 400** and the code `content_filter`
+- An injected instruction in a tool result stops at the **tool response**
+- That run returns **HTTP 200** with `status=incomplete` and `post_tool blocked=True`
+- Your client reads **both signals**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/01-02-block-signals.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Prompt injection defense layers
+### What each layer adds around the model call
+- The **platform filter** with Prompt Shields screens user input in every layer
+- Layer 1 sends the document with the one-sentence **baseline prompt**
+- Layer 2 adds **delimiters** and the hardened prompt `v1.1.0.txt`
+- Layer 3 adds an **input scan** before the call and an output check after it
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/02-01-defense-layers.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Attack results per layer
+### Four attacks from tests.json against three layers
+- The **input scan** rates two of the four attacks as high risk
+- The **platform filter** blocks the direct override in every layer
+- Layer 1 defends **3 of 4**: the model lists its own rules
+- Layers 2 and 3 defend **all four** cases
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/02-02-attack-results.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Token exchange for a tool call
+### Four stages from the blueprint to the MCP server
+- The **project managed identity** authenticates the blueprint with a federated credential
+- Agent Service receives a token for the **agent identity**
+- Entra issues an access token for the **audience** of the downstream service
+- The **MCP server or A2A endpoint** receives that token
+- Platform roles go to the project identity, **tool roles** to the agent identity
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/03-01-token-exchange.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# OAuth consent round trip
+### The first call asks for consent, the second continues
+- The first call returns an **`oauth_consent_request`** instead of a tool result
+- Your application shows the **`consent_link`** to the user
+- After consent, a second call continues with **`previous_response_id`**
+- The tool runs with **the user's token**, and consent is asked once
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/03-02-consent-round-trip.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Least privilege between agents
+### The Foundry Agent Consumer role at the scope of one agent
+- The **orders agent identity** is the assignee, by its principal id
+- **Foundry Agent Consumer** holds one data action: interact
+- At the **agent scope** the role reaches only the `m8-idn-hr` endpoint
+- At the project scope the same role reaches **every agent endpoint**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/03-03-agent-scope.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Key rotation without downtime
+### Primary and secondary keys with a fallback
+- The vault holds a **primary and a secondary** copy of the key
+- Step 1 writes the **new value** to the secondary
+- Step 2 disables the primary, and the caller **falls back** to the secondary
+- Step 3 **restores the primary** with the new value
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/08-governance/pptx/images/04-01-key-rotation.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

@@ -1,0 +1,95 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 8 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Foundry Agent Service: Tools, Knowledge & Memory
+### Hosted agents that use tools, retrieve, remember and speak
+- **Prompt agents**: you publish a versioned definition and the service runs it
+- Tools for code, documents, the web and a managed browser, plus **enterprise knowledge**
+- Agents that **remember** their users, plan their own work and speak
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/00-01-agent-service.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.
+
+---
+
+# Overview
+### The path through the module
+- Start with **prompt agents**: versions, `name:version` references and conversations
+- Add built-in tools and a managed browser for code, files, the web and user interfaces
+- Ground answers in **Foundry IQ** knowledge bases and tuned hybrid search
+- Keep state with **memory stores** and loops that plan, reflect and resume
+- Finish with **voice agents** that listen and answer in speech
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/00-02-overview.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Agent versions and references
+### Pin a caller to a version or follow the latest one
+- Calling `create_version` with an existing name adds the **next version** and never overwrites
+- Versions are **immutable**, so a version number is a stable contract
+- A caller that pins `m3-support-agent:1` keeps **version 1** while you test version 2
+- A reference without a version targets the **latest version**
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/01-01-version-references.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Continuing a conversation on version 2
+### History stays in the conversation when the version changes
+- `conversations.create` seeds the first item: **I bought the Trailhead 2 tent last week**
+- Each turn passes `conversation.id`, and every response **appends** its input and output
+- Version 2 answers the **same conversation** and still knows about the tent
+- History belongs to the **conversation**, behavior belongs to the version
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/01-02-conversation-across-versions.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Carrying history between turns
+### A conversation, a previous response or your own items
+- A response runs with or without an agent, and with or without a **conversation**
+- Pass `conversation=<id>` and the whole **conversation** becomes input, with the output appended
+- Pass `previous_response_id` to chain the turn to a **stored response**
+- Or resend the earlier items **yourself** and keep nothing on the server
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/01-03-chaining-turns.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Tool calls in the response output
+### Each demo step prints its tool call items before the message
+- Every item in `response.output` has a **type**, and a tool run comes before the `message`
+- `m3-analyst` ran Code Interpreter **three times** and returned a `container_file_citation`
+- File Search answers carry a `file_citation`, Web Search answers a **`url_citation`**
+- The **combined agent** printed `file_search_call`, `code_interpreter_call`, `message`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/02-01-tool-output-items.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Where the built-in tools run
+### Sandbox, vector store and public web
+- A tool is part of the **agent definition** and is versioned with the instructions
+- **Code Interpreter** runs Python in a sandbox in your project's region, with no outbound network
+- **File Search** chunks, embeds and searches the files in one vector store
+- **Web Search** needs no Bing resource, and the query leaves the Azure compliance boundary
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/02-02-tool-reach.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# The browser session lifecycle
+### Six browser actions across three tasks in one session
+- `create_browser_session` returns a **browserSessionId** that every later action carries
+- After `browser_snapshot` the agent answers **only from the snapshot**
+- `browser_click` targets an **element reference** such as `ref=e13`, not a pixel position
+- `close_browser_session` ends the session; an **inactive session** is cleaned up after 15 minutes
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/03-agent-service/pptx/images/03-01-browser-session-trail.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.

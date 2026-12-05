@@ -1,0 +1,108 @@
+Apply the Integrations House theme: Montserrat bold headings, Poppins body, #1B365D accent. Create exactly 9 cards, one per section below, in this order. Keep the card text exactly as given. The Image and Layout lines are instructions, never visible text. Use exactly the one image URL given for each card; do not generate or add any other images, icons or logos. Keep body text at the normal body size on every card; never shrink text to fit.
+
+# Prompt chain with a gate and a branch
+### Code checks the metrics and picks the valuation prompt between agent calls
+- Agents run in a **fixed order**, with ordinary code between the calls
+- **validate_metrics** stops an out-of-range extraction before the next model call
+- **BRANCHES** turns the classifier's label into the valuation prompt with a dictionary lookup
+- The cheapest and most **predictable** form of decomposition
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/05-01-prompt-chain.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Running the plan in waves
+### A planner draws the graph and a short loop runs it
+- **meta_agent_planner** turns the query and the registry into a JSON plan with `depends_on`
+- A **wave** is every task whose dependencies are complete, run with `asyncio.gather`
+- Results go into `completed` and become **context** for the next wave
+- No ready task is a **guard**: a cycle raises `ValueError` instead of looping forever
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/05-02-plan-waves.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Handoff collaboration with turn limits
+### What the analyst finds decides which specialist comes next
+- **No plan**: the SEC filing analyst starts and acts on what it finds
+- Foreign revenue above **30 percent** triggers the handoff to the risk assessor
+- The risk assessor is a **terminal specialist** with no outgoing handoff
+- **Autonomous mode** runs without user input; `turn_limits` caps each agent at two turns
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/05-03-handoff-limits.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Spoke calls with a status envelope
+### invoke_spoke returns a status instead of raising
+- `invoke_spoke` is the **single door** from the hub to the four spoke agents
+- A circuit check, a semaphore for two calls and `asyncio.wait_for` guard every call
+- Every outcome comes back as a **status**: `success`, `timeout`, `error` or `circuit_open`
+- The hub reads the status, names what is missing and continues with what it has
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/06-01-spoke-envelope.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Circuit breaker
+### After three timeouts the next call returns at once
+- The breaker counts **consecutive failures** per spoke
+- At `FAILURE_THRESHOLD = 3` it opens, and calls get `circuit_open` back at once
+- It stays open for `COOLDOWN_SECONDS = 60`, then the next call goes through
+- A success resets the counter to 0
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/06-02-circuit-breaker.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Quorum over parallel spokes
+### Two of three answers are enough
+- `parallel_research` calls three spokes at once with `asyncio.gather`
+- `required=2` sets the **quorum**: two successes out of three are enough
+- One timed-out spoke still gives `success` and is listed in `missing`
+- Below the quorum the status is `insufficient_quorum`, with no answer made up
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/06-03-quorum-parallel-spokes.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Pause and resume in a functional workflow
+### Finished @step results come from the cache
+- `@workflow` and `@step` write the pipeline as one async Python function
+- `ctx.request_info` pauses the run, which ends as `IDLE_WITH_PENDING_REQUESTS`
+- The resume passes the reviewer's answer as `responses={"review": ...}`
+- `@step` results are **cached**: `write_draft` is bypassed and only the reviser calls the model
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/07-01-functional-pause-resume.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Running an exported Foundry workflow
+### Local agents registered under the Foundry names
+- `export_workflow.py` saves version 1 of `m5-support-router` as `exported.workflow.yaml`
+- The YAML calls agents by name: `m5-classifier`, `m5-billing` and `m5-technical`
+- `run_migrated.py` registers local agents under **the same names** and loads the file with `WorkflowFactory`
+- Both runs route the three messages to billing, technical and other
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/07-02-exported-workflow-yaml.png
+Layout: Two columns. Left column: the bullets. Right column, wider than the left: the provided diagram as an inline content image at its natural 16:9 aspect ratio, scaled to fit the column, never cropped, never used as a background or side accent.
+
+---
+
+# Takeaways
+### What to take into the hosting module
+- Model fixed steps as a typed graph; **supersteps** make fan-out and fan-in predictable
+- **Checkpoints** at superstep boundaries let a run wait for a person and resume in another process
+- Pick the builder by control flow, and bound every manager loop with round and stall limits
+- Return a **status** from every spoke call, and decide in advance how many answers are enough
+- Export portal workflows as YAML before December 1, 2026 and run them with `WorkflowFactory`
+
+Image: https://raw.githubusercontent.com/alexander-kastil/multi-agent-foundry/master/demos/05-orchestration/pptx/images/99-01-takeaways.jpg
+Layout: Text on the left half on plain white, the photograph as a side accent filling the right half, no text over it.

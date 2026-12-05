@@ -41,3 +41,8 @@ pip-delete-this-directory.txt
 # Environment files with secrets
 .env
 demos/**/appsettings.json
+
+# Claude Code session files: time ledger, personal settings, scheduler lock
+.time/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

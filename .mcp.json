@@ -82,6 +82,13 @@
 				"--stdio"
 			],
 			"type": "stdio"
+		},
+		"worktime-mcp": {
+			"type": "http",
+			"url": "https://worktime-mcp.integrations.at/mcp",
+			"headers": {
+				"X-API-Key": "${WORKTIME_MCP_KEY}"
+			}
 		}
 	},
 	"inputs": []
