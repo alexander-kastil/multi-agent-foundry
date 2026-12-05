@@ -85,11 +85,12 @@ def build_workflow():
 app = FastAPI(title="AG-UI server")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-add_agent_framework_fastapi_endpoint(app, desk_agent, "/")
+add_agent_framework_fastapi_endpoint(app, desk_agent, "/", single_user=True)
 add_agent_framework_fastapi_endpoint(
     app,
     AgentFrameworkWorkflow(workflow_factory=lambda thread_id: build_workflow(), name="ticket-workflow"),
     "/workflow",
+    single_user=True,
 )
 
 if __name__ == "__main__":

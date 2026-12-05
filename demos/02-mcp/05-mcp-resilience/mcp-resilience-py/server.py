@@ -2,7 +2,7 @@ import hmac
 import os
 import uvicorn
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -25,7 +25,7 @@ registry.register_instance("lookup_drug_interaction", "drugs-canary", "1.1.0", c
 router = ToolRouter(registry)
 circuit = CircuitBreaker(CircuitBreakerConfig(failure_threshold=3, recovery_timeout=10.0, success_threshold=2))
 
-mcp = FastMCP("northwind-drug-tools")
+mcp = MCPServer("northwind-drug-tools")
 
 
 @mcp_retry_with_backoff(max_attempts=3, base_delay_seconds=0.2, max_delay_seconds=2)

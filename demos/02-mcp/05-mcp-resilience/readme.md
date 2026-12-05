@@ -156,9 +156,9 @@ Polly measures a failure ratio over a sampling window and not a consecutive coun
 
 ## Agent Framework and the mcp Version
 
-The Python demo connects Microsoft Agent Framework to the server with `MCPStreamableHTTPTool`. An earlier version of this demo pinned `mcp` below 2.0 because Agent Framework 1.19 could not read the 2.x initialize result. That is still true for `agent-framework-core` 1.22.0, which fails with `AttributeError: 'InitializeResult' object has no attribute 'protocolVersion'` against `mcp` 2.3.0.
+The Python demo connects Microsoft Agent Framework to the server with `MCPStreamableHTTPTool`. An earlier version of this demo pinned `mcp` below 2.0 because Agent Framework 1.22 and earlier could not read the 2.x initialize result. Agent Framework 1.23 and later use the `mcp` 2.x client.
 
-The project therefore pins `mcp==1.30.0` for the server and the agent, and the server uses the `FastMCP` class of the 1.x line.
+The project therefore pins `agent-framework-core` 1.26.0 and `mcp==2.3.0` for the server and the agent, and the server uses the `MCPServer` class of the 2.x line.
 
 ## Hands-On Demo
 

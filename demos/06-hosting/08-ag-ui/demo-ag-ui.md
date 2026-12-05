@@ -54,7 +54,7 @@ desk_agent = Agent(
     tools=[lookup_ticket, close_ticket],
 )
 
-add_agent_framework_fastapi_endpoint(app, desk_agent, "/")
+add_agent_framework_fastapi_endpoint(app, desk_agent, "/", single_user=True)
 ```
 
 The C# server does the same with `MapAGUIServer`, and wraps the closing tool so it needs approval.
@@ -188,6 +188,7 @@ add_agent_framework_fastapi_endpoint(
     app,
     AgentFrameworkWorkflow(workflow_factory=lambda thread_id: build_workflow(), name="ticket-workflow"),
     "/workflow",
+    single_user=True,
 )
 ```
 

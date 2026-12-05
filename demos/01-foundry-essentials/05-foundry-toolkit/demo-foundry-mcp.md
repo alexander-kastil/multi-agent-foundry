@@ -100,7 +100,7 @@ McpClient client = await McpClient.CreateAsync(new HttpClientTransport(
 IList<McpClientTool> tools = await client.ListToolsAsync();
 ```
 
-`BearerTokenHandler` is a small `HttpClientHandler` in `FoundryMcp.cs` that asks `DefaultAzureCredential` for a token with the `https://mcp.ai.azure.com/.default` scope and sets it as the bearer header on every request. The `ModelContextProtocol` 2.2.0 package supplies `McpClient` and the transport.
+`BearerTokenHandler` is a small `HttpClientHandler` in `FoundryMcp.cs` that asks `DefaultAzureCredential` for a token with the `https://mcp.ai.azure.com/.default` scope and sets it as the bearer header on every request. The `ModelContextProtocol` 2.4.1 package supplies `McpClient` and the transport.
 
 ```bash
 .venv/Scripts/python list_tools.py

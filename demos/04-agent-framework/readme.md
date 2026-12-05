@@ -1,8 +1,8 @@
 # Module 4: Agent Framework: Agents, Tools & Skills
 
-Microsoft Agent Framework is the open-source SDK for building agents in Python and C#, generally available since 2026-04-02 (Python 1.22.0 and .NET 1.25.0 at the time of writing). One `Agent` class owns instructions, tools, sessions and middleware, and a chat client decides where the model runs, whether that is a Foundry deployment, an agent that Foundry owns, OpenAI, Azure OpenAI or Claude. This module builds that agent layer one concern at a time, from the client up to a harness agent that plans, acts and compacts its own context.
+Microsoft Agent Framework is the open-source SDK for building agents in Python and C#, generally available since 2026-04-02 (Python 1.26.0 and .NET 1.25.0 at the time of writing). One `Agent` class owns instructions, tools, sessions and middleware, and a chat client decides where the model runs, whether that is a Foundry deployment, an agent that Foundry owns, OpenAI, Azure OpenAI or Claude. This module builds that agent layer one concern at a time, from the client up to a harness agent that plans, acts and compacts its own context.
 
-Every topic pairs learning prose with a runnable demo against a Microsoft Foundry project. The Python projects use `agent-framework-core` 1.22.0 with `agent-framework-foundry` 1.15.0, and the C# projects use `Microsoft.Agents.AI` 1.25.0 with `Microsoft.Agents.AI.Foundry` 1.5.0. Each project folder holds the finished code, a pinned `requirements.txt` or `.csproj`, and an `.env.example` that you copy to `.env`.
+Every topic pairs learning prose with a runnable demo against a Microsoft Foundry project. The Python projects use `agent-framework-core` 1.26.0 with `agent-framework-foundry` 1.16.2, and the C# projects use `Microsoft.Agents.AI` 1.25.0 with `Microsoft.Agents.AI.Foundry` 1.5.0. Each project folder holds the finished code, a pinned `requirements.txt` or `.csproj`, and an `.env.example` that you copy to `.env`.
 
 ![The seven topics of the module as numbered cards, from chat clients through sessions, context providers, middleware, tools and skills to the harness agent](./pptx/images/00-02-overview.svg)
 

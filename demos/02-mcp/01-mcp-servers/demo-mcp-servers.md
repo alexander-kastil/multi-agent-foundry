@@ -197,7 +197,7 @@ Expected result: the Python client prints the same lines as in step 4. The Inspe
 
 ## Step 6: Let a Foundry model call the server
 
-`hr-agent-py` connects Agent Framework to the Python server. It needs its own environment because `agent-framework-core` 1.22.0 requires `mcp` below 2.
+`hr-agent-py` connects Agent Framework to the Python server. It has its own environment and pins `agent-framework-core` 1.26.0 together with `mcp==2.3.0`, the same `mcp` release as the server.
 
 ```powershell
 cd ../hr-agent-py

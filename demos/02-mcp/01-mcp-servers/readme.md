@@ -2,7 +2,7 @@
 
 An agent that only knows what the model learned in training cannot read your HR directory, file a ticket, or check a policy. The Model Context Protocol (MCP) closes that gap with one contract: a server describes what it can do, and any MCP client can discover and call it. You write the server once and every host (an agent in Microsoft Foundry, Agent Framework, an IDE, the MCP Inspector) can use it.
 
-This topic builds one HR directory server twice, in C# on the official `ModelContextProtocol` 2.2.0 SDK and in Python on the official `mcp` 2.3.0 SDK. Both servers expose the same three primitives, and you will see how a model, an application and a user each get a different kind of control.
+This topic builds one HR directory server twice, in C# on the official `ModelContextProtocol` 2.4.1 SDK and in Python on the official `mcp` 2.3.0 SDK. Both servers expose the same three primitives, and you will see how a model, an application and a user each get a different kind of control.
 
 ## What an MCP Server Exposes
 
@@ -175,7 +175,7 @@ async with Agent(client=client, instructions="Use the hr tools for every questio
     result = await agent.run("Who on the team has baking skills, and which languages do they speak?")
 ```
 
-`agent-framework-core` 1.22.0 cannot read the initialize result of `mcp` 2.x and fails with `AttributeError: 'InitializeResult' object has no attribute 'protocolVersion'`. The agent project therefore pins `mcp==1.30.0` while the server project uses `mcp==2.3.0`, and the two live in separate virtual environments.
+`agent-framework-core` 1.22 and earlier cannot read the initialize result of `mcp` 2.x. From 1.23 on, Agent Framework uses the `mcp` 2.x client, so the agent project pins `agent-framework-core` 1.26.0 and `mcp==2.3.0`, like the server project, each in its own virtual environment.
 
 ## Hands-On Demo
 

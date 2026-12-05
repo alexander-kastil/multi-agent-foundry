@@ -6,7 +6,7 @@ An Agent Framework agent is two things glued together: an `Agent` that owns inst
 
 ## Agent and chat client
 
-Agent Framework is generally available (Python 1.22.0, .NET 1.25.0 at the time of writing). In Python the agent class is `Agent`; the older `ChatAgent` name is gone. The client is passed in through `client=` and the model name is always the `model` argument.
+Agent Framework is generally available (Python 1.26.0, .NET 1.25.0 at the time of writing). In Python the agent class is `Agent`; the older `ChatAgent` name is gone. The client is passed in through `client=` and the model name is always the `model` argument.
 
 ```python
 from agent_framework import Agent
@@ -93,7 +93,7 @@ The same classes serve Azure OpenAI. Passing `azure_endpoint` or `credential` se
 
 ## Claude through AnthropicClient
 
-Claude models run behind `AnthropicClient` from the separate `agent-framework-anthropic` package, which is published as a beta (`1.0.0b261015` at the time of writing). It reads `ANTHROPIC_API_KEY` and `ANTHROPIC_CHAT_MODEL` from the environment. Anthropic SDK 1.x does not support `temperature`, `top_p` or `top_k`; Agent Framework ignores them and logs a warning.
+Claude models run behind `AnthropicClient` from the separate `agent-framework-anthropic` package, which is published as a beta (`1.0.0b261112` at the time of writing). It reads `ANTHROPIC_API_KEY` and `ANTHROPIC_CHAT_MODEL` from the environment. Anthropic SDK 1.x does not support `temperature`, `top_p` or `top_k`; Agent Framework ignores them and logs a warning.
 
 ```python
 from agent_framework import Agent

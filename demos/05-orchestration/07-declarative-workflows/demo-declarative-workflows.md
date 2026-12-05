@@ -367,7 +367,7 @@ For code instead of YAML, Foundry Toolkit for Visual Studio Code offers **Genera
 | `AttributeError: 'FunctionalWorkflowDefinition' object has no attribute 'run'` | The definition was run without `build()` | Call `.build()` first |
 | `preview_feature_required` when publishing | Workflow agents are a preview feature | Create `AIProjectClient` with `allow_preview=True` |
 | YAML values starting with `=` are not evaluated | Python 3.14 or newer has no `powerfx` | Use Python 3.13 or earlier |
-| A variable set with `SetMultipleVariables` is blank | The `variables` mapping from the documentation was ignored by version 1.3.0 | Use one `SetVariable` per variable |
+| A variable set with `SetMultipleVariables` is blank | The `variables` mapping from the documentation is ignored by version 1.5.1 | Use one `SetVariable` per variable |
 
 ## Cleanup
 

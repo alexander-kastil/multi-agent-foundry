@@ -1,4 +1,4 @@
-agent-framework-ag-ui==1.6.0
-agent-framework-foundry==1.15.0
+agent-framework-ag-ui==1.8.1
+agent-framework-foundry==1.16.2
 azure-identity==1.26.0
 python-dotenv==1.2.4

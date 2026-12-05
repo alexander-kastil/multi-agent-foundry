@@ -1,8 +1,8 @@
 # Module 2: MCP Servers, Security & Hosting
 
-Agents become useful when they can reach your data and your systems, and the Model Context Protocol (MCP) is the common contract for that. This module takes a tool server from first line of code to a hosted, secured and shared endpoint that Microsoft Foundry agents consume. You build servers in C# on `ModelContextProtocol` 2.2.0 and in Python on `mcp` 2.3.0, debug them with the MCP Inspector, protect them with Microsoft Entra ID, host them on Azure Functions, harden them against backend failures and publish them once through a Foundry toolbox.
+Agents become useful when they can reach your data and your systems, and the Model Context Protocol (MCP) is the common contract for that. This module takes a tool server from first line of code to a hosted, secured and shared endpoint that Microsoft Foundry agents consume. You build servers in C# on `ModelContextProtocol` 2.4.1 and in Python on `mcp` 2.3.0, debug them with the MCP Inspector, protect them with Microsoft Entra ID, host them on Azure Functions, harden them against backend failures and publish them once through a Foundry toolbox.
 
-Every demo is a finished, run-verified project in the topic folder, and the guide walks through its code. The Python projects pin their own packages. Agent Framework 1.22.0 cannot yet read the initialize result of `mcp` 2.x, so the projects that connect an agent to a server use `mcp==1.30.0` in a separate environment from the servers that use `mcp==2.3.0`.
+Every demo is a finished, run-verified project in the topic folder, and the guide walks through its code. The Python projects pin their own packages. Agent Framework 1.26.0 runs on `mcp` 2.x, so the projects that connect an agent to a server and the servers themselves all use `mcp==2.3.0`, each in its own environment.
 
 ![The six topics in two rows: build, debug and protect a server in topics 01 to 03, then host, harden and publish it in topics 04 to 06](./pptx/images/00-02-overview.svg)
 

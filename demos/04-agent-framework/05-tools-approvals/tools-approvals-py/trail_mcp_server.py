@@ -1,6 +1,6 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("trail-data", log_level="WARNING")
+mcp = MCPServer("trail-data", log_level="WARNING")
 
 FORECASTS = {
     "tyrol": "clear morning, thunderstorms after 15:00, 9 C at 2000 m",
@@ -34,4 +34,4 @@ def reserve_bed(hut: str, persons: int) -> str:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run("stdio")

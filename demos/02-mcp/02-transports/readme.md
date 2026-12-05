@@ -77,7 +77,7 @@ In the new era every request carries its protocol version and client capabilitie
 
 The change also removed the standalone GET stream, resumable streams and server-initiated requests. Because no request depends on an earlier one, a load balancer can send each request to any instance.
 
-Both SDKs used in this module speak both eras. The C# `ModelContextProtocol` 2.2.0 and the Python `mcp` 2.3.0 answer a legacy `initialize` and a modern per-request call on the same endpoint. The Python `Client` defaults to `mode="auto"`, which probes `server/discover` and falls back to the `initialize` handshake.
+Both SDKs used in this module speak both eras. The C# `ModelContextProtocol` 2.4.1 and the Python `mcp` 2.3.0 answer a legacy `initialize` and a modern per-request call on the same endpoint. The Python `Client` defaults to `mode="auto"`, which probes `server/discover` and falls back to the `initialize` handshake.
 
 ## Choosing a Transport
 

@@ -10,7 +10,7 @@ Duration: about 40 minutes.
 
 - Python 3.12 or later and the .NET 10 SDK.
 - `az login` as a user with access to the Foundry project, and a chat model deployment (`gpt-5.4` in the class project).
-- Concepts: [Enterprise A2A: Discovery, Shared State & Conflicts](readme.md).
+- Concepts: [Enterprise A2A: Registry & Shared State](readme.md).
 
 ## Run it
 

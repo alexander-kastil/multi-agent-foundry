@@ -19,7 +19,7 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-Set `PROJECT_ENDPOINT`, `MODEL_DEPLOYMENT_NAME`, `TOOLBOX_NAME`, `SNIPPETS_MCP_URL` and `SNIPPETS_CONNECTION_NAME` in `.env`. The requirements pin `azure-ai-projects==2.7.0` because `agent-framework-foundry` 1.15.0 requires a release below 2.8. They also pin `agent-framework-foundry-hosting`, a beta package that provides `FoundryToolbox`, and `mcp==1.30.0` because Agent Framework 1.22.0 cannot read the initialize result of `mcp` 2.x.
+Set `PROJECT_ENDPOINT`, `MODEL_DEPLOYMENT_NAME`, `TOOLBOX_NAME`, `SNIPPETS_MCP_URL` and `SNIPPETS_CONNECTION_NAME` in `.env`. The requirements pin `azure-ai-projects==2.7.0`. They also pin `agent-framework-foundry-hosting`, a beta package that provides `FoundryToolbox`, and `mcp==2.3.0`, the `mcp` release that Agent Framework 1.26 runs on.
 
 ## Step 1: Create the toolbox
 
@@ -56,9 +56,8 @@ The first version became the default automatically.
 
 ```python
 token = DefaultAzureCredential().get_token("https://ai.azure.com/.default").token
-async with streamablehttp_client(URL, headers={"Authorization": f"Bearer {token}"}) as (read, write, _):
-    async with ClientSession(read, write) as session:
-        await session.initialize()
+async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {token}"}) as http_client:
+    async with Client(streamable_http_client(URL, http_client=http_client)) as session:
         tools = await session.list_tools()
 ```
 

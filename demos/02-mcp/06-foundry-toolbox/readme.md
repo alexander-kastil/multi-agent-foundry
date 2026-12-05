@@ -92,9 +92,8 @@ The toolbox endpoint is plain MCP over Streamable HTTP with a bearer token, so t
 
 ```python
 token = DefaultAzureCredential().get_token("https://ai.azure.com/.default").token
-async with streamablehttp_client(URL, headers={"Authorization": f"Bearer {token}"}) as (read, write, _):
-    async with ClientSession(read, write) as session:
-        await session.initialize()
+async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {token}"}) as http_client:
+    async with Client(streamable_http_client(URL, http_client=http_client)) as session:
         tools = await session.list_tools()
 ```
 

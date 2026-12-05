@@ -53,4 +53,4 @@ trigger:
           activity: No specialist matched, routing to a human.
 id: ""
 name: m5-support-router
-description: ""
+description: Portal workflow designer export. Foundry retired portal workflows on 2026-12-01; run this YAML in Agent Framework, Azure Logic Apps or through an agent-to-agent endpoint.

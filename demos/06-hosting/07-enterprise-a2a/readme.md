@@ -1,4 +1,4 @@
-# Enterprise A2A: Discovery, Shared State & Conflicts
+# Enterprise A2A: Registry & Shared State
 
 One A2A call between two agents is a solved problem: read the agent card, send a message, get a task back. Twenty agents owned by six teams, serving three client tenants, is a different problem. Somebody has to answer which agent is allowed to take this work, where the shared result lives, whose data it is, and what happens when two agents disagree.
 

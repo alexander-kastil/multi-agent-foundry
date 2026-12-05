@@ -47,7 +47,7 @@ from agent_framework.ag_ui import add_agent_framework_fastapi_endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
-add_agent_framework_fastapi_endpoint(app, desk_agent, "/")
+add_agent_framework_fastapi_endpoint(app, desk_agent, "/", single_user=True)
 ```
 
 In .NET the same job is `MapAGUIServer`, from the prerelease package `Microsoft.Agents.AI.Hosting.AGUI.AspNetCore`.
@@ -94,6 +94,7 @@ add_agent_framework_fastapi_endpoint(
     app,
     AgentFrameworkWorkflow(workflow_factory=lambda thread_id: build_workflow(), name="ticket-workflow"),
     "/workflow",
+    single_user=True,
 )
 ```
 

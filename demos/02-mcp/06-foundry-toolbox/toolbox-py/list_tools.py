@@ -4,8 +4,9 @@ import sys
 
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
-from mcp import ClientSession
-from mcp.client.streamable_http import streamablehttp_client
+import httpx2
+from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
 
 load_dotenv()
 
@@ -16,9 +17,8 @@ URL = f"{BASE}/versions/{VERSION}/mcp?api-version=v1" if VERSION else f"{BASE}/m
 
 async def main():
     token = DefaultAzureCredential().get_token("https://ai.azure.com/.default").token
-    async with streamablehttp_client(URL, headers={"Authorization": f"Bearer {token}"}) as (read, write, _):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
+    async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {token}"}) as http_client:
+        async with Client(streamable_http_client(URL, http_client=http_client)) as session:
             tools = await session.list_tools()
             print(f"{URL.split('/api/projects/')[1]}")
             for tool in tools.tools:

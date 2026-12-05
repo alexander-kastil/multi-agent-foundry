@@ -82,7 +82,7 @@ session = AgentSession(session_id="alex-trip")
 await agent.run("Hello", session=session, options={"store": False})
 ```
 
-The Redis and Cosmos packages are published as pre-releases (`1.0.0b261015` at the time of writing), so install them with `pip install agent-framework-redis --pre` or `pip install agent-framework-azure-cosmos --pre`. `RedisHistoryProvider` accepts `redis_url` or host and credentials plus `max_messages`; `CosmosHistoryProvider` accepts `endpoint`, `database_name`, `container_name` and a credential.
+The Redis and Cosmos packages are published as pre-releases (`1.0.0b261112` at the time of writing), so install them with `pip install agent-framework-redis --pre` or `pip install agent-framework-azure-cosmos --pre`. `RedisHistoryProvider` accepts `redis_url` or host and credentials plus `max_messages`; `CosmosHistoryProvider` accepts `endpoint`, `database_name`, `container_name` and a credential.
 
 ## Long-term memory with Foundry
 

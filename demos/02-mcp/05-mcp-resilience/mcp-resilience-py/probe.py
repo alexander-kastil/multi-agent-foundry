@@ -3,8 +3,9 @@ import json
 import time
 
 import httpx
-from mcp.client.session import ClientSession
-from mcp.client.streamable_http import streamablehttp_client
+import httpx2
+from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
 
 from support import BASE, HEADERS, admin, section, show, start_server
 
@@ -25,11 +26,9 @@ async def main():
         print("with key ->", httpx.get(f"{BASE}/health", headers=HEADERS).status_code)
 
         async with (
-            streamablehttp_client(f"{BASE}/mcp", headers=HEADERS) as (read, write, _),
-            ClientSession(read, write) as session,
+            httpx2.AsyncClient(headers=HEADERS) as http_client,
+            Client(streamable_http_client(f"{BASE}/mcp", http_client=http_client)) as session,
         ):
-            await session.initialize()
-
             section("Permanent error returns immediately")
             started = time.time()
             print(await call(session, 1, "zorbiflex", "aspirin"))

@@ -1,3 +1,24 @@
+# Agenda update: MCP gaps, Work IQ, toolboxes and routines (2026-12-05)
+
+Proposal and evidence: [assets/agenda-update/proposal.md](../assets/agenda-update/proposal.md). Order matters: pins first, then topics. Labs stay unwritten until a customer buys. No branch, commit or push unless the owner asks.
+
+- [ ] 1. In progress (maf-expert, owner-ordered): Python pins: `mcp==1.30.0` to mcp 2.x, `agent-framework` 1.22.0 to 1.26.0, foundry-hosting to 1.0.0b261112 in hr-agent-py, mcp-resilience-py, toolbox-py. Verify: fresh venv, `pip check`, demos run, grep empty.
+- [ ] 2. In progress (dotnet-expert, owner-ordered): C# pins: `ModelContextProtocol` 2.2.0 to 2.4.1 in the four 02-mcp C# projects, Foundry.Hosting to 1.28.0-preview. Verify: `dotnet build` and run.
+- [x] 3. Enterprise A2A: H1 of `demos/06-hosting/07-enterprise-a2a/readme.md` is now "Enterprise A2A: Registry & Shared State", matching the demos/readme.md bullet and the 06-hosting table. `toc-sync.py`: h1_mismatch=0. Open: the concepts link text in `demo-enterprise-a2a.md` line 13 still carries the old title.
+- [ ] 4. Spec 2026-07-28 and the sampling deprecation stated in 02-mcp readmes 01, 04, 05, 06.
+- [ ] 5. New 02-mcp/07 MCP Elicitation: Human Input Mid-Call and 02-mcp/08 MCP Tasks: Long-Running Tool Calls (maf-expert, dotnet-expert, guides, SVG). Verify: demos run for real.
+- [ ] 6. New 02-mcp/09 MCP on API Management & Logic Apps with provision and deprovision scripts (azure-expert). Verify: provisioned, run, torn down.
+- [ ] 7. New 03-agent-service/09 Work IQ: Microsoft 365 Context for Agents (copilot-studio-expert, foundry-expert). Verify: licensed test user run.
+- [ ] 7b. New 07-evaluation/08 Human Review: Annotate Traces & Build Datasets (foundry-expert). Verify: traces annotated live, dataset and rubric run.
+- [ ] 8. New optional 02-mcp/10 MCP Apps: Interactive UI Views after a render host is verified.
+- [ ] 9. In progress (foundry-expert, owner-ordered, portal-workflow rewording only): extend Foundry Toolbox, Function Tools MCP & Approvals, Checkpointing & HITL, Foundry Routines; reword the retired portal workflow in Declarative YAML & Functional Workflows (2026-12-01 retirement).
+- [ ] 10. Apply the agenda: `demos/readme.md`, module tables, prerequisite (Microsoft 365 Copilot licence), schedule rebuilt with `pack-schedule.py pack`. Teaching 705 to 765 min, two teaching days.
+- [ ] 11. Rebuild decks for modules 2 to 6.
+- [ ] 12. Gates: `brand-voice-code`, `fence-lang.py`, `link-check.sh`, `link-rot.sh`, titles in sync.
+- [ ] Open: N6 search phrases unmeasured; a second DataForSEO round needs the owner's go.
+
+---
+
 # Step 1: Rebuild demos/ on the agreed 8-module layout
 
 The old content is archived under `archive/demos/` (read-only source). The new tree is scaffolded under `demos/`: every module folder has `readme.md` with its H1, every topic folder has `readme.md` with its H1. The master TOC `demos/readme.md` and the root `readme.md` are owned by the coordinator. Step 1 works in `demos/` only: no `labs/` work.

@@ -85,7 +85,7 @@ print(result.get_outputs())
 
 Power Fx evaluation needs the `powerfx` package, which Agent Framework installs only for Python 3.13 and earlier. On Python 3.14 and 3.15 a value that starts with `=` produces a warning and stays unevaluated. Importing the package prints a check mark, so on Windows set UTF-8 output before the import, for example with `sys.stdout.reconfigure(encoding="utf-8")`.
 
-Checked against `agent-framework-declarative` 1.3.0: `SetMultipleVariables` read an `assignments` list of `variable` and `value` pairs, and the `variables` mapping from the documentation left the variables blank. Use `SetVariable` per variable when in doubt. `Foreach` requires `source`; a `Foreach` without it fails at load time.
+Checked against `agent-framework-declarative` 1.5.1: `SetMultipleVariables` read an `assignments` list of `variable` and `value` pairs, and the `variables` mapping from the documentation left the variables blank. Use `SetVariable` per variable when in doubt. `Foreach` requires `source`; a `Foreach` without it fails at load time.
 
 ## Functional Workflows Use Plain Python
 

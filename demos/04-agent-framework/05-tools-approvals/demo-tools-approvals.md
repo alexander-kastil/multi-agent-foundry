@@ -111,6 +111,7 @@ trail_data = MCPStdioTool(
     approval_mode={
         "never_require_approval": ["get_forecast", "list_huts"],
         "always_require_approval": ["reserve_bed"],
+        "default": "always_require",
     },
 )
 
