@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06
+
+### Changed
+
+- The class description in `demos/readme.md` is rewritten as one story: a four-day hands-on masterclass of 56 topics in depth, each a runnable demo in Python and C#, answering the questions the Microsoft exam AI-500 does not ask, then the path through the modules from the first model call to a governed production service. The integrations.at class page carries the same text.
+
 ## 2026-12-05
 
 ### Added

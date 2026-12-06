@@ -1,8 +1,10 @@
 # Multi-Agent Solutions with Microsoft Foundry & Microsoft Agent Framework
 
-This four-day class is for software architects and engineers who build, orchestrate and operate agentic applications with Microsoft Foundry and the Microsoft Agent Framework. Every topic is taught with a runnable demo in Python and C#.
+This four-day hands-on masterclass is for software architects and engineers who build, orchestrate and operate agentic applications with Microsoft Foundry and the Microsoft Agent Framework. It covers 56 topics in depth: each one is a runnable demo in Python and C#, and together they answer the questions the Microsoft exam AI-500 does not ask.
 
-The class starts with the Foundry essentials and the MCP servers the agents call, covers server-side agents in the Foundry Agent Service and code-first agents in the Agent Framework, composes them into workflows and multi-agent orchestrations, hosts them, and makes them measurable and safe with evaluation, observability, guardrails and governance.
+The modules follow an agentic application from the first model call to a governed production service. Its tools come from MCP servers that are secured with Entra ID and hosted on Azure Functions. The agents run in the Foundry Agent Service, where they search knowledge, remember users, browse and speak; in the Agent Framework they take shape one concern at a time, up to a harness agent that plans its work and compacts its own context. Workflows turn them into business processes whose approvals pause at a checkpoint and resume later.
+
+Hosting gives an agent its own Entra identity, a routine that wakes it on a schedule or a GitHub event, and a durable runtime that keeps an approval alive through a host restart. A2A and AG-UI connect agents to each other and to web front ends. The last two modules make every release measurable and safe with tracing, evaluators, incident replay, guardrails, tenant isolation and quality gates.
 
 ## Duration
 
