@@ -2,7 +2,7 @@ import asyncio
 import sys
 from typing import Annotated
 
-from agent_framework import tool
+from agent_framework import AgentResponseUpdate, tool
 from agent_framework.orchestrations import MagenticBuilder, MagenticPlanReviewRequest, MagenticProgressLedger
 
 from agents import chat_completions_agent, responses_agent
@@ -29,6 +29,7 @@ def build_workflow(make_agent, enable_plan_review: bool = False):
     return MagenticBuilder(
         name="offsite_planning",
         participants=[researcher, analyst],
+        intermediate_output_from=[researcher, analyst],
         manager_agent=manager,
         enable_plan_review=enable_plan_review,
         max_round_count=8,
@@ -50,8 +51,14 @@ async def run_with_review(workflow) -> str:
     while True:
         stream = workflow.run(stream=True, responses=responses) if responses else workflow.run(TASK, stream=True)
         review = None
+        last_message_id = None
         async for event in stream:
-            if event.type == "magentic_orchestrator":
+            if event.type in ("intermediate", "output") and isinstance(event.data, AgentResponseUpdate):
+                if event.data.message_id != last_message_id:
+                    print(f"\n- {event.executor_id}:", end=" ", flush=True)
+                    last_message_id = event.data.message_id
+                print(event.data, end="", flush=True)
+            elif event.type == "magentic_orchestrator":
                 print(f"[{event.data.event_type.name}] {describe(event)}")
             elif event.type == "request_info" and event.request_type is MagenticPlanReviewRequest:
                 review = event

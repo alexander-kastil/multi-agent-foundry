@@ -1,6 +1,6 @@
 # Run Three Agent Patterns with One Builder Each
 
-Developers who start with multi-agent ideas often hand-wire every edge, then discover they rebuilt the same three shapes: a pipeline, a panel and a front desk. This demo builds each shape with its builder, prints what every agent contributed and ends with a refund that only runs after a person approves it. The same three patterns are then built in C#.
+Developers who start with multi-agent ideas often hand-wire every edge, then discover they rebuilt the same three shapes: a pipeline, a panel and a front desk. This demo builds each shape with its builder, prints what every agent contributed and ends with a refund that only runs after a person approves it. The same patterns are then built in C#.
 
 ![SequentialBuilder chains writer, reviewer and polisher, ConcurrentBuilder runs finance, security and compliance in parallel into an aggregator, HandoffBuilder links triage_agent with billing_agent and technical_agent](../pptx/images/03-01-orchestration-builders.svg)
 
@@ -178,7 +178,41 @@ Expected output (agent wording varies):
 
 Set `APPROVE_REFUNDS = False` at the top of `handoff.py` and rerun: the `[approval]` line says `rejected`, the refund tool does not execute and the agent reports that no refund was completed. The conversation ends when the script answers the last request with `terminate()`.
 
-## Step 5: Build the same three in C#
+## Step 5: Review a draft with parallel critics and a revision cap
+
+A writer drafts an announcement and three read-only critics check it in parallel: `facts` against the brief, `tone` for hype and `clarity` for what changed and what to do. A custom aggregator on `ConcurrentBuilder` turns their replies into one verdict. The loop sends the feedback back to the writer and stops after `MAX_REVISIONS = 2` revisions, so a draft that never satisfies the critics still ends.
+
+```python
+async def collect(results: list[AgentExecutorResponse]) -> dict:
+    verdicts = {r.executor_id: r.agent_response.text.strip() for r in results}
+    return {"approved": all(v.startswith("APPROVED") for v in verdicts.values()), "verdicts": verdicts}
+
+
+panel = ConcurrentBuilder(name="critic_panel", participants=critics).with_aggregator(collect).build()
+```
+
+```python
+for round_number in range(MAX_REVISIONS + 1):
+    review = (await panel.run(draft)).get_outputs()[0]
+    if review["approved"]:
+        return
+    if round_number == MAX_REVISIONS:
+        return
+    draft = (await writer.run(f"Brief: {BRIEF}
+
+Draft: {draft}
+
+Feedback:
+{feedback}")).text
+```
+
+Run `.venv/Scripts/python critic_loop.py`.
+
+Expected result: the script prints `draft 0` with the three verdict lines beneath it. The brief mentions automatic approval under 50 EUR, so a first draft that leaves it out or adds a claim the brief lacks gets a one-sentence objection from `facts` or `clarity`, while a critic with no objection answers `APPROVED`.
+
+Each following `draft N` reflects the feedback. The run ends with `approved` once all three critics agree, or with `stopped after 2 revisions without approval` at the cap. Wording and the number of rounds vary between runs.
+
+## Step 6: Build the same patterns in C#
 
 `AgentWorkflowBuilder` offers the same three shapes. Agents come from `AIProjectClient.AsAIAgent`, and one helper drives every workflow: send the messages, send a `TurnToken` so agents start, and return the final `List<ChatMessage>`.
 
@@ -228,6 +262,8 @@ Handoff
 [billing_agent] I’m sorry you were charged twice. Please share the charge dates, amounts, and the last 4 digits of the card used, ...
 ```
 
+The C# run ends with a `Critic` heading followed by the same draft and verdict lines as Step 5, using a `for` loop around `AgentWorkflowBuilder.BuildConcurrent`.
+
 The C# handoff run ends after the billing agent's first answer because it returns control to the user. The Python script above shows the multi-turn loop with an approval.
 
 ## Verify
@@ -235,7 +271,8 @@ The C# handoff run ends after the billing agent's first answer because it return
 - `sequential.py` prints two intermediate blocks and a final text that includes the reviewer's call to action.
 - `fanout_review.py` prints three expert lines tagged `finance`, `security` and `compliance`, and a single merged paragraph after `custom aggregator`.
 - `handoff.py` prints a `[handoff] triage_agent -> billing_agent` line and an `[approval]` line before the refund confirmation.
-- `dotnet run` prints the three headings `Sequential`, `Concurrent` and `Handoff`.
+- `critic_loop.py` prints `draft 0` with three verdict lines and ends with `approved` or `stopped after 2 revisions without approval`.
+- `dotnet run` prints the four headings `Sequential`, `Concurrent`, `Handoff` and `Critic`.
 
 ## Troubleshooting
 

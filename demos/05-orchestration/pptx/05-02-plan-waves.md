@@ -8,7 +8,7 @@ visual-weight: 2/3
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/05-02-plan-waves.svg
-order: 12
+order: 13
 source: demos/05-orchestration/05-task-decomposition/demo-task-decomposition.md
 gamma_prompt: >
   Slide titled "Running the plan in waves", subtitle "A planner draws the graph and a short

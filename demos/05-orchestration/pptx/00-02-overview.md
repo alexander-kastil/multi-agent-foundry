@@ -39,4 +39,4 @@ Builders: sequential, concurrent and handoff come ready-made, and group chat and
 
 Task decomposition: a prompt chain with validation gates, a planner agent that builds a dependency graph executed in waves, and handoff collaboration with turn limits.
 
-Resilience and declarative workflows: a research hub keeps running when spokes time out, fail or return a weak report. The last topic loads YAML with `WorkflowFactory`, writes `@workflow` and `@step` in plain Python and migrates Foundry portal workflows before the designer retires on December 1, 2026.
+Resilience and declarative workflows: a research hub keeps running when spokes time out, fail or return a weak report. The last topic loads YAML with `WorkflowFactory`, writes `@workflow` and `@step` in plain Python and migrates Foundry portal workflows, whose designer retired on December 1, 2026.

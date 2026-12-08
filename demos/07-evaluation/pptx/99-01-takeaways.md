@@ -23,7 +23,7 @@ visual-prompt: >
   blurred shapes and colours, never readable UI. 2:3 portrait, contemporary editorial photography.
   Avoid: readable text, logos, watermarks, extra people, dark or moody lighting, vintage or retro decor,
   grime, clutter.
-order: 20
+order: 21
 source: demos/07-evaluation/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "What to take into the next module". Side-accent layout:

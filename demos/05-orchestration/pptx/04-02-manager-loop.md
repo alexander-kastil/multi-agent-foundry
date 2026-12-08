@@ -8,7 +8,7 @@ visual-weight: 2/3
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/04-02-manager-loop.svg
-order: 10
+order: 11
 source: demos/05-orchestration/04-magentic/readme.md
 gamma_prompt: >
   Slide titled "Magentic manager loop", subtitle "Task ledger, plan review and a progress

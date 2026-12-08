@@ -9,8 +9,8 @@ using OpenAI.Chat;
 static class Agents
 {
     static readonly DefaultAzureCredential Credential = new();
-    static readonly string Endpoint = Environment.GetEnvironmentVariable("PROJECT_ENDPOINT")!;
-    static readonly string Model = Environment.GetEnvironmentVariable("MODEL_DEPLOYMENT_NAME")!;
+    static readonly string Endpoint = Environment.GetEnvironmentVariable("FOUNDRY_PROJECT_ENDPOINT")!;
+    static readonly string Model = Environment.GetEnvironmentVariable("FOUNDRY_MODEL")!;
 
     public static AIAgent ResponsesAgent(string name, string instructions, string? description = null, IList<AITool>? tools = null) =>
         new AIProjectClient(new Uri(Endpoint), Credential)

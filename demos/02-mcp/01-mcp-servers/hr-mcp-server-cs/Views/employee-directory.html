@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee directory</title>
+<style>
+:root { color-scheme: light dark; --surface: #ffffff; --alt: #f3f4f6; --text: #1b1b1b; --muted: #5c5c5c; --accent: #0f6cbd; }
+:root[data-theme="dark"] { --surface: #1f2125; --alt: #2a2d33; --text: #f2f2f2; --muted: #adb0b6; --accent: #6cb8f6; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 8px; font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); background: transparent; }
+main { background: var(--surface); border-radius: 10px; padding: 16px; }
+h1 { margin: 0 0 12px; font-size: 17px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--alt); }
+th button { font: inherit; font-weight: 600; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--alt); }
+.detail td { color: var(--muted); background: var(--alt); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Employee directory</h1>
+  <table>
+    <thead><tr>
+      <th><button data-key="name">Name</button></th>
+      <th><button data-key="role">Role</button></th>
+      <th><button data-key="email">Email</button></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script>
+(function () {
+  var employees = [], sortKey = "name", open = null, seq = 0, pending = {};
+  var rows = document.getElementById("rows");
+
+  function post(message) { window.parent.postMessage(message, "*"); }
+  function request(method, params) {
+    var id = ++seq;
+    return new Promise(function (resolve) { pending[id] = resolve; post({ jsonrpc: "2.0", id: id, method: method, params: params }); });
+  }
+  function cell(tag, text, span) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    if (span) node.colSpan = span;
+    return node;
+  }
+  function render() {
+    var sorted = employees.slice().sort(function (a, b) { return String(a[sortKey]).localeCompare(String(b[sortKey])); });
+    rows.replaceChildren();
+    sorted.forEach(function (e) {
+      var tr = document.createElement("tr");
+      tr.append(cell("td", e.name), cell("td", e.role), cell("td", e.email));
+      tr.addEventListener("click", function () { open = open === e.email ? null : e.email; render(); });
+      rows.appendChild(tr);
+      if (open === e.email) {
+        var detail = document.createElement("tr");
+        detail.className = "detail";
+        detail.appendChild(cell("td", "Skills: " + e.skills.join(", ") + ". Languages: " + e.languages.join(", ") + ".", 3));
+        rows.appendChild(detail);
+      }
+    });
+    post({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { height: Math.ceil(document.documentElement.getBoundingClientRect().height) } });
+  }
+
+  document.querySelectorAll("th button").forEach(function (button) {
+    button.addEventListener("click", function () { sortKey = button.dataset.key; render(); });
+  });
+
+  window.addEventListener("message", function (event) {
+    var message = event.data;
+    if (event.source !== window.parent || !message || message.jsonrpc !== "2.0") return;
+    if (message.method === undefined && pending[message.id]) {
+      pending[message.id](message.result);
+      delete pending[message.id];
+    } else if (message.method === "ui/notifications/tool-result") {
+      employees = (message.params.structuredContent || {}).employees || [];
+      render();
+    } else if (message.method === "ui/notifications/host-context-changed" && message.params.theme) {
+      document.documentElement.dataset.theme = message.params.theme;
+    } else if (message.method === "ui/resource-teardown") {
+      post({ jsonrpc: "2.0", id: message.id, result: {} });
+    }
+  });
+
+  request("ui/initialize", { protocolVersion: "2026-01-26", appCapabilities: {}, appInfo: { name: "employee-directory", version: "1.0.0" } }).then(function (result) {
+    if (result && result.hostContext && result.hostContext.theme) document.documentElement.dataset.theme = result.hostContext.theme;
+    post({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} });
+  });
+})();
+</script>
+</body>
+</html>

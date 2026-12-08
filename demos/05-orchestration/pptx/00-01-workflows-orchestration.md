@@ -49,4 +49,4 @@ Workflows: executors and edges form a typed graph, and the superstep model makes
 
 Orchestration builders: sequential, concurrent and handoff come as ready-made builders, and group chat and Magentic put a manager in the middle. You pass in agents and get back an ordinary workflow.
 
-Applied patterns: the last three topics decompose a task with a planner, keep a hub running when spokes fail and write workflows as YAML or plain Python. They also cover the migration of Foundry portal workflows before the designer retires on December 1, 2026.
+Applied patterns: the last three topics decompose a task with a planner, keep a hub running when spokes fail and write workflows as YAML or plain Python. They also cover the migration of Foundry portal workflows, whose designer retired on December 1, 2026.

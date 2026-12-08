@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/02-01-server-processes.svg
-order: 5
+order: 9
 source: demos/02-mcp/02-transports/demo-transports.md
 gamma_prompt: >
   Slide titled "Server processes per transport", subtitle "stdio starts one per client,

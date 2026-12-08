@@ -10,6 +10,10 @@ ILLUSTRATIVE_PRICE_PER_MILLION_TOKENS = {
 
 ESCALATION_KEYWORDS = ["exception", "legal", "complaint", "lawsuit", "refund policy"]
 
+JUDGE_PASS_SCORE = 3
+ASSISTANT_INSTRUCTIONS = "You are a concise customer service assistant for a chocolate shop. Answer in at most three sentences."
+JUDGE_INSTRUCTIONS = "You grade customer service answers. Rate how directly and completely the answer addresses the question on a scale from 1 (does not address it) to 5 (fully addresses it). Reply with the digit only."
+
 
 class ModelRouter:
     def __init__(self, openai_client):
@@ -69,3 +73,39 @@ class ModelRouter:
                     "latency_s": time.perf_counter() - started,
                 }
             tier += 1
+
+    def answer(self, tier, request_text):
+        response = self.openai_client.responses.create(
+            model=self.tier_deployments[tier],
+            instructions=ASSISTANT_INSTRUCTIONS,
+            input=request_text,
+        )
+        return response.output_text, self.estimate_cost(tier, response.usage)
+
+    def judge(self, request_text, answer_text):
+        response = self.openai_client.responses.create(
+            model=self.tier_deployments[1],
+            instructions=JUDGE_INSTRUCTIONS,
+            input=f"Question: {request_text}\nAnswer: {answer_text}",
+        )
+        return int(re.search(r"[1-5]", response.output_text).group()), self.estimate_cost(1, response.usage)
+
+    def route_with_judged_cascade(self, request_text):
+        started = time.perf_counter()
+        draft, total_cost = self.answer(1, request_text)
+        score, judge_cost = self.judge(request_text, draft)
+        total_cost += judge_cost
+        tier_used = 1
+        final = draft
+        if score < JUDGE_PASS_SCORE:
+            final, escalated_cost = self.answer(2, request_text)
+            total_cost += escalated_cost
+            tier_used = 2
+        return {
+            "response": final,
+            "draft_score": score,
+            "tier_used": tier_used,
+            "escalated": tier_used == 2,
+            "cost": total_cost,
+            "latency_s": time.perf_counter() - started,
+        }

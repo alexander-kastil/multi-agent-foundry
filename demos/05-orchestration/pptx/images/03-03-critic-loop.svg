@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Parallel critics with a revision cap</title>
+  <desc>A writer sends its draft to three read-only critics, facts, tone and clarity, that run side by side inside one ConcurrentBuilder panel. Their replies meet in the collect aggregator, which gives one verdict. When all three answer APPROVED the run ends with approved; otherwise the feedback goes back to the writer, and after MAX_REVISIONS = 2 the run stops without approval.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e0a534"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2da44e"/>
+    </marker>
+    <style>
+      .t{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#24292f}
+      .s{font-family:'Segoe UI',Helvetica,Arial,sans-serif;fill:#57606a}
+      .m{font-family:Consolas,'Courier New',monospace;fill:#24292f}
+      .ms{font-family:Consolas,'Courier New',monospace;fill:#57606a}
+      .box{stroke:#8c959f;stroke-width:2}
+      .edge{fill:none;stroke:#8c959f;stroke-width:2}
+      .amber{fill:none;stroke:#e0a534;stroke-width:3}
+      .green{fill:none;stroke:#2da44e;stroke-width:3}
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <rect class="box" x="300" y="200" width="1320" height="490" rx="20" fill="#f6f8fa"/>
+  <text class="m" x="330" y="670" font-size="28" font-weight="700">ConcurrentBuilder</text>
+
+  <rect class="box" x="760" y="30" width="400" height="110" rx="14" fill="#f3edff"/>
+  <text class="m" x="960" y="76" font-size="28" font-weight="700" text-anchor="middle">writer</text>
+  <text class="s" x="960" y="116" font-size="26" text-anchor="middle">drafts the text</text>
+
+  <path class="edge" d="M960 140 L960 274" marker-end="url(#arrow)"/>
+  <path class="edge" d="M960 140 L564 274" marker-end="url(#arrow)"/>
+  <path class="edge" d="M960 140 L1356 274" marker-end="url(#arrow)"/>
+  <text class="s" x="975" y="250" font-size="26">draft</text>
+
+  <rect class="box" x="380" y="280" width="360" height="150" rx="14" fill="#f3edff"/>
+  <text class="m" x="560" y="326" font-size="28" font-weight="700" text-anchor="middle">facts</text>
+  <text class="s" x="560" y="368" font-size="26" text-anchor="middle">against the brief</text>
+  <text class="ms" x="560" y="408" font-size="24" text-anchor="middle">read-only</text>
+
+  <rect class="box" x="780" y="280" width="360" height="150" rx="14" fill="#f3edff"/>
+  <text class="m" x="960" y="326" font-size="28" font-weight="700" text-anchor="middle">tone</text>
+  <text class="s" x="960" y="368" font-size="26" text-anchor="middle">no hype</text>
+  <text class="ms" x="960" y="408" font-size="24" text-anchor="middle">read-only</text>
+
+  <rect class="box" x="1180" y="280" width="360" height="150" rx="14" fill="#f3edff"/>
+  <text class="m" x="1360" y="326" font-size="28" font-weight="700" text-anchor="middle">clarity</text>
+  <text class="s" x="1360" y="368" font-size="26" text-anchor="middle">what changed, what to do</text>
+  <text class="ms" x="1360" y="408" font-size="24" text-anchor="middle">read-only</text>
+
+  <path class="edge" d="M560 430 L856 526" marker-end="url(#arrow)"/>
+  <path class="edge" d="M960 430 L960 526" marker-end="url(#arrow)"/>
+  <path class="edge" d="M1360 430 L1064 526" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="760" y="530" width="400" height="110" rx="14" fill="#ffffff"/>
+  <text class="m" x="960" y="576" font-size="28" font-weight="700" text-anchor="middle">collect</text>
+  <text class="s" x="960" y="616" font-size="26" text-anchor="middle">aggregator</text>
+
+  <path class="edge" d="M960 640 L960 736" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="810" y="740" width="300" height="90" rx="14" fill="#fff6e5"/>
+  <text class="t" x="960" y="795" font-size="28" font-weight="700" text-anchor="middle">one verdict</text>
+
+  <path class="green" d="M1110 785 L1396 785" marker-end="url(#arrowGreen)"/>
+  <text class="m" x="1253" y="767" font-size="26" text-anchor="middle">all APPROVED</text>
+  <rect class="box" x="1400" y="740" width="300" height="90" rx="14" fill="#e9f7ef"/>
+  <text class="t" x="1550" y="795" font-size="28" font-weight="700" text-anchor="middle">approved</text>
+
+  <path class="amber" d="M810 785 L200 785 L200 85 L754 85" marker-end="url(#arrowAmber)"/>
+  <text class="s" x="185" y="445" font-size="26" text-anchor="end">feedback</text>
+
+  <path class="edge" d="M960 830 L960 975 L1396 975" marker-end="url(#arrow)"/>
+  <text class="m" x="1178" y="957" font-size="26" text-anchor="middle">MAX_REVISIONS = 2</text>
+  <rect class="box" x="1400" y="925" width="420" height="100" rx="14" fill="#f6f8fa"/>
+  <text class="t" x="1610" y="985" font-size="28" font-weight="700" text-anchor="middle">stopped without approval</text>
+</svg>

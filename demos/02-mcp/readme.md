@@ -8,8 +8,10 @@ Every demo is a finished, run-verified project in the topic folder, and the guid
 
 | Topic | Description |
 | --- | --- |
-| [01 MCP Servers: Tools, Resources & Prompts](./01-mcp-servers/readme.md) | The three server primitives, tool design, and the same HR server in C# and Python |
+| [01 MCP Servers: Tools, Resources & Prompts](./01-mcp-servers/readme.md) | The three server primitives, tool design, MCP Apps views, elicitation, MCP Tasks and skills over MCP, and the same HR server in C# and Python |
 | [02 Transports & MCP Inspector Debugging](./02-transports/readme.md) | stdio versus Streamable HTTP, the two protocol eras on the wire, and debugging with the Inspector |
+| [Providing Rich UI using MCP Apps](./01-mcp-servers/readme.md#mcp-apps-interactive-views-in-the-chat) | A tool brings its own HTML view into the chat: a sortable team table and a form that calls the server's tools |
+| [Elicitation, Tasks & Skills over MCP](./01-mcp-servers/readme.md#human-in-the-loop-with-elicitation) | An approval question in the middle of a tool call, long-running calls that return a task, and playbooks the server serves as skills |
 | [03 MCP Authorization: OAuth 2.1 & PRM](./03-mcp-authorization/readme.md) | Protected Resource Metadata, resource indicators, scopes and step-up with Entra ID, and how Foundry agents authenticate |
 | [04 Hosting MCP on Azure Functions](./04-azure-functions/readme.md) | The Functions MCP extension, keys, deployment to Flex Consumption and a Foundry agent connection |
 | [05 MCP Resilience: Retry & Circuit Breaker](./05-mcp-resilience/readme.md) | Retry with backoff, a circuit breaker, fallback results and routing in Python and C# |
@@ -17,7 +19,7 @@ Every demo is a finished, run-verified project in the topic folder, and the guid
 
 | Topic | Description |
 | --- | --- |
-| [Build and Test an HR MCP Server in C# and Python](./01-mcp-servers/demo-mcp-servers.md) | Run the server, inspect tools, resources and prompts, and let a Foundry model call it |
+| [Build and Test an HR MCP Server in C# and Python](./01-mcp-servers/demo-mcp-servers.md) | Run the server, inspect tools, resources and prompts, add an MCP App, an approval question, a long-running task and a skill, and let a Foundry model call it |
 | [Compare stdio and Streamable HTTP with the MCP Inspector](./02-transports/demo-transports.md) | Run one server over both transports and read the raw messages of both protocol eras |
 | [Secure an MCP Server with Microsoft Entra ID](./03-mcp-authorization/demo-mcp-authorization.md) | Register an API, validate tokens in ASP.NET Core and Python, and complete a scope step-up |
 | [Host an MCP Server on Azure Functions and Call It from a Foundry Agent](./04-azure-functions/demo-azure-functions.md) | Deploy to Flex Consumption, protect it with the system key and connect a prompt agent |

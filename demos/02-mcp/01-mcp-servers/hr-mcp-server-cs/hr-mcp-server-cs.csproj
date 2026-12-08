@@ -4,9 +4,17 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>HrMcpServer</RootNamespace>
+    <NoWarn>$(NoWarn);MCPEXP003</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Apps" Version="2.4.1" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Skills" Version="2.4.1" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Tasks" Version="2.4.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Skills\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Views\*.html" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

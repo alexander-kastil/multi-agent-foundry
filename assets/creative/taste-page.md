@@ -31,8 +31,8 @@
 - A feature is named by the broad capability, not by one customer's case.
   Source: "what you dont get is the abstraction"
   Example: "it is not Mieterliste einlesen ... it is list processing of any king!!!", "it is not Terminwahl per Link ... but it is a Self Service for customers!!!"
-- The product's name and descriptor use the owner's own positioning words.
-  Source: "and it is not a "self hosted password manager" it is a coprperate config and credential store that supports agentic usage"
+- A product's or class's name and description use the owner's own positioning words.
+  Source: "and it is not a "self hosted password manager" it is a coprperate config and credential store that supports agentic usage", "this class answer the question ai-500 does not even ask"
 - The product's parts carry the product's own words, and no vendor or sign-in appears that the owner never named.
   Source: "logins -> this is about storing secrets and credentials as the name says ... not logins", "did i ever mention microsoft sign-in?"
 - Where the reader can choose, a vendor is framed as one option of the reader's choice.
@@ -41,3 +41,7 @@
   Source: "its localization support not "englisch and german""
 - The contact form is not presented as a feature.
   Source: "cares about a contact form Contact Requests ... especially not in the way you present it"
+- A class's readme and its website page carry the same description.
+  Source: "is not in sync at all", "d:\git-classes\multi-agent-foundry\demos\readme.md and integrations.at class at the same time"
+- A class description reads as one story told along its modules.
+  Source: "read the Modules and create a perfect story"

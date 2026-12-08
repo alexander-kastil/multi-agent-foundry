@@ -20,6 +20,23 @@ A cheap model that answers badly costs more than it saves.
 
 The quality floor scores each answer and retries one tier up when the score is below the tier's floor, so a bad cheap answer is escalated instead of shipped. Foundry also ships a managed router: a model router deployment picks the underlying model per prompt in Balanced, Cost or Quality mode, and reports the chosen model in the response. Use the managed router when your traffic is diverse; write your own when the routing rule is a business rule such as customer tier or order value.
 
+## Let a Judge Decide, Then Escalate Once
+
+The quality floor above scores an answer with word counts and stock phrases, so it cannot tell a fluent wrong answer from a right one. A judged cascade replaces that score with a model's verdict. A cheap model drafts the answer, a judge model rates the draft, and only a draft that fails the judge goes to a stronger model, once. The strong model's answer ships whatever it scores, so the worst case is two answers and one judgment per request, never a loop.
+
+Foundry's built-in LLM-judge evaluators set the scale to copy: a judge model scores a response from 1 to 5 and a score of 3 or higher passes by default. The same documentation recommends `gpt-5-mini` as the judge for the best balance of performance and cost, and `gpt-5-mini` is the tier 1 model here, so the judge adds a small call and not a second flagship call. The evaluators run as evaluation runs over a dataset; the cascade applies the same scale to one live request with a judge prompt.
+
+```python
+draft, total_cost = self.answer(1, request_text)
+score, judge_cost = self.judge(request_text, draft)
+if score < JUDGE_PASS_SCORE:
+    final, escalated_cost = self.answer(2, request_text)
+```
+
+Model router and the cascade answer different questions. The router decides which model to call before any answer exists, from the text of the prompt. The cascade decides after it has seen the cheap model's answer.
+
+Use the router when you want Foundry to spread traffic across a pool, and the cascade when you want a quality check on the answer to gate the spend on the stronger model. A cascade pays for the judge on every request, so it saves money only when most drafts pass.
+
 ## Cache at Three Levels
 
 | Level | Matches on | Saves | Risk |
@@ -76,13 +93,14 @@ with ThreadPoolExecutor(len(prompts)) as pool:
 
 ## Hands-On Demo
 
-[Cut Agent Cost With Routing, Caching and Token Budgets](demo-performance-cost.md) measures a six-request support workload against a tier-2-only baseline, adds a result cache, a semantic cache with real embeddings and dependency invalidation, shows the service's prompt cache, enforces a token budget and checks segment targets. It ships as `performance-cost-py/` for Python and `performance-cost-cs/` for C#.
+[Cut Agent Cost With Routing, Caching and Token Budgets](demo-performance-cost.md) measures a six-request support workload against a tier-2-only baseline, runs a judged cascade, adds a result cache, a semantic cache with real embeddings and dependency invalidation, shows the service's prompt cache, enforces a token budget and checks segment targets. It ships as `performance-cost-py/` for Python and `performance-cost-cs/` for C#.
 
 ## Key Topics
 
 - [Model router for Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router)
 - [How model router works](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works)
 - [Use model router with Foundry agents](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router-agents)
+- [General purpose evaluators](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators)
 - [Prompt caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)
 - [Optimize multi-agent performance and cost](https://learn.microsoft.com/en-us/training/modules/aaai-optimize-multi-agent-performance-cost-azure/)
 - [Azure OpenAI reasoning models](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning)

@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/06-03-quorum-parallel-spokes.svg
-order: 16
+order: 17
 source: demos/05-orchestration/06-resilient-orchestration/demo-resilient-orchestration.md
 gamma_prompt: >
   Slide titled "Quorum over parallel spokes", subtitle "Two of three answers are enough". Two columns.

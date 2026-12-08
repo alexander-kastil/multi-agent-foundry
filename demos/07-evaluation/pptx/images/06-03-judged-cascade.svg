@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>A judged cascade</title>
+  <desc>One request goes to the tier 1 model, which drafts the answer. A judge scores the draft from 1 to 5. A score of 3 or higher keeps the tier 1 draft. A score below 3 sends the request to tier 2 once, and that answer ships with no second judgment.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2da44e"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <g stroke-width="2">
+    <rect x="40" y="400" width="260" height="160" rx="20" fill="#f6f8fa" stroke="#8c959f"/>
+    <rect x="390" y="400" width="300" height="160" rx="20" fill="#f3edff" stroke="#8c959f"/>
+    <rect x="780" y="400" width="320" height="160" rx="20" fill="#fff6e5" stroke="#e0a534"/>
+    <rect x="1290" y="130" width="440" height="140" rx="20" fill="#e9f7ef" stroke="#8c959f"/>
+    <rect x="1290" y="720" width="260" height="160" rx="20" fill="#f3edff" stroke="#8c959f"/>
+    <rect x="1620" y="720" width="270" height="160" rx="20" fill="#f6f8fa" stroke="#8c959f"/>
+  </g>
+
+  <g text-anchor="middle" font-size="30" font-weight="700" fill="#24292f">
+    <text x="170" y="470">one</text>
+    <text x="170" y="510">request</text>
+    <text x="540" y="465">tier 1</text>
+    <text x="940" y="465">judge</text>
+    <text x="1510" y="212">keep the tier 1 draft</text>
+    <text x="1420" y="785">tier 2</text>
+    <text x="1755" y="785">ship,</text>
+  </g>
+  <g text-anchor="middle" font-size="26" fill="#57606a">
+    <text x="540" y="510">draft</text>
+    <text x="940" y="510">score 1 to 5</text>
+    <text x="1420" y="830">answer</text>
+    <text x="1755" y="830">no second</text>
+    <text x="1755" y="864">judgment</text>
+  </g>
+
+  <g stroke="#57606a" stroke-width="3" fill="none" marker-end="url(#a)">
+    <line x1="304" y1="480" x2="384" y2="480"/>
+    <line x1="694" y1="480" x2="774" y2="480"/>
+    <path d="M1104 520 L1190 520 L1190 800 L1284 800"/>
+    <line x1="1554" y1="800" x2="1614" y2="800"/>
+  </g>
+  <path d="M1104 440 L1190 440 L1190 200 L1284 200" stroke="#2da44e" stroke-width="3" fill="none" marker-end="url(#g)"/>
+
+  <g font-size="26" fill="#24292f">
+    <text x="1210" y="360">3 or higher</text>
+    <text x="1210" y="680">below 3</text>
+  </g>
+</svg>

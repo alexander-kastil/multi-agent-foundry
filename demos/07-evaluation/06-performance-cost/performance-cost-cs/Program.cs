@@ -85,6 +85,18 @@ async Task Routing()
     Console.WriteLine($"Invalidated {semanticCache.InvalidateByDependency("order-database")} entries after order-database change");
 }
 
+async Task Cascade()
+{
+    Console.WriteLine("== Judged cascade ==");
+    ModelRouter router = new();
+    foreach (string question in new[] { requests[0], requests[2], requests[3] })
+    {
+        CascadeOutcome outcome = await router.RouteWithJudgedCascade(question);
+        string verdict = outcome.Escalated ? "escalated to tier 2" : "kept the tier 1 draft";
+        Console.WriteLine($"judge {outcome.DraftScore}/5 {verdict} cost ${outcome.Cost:F5} {outcome.LatencyS:F1}s | {Short(question)}");
+    }
+}
+
 async Task PrefixCaching()
 {
     Console.WriteLine("== Prompt prefix caching ==");
@@ -141,6 +153,7 @@ async Task ParallelCalls()
 Dictionary<string, Func<Task>> sections = new()
 {
     ["routing"] = Routing,
+    ["cascade"] = Cascade,
     ["prefix"] = PrefixCaching,
     ["context"] = () => { ContextBudget(); return Task.CompletedTask; },
     ["tradeoffs"] = () => { TradeoffsSection(); return Task.CompletedTask; },

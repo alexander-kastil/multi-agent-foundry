@@ -12,8 +12,7 @@ Hosting gives an agent its own Entra identity, a routine that wakes it on a sche
 
 ## Audience
 
-- Software Architects & Engineers for Agentic AI Solutions
-- AI Pro-Code Developers
+- AI Architects & Engineers for Agentic AI Solutions
 
 ## Prerequisites & Requirements
 
@@ -37,6 +36,8 @@ Hosting gives an agent its own Entra identity, a routine that wakes it on a sche
 
 - [MCP Servers: Tools, Resources & Prompts](./02-mcp/01-mcp-servers/)
 - [Transports & MCP Inspector Debugging](./02-mcp/02-transports/)
+- [Providing Rich UI using MCP Apps](./02-mcp/01-mcp-servers/)
+- [Elicitation, Tasks & Skills over MCP](./02-mcp/01-mcp-servers/)
 - [MCP Authorization: OAuth 2.1 & PRM](./02-mcp/03-mcp-authorization/)
 - [Hosting MCP on Azure Functions](./02-mcp/04-azure-functions/)
 - [MCP Resilience: Retry & Circuit Breaker](./02-mcp/05-mcp-resilience/)

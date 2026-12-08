@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time off request</title>
+<style>
+:root { color-scheme: light dark; --surface: #ffffff; --alt: #f3f4f6; --text: #1b1b1b; --muted: #5c5c5c; --accent: #0f6cbd; --ok: #0e700e; --err: #b10e1c; }
+:root[data-theme="dark"] { --surface: #1f2125; --alt: #2a2d33; --text: #f2f2f2; --muted: #adb0b6; --accent: #6cb8f6; --ok: #7ad26d; --err: #ff9ca5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 8px; font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); background: transparent; }
+main { max-width: 440px; background: var(--surface); border-radius: 10px; padding: 16px; }
+h1 { margin: 0 0 12px; font-size: 17px; }
+label { display: block; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+select, input { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; color: var(--text); background: var(--alt); border: 1px solid var(--muted); border-radius: 6px; }
+button { padding: 10px 18px; font: inherit; font-weight: 600; color: #ffffff; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#status { margin-top: 12px; font-weight: 600; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Request time off</h1>
+  <label>Employee<select id="employee"></select></label>
+  <label>First day<input id="start" type="date"></label>
+  <label>Days<input id="days" type="number" min="1" max="30" value="1"></label>
+  <button id="submit" type="button" disabled>Submit request</button>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  var seq = 0, pending = {};
+  var employee = document.getElementById("employee"), start = document.getElementById("start");
+  var days = document.getElementById("days"), submit = document.getElementById("submit"), status = document.getElementById("status");
+  start.value = new Date().toISOString().slice(0, 10);
+
+  function post(message) { window.parent.postMessage(message, "*"); }
+  function request(method, params) {
+    var id = ++seq;
+    return new Promise(function (resolve, reject) { pending[id] = { resolve: resolve, reject: reject }; post({ jsonrpc: "2.0", id: id, method: method, params: params }); });
+  }
+  function size() {
+    post({ jsonrpc: "2.0", method: "ui/notifications/size-changed", params: { height: Math.ceil(document.documentElement.getBoundingClientRect().height) } });
+  }
+  function show(text, color) {
+    status.textContent = text;
+    status.style.color = color;
+    size();
+  }
+
+  submit.addEventListener("click", function () {
+    submit.disabled = true;
+    show("Submitting...", "inherit");
+    request("tools/call", { name: "submit_time_off", arguments: { email: employee.value, start_date: start.value, days: Number(days.value) } }).then(function (result) {
+      var text = (result.content || []).map(function (block) { return block.text; }).join(" ");
+      show(text, result.isError ? "var(--err)" : "var(--ok)");
+      submit.disabled = false;
+    }, function (error) {
+      show(error.message || "The request failed.", "var(--err)");
+      submit.disabled = false;
+    });
+  });
+
+  window.addEventListener("message", function (event) {
+    var message = event.data;
+    if (event.source !== window.parent || !message || message.jsonrpc !== "2.0") return;
+    if (message.method === undefined && pending[message.id]) {
+      var call = pending[message.id];
+      delete pending[message.id];
+      if (message.error) call.reject(message.error); else call.resolve(message.result);
+    } else if (message.method === "ui/notifications/tool-result") {
+      var people = (message.params.structuredContent || {}).employees || [];
+      employee.replaceChildren();
+      people.forEach(function (person) {
+        var option = document.createElement("option");
+        option.value = person.email;
+        option.textContent = person.name;
+        employee.appendChild(option);
+      });
+      submit.disabled = people.length === 0;
+      size();
+    } else if (message.method === "ui/notifications/host-context-changed" && message.params.theme) {
+      document.documentElement.dataset.theme = message.params.theme;
+    } else if (message.method === "ui/resource-teardown") {
+      post({ jsonrpc: "2.0", id: message.id, result: {} });
+    }
+  });
+
+  request("ui/initialize", { protocolVersion: "2026-01-26", appCapabilities: {}, appInfo: { name: "time-off-form", version: "1.0.0" } }).then(function (result) {
+    if (result && result.hostContext && result.hostContext.theme) document.documentElement.dataset.theme = result.hostContext.theme;
+    post({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} });
+    size();
+  });
+})();
+</script>
+</body>
+</html>

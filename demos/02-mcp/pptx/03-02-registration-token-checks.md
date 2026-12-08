@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/03-02-registration-token-checks.svg
-order: 8
+order: 12
 source: demos/02-mcp/03-mcp-authorization/demo-mcp-authorization.md
 gamma_prompt: >
   Slide titled "From app registration to token checks", subtitle "How the Entra settings of

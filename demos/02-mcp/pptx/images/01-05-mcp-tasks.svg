@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Long-running tool calls with MCP Tasks</title>
+  <desc>Sequence between task_client.py and the C# HR MCP server with HrTaskStore. The client sends tools/call for run_profile_audit with the Tasks extension io.modelcontextprotocol/tasks in _meta and gets a task in the working state at once. It then polls tasks/get, which answers checked 1 of 4 employees up to checked 4 of 4 employees, and the last call returns completed with the result. Beside it, the MCP Inspector, which does not declare the extension, calls the same tool, waits and gets the plain result.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#e0a534"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#2da44e"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <g stroke="#8c959f" stroke-width="2" stroke-dasharray="8 8">
+    <line x1="320" y1="170" x2="320" y2="1010"/>
+    <line x1="1180" y1="170" x2="1180" y2="1010"/>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2">
+    <rect x="100" y="40" width="440" height="130" rx="14" fill="#eaf2ff"/>
+    <rect x="940" y="40" width="480" height="130" rx="14" fill="#fff6e5"/>
+    <rect x="1500" y="420" width="380" height="380" rx="14" fill="#f6f8fa"/>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24292f" text-anchor="middle">
+    <text x="320" y="95" font-family="Consolas, 'Courier New', monospace">task_client.py</text>
+    <text x="1180" y="95">C# HR MCP server</text>
+    <text x="1690" y="475">MCP Inspector</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a" text-anchor="middle">
+    <text x="320" y="138">opted in</text>
+    <text x="1180" y="138" font-family="Consolas, 'Courier New', monospace">HrTaskStore</text>
+    <text x="1690" y="520">no Tasks extension</text>
+    <text x="1690" y="575" fill="#24292f" font-family="Consolas, 'Courier New', monospace">tools/call</text>
+    <text x="1690" y="612" fill="#24292f" font-family="Consolas, 'Courier New', monospace">run_profile_audit</text>
+    <text x="1690" y="680">waits, then the</text>
+    <text x="1690" y="717">plain result</text>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="326" y1="225" x2="1172" y2="225"/>
+    <line x1="1174" y1="330" x2="328" y2="330"/>
+    <line x1="326" y1="385" x2="1172" y2="385"/>
+    <line x1="326" y1="510" x2="1172" y2="510"/>
+    <line x1="326" y1="635" x2="1172" y2="635"/>
+    <line x1="326" y1="760" x2="1172" y2="760"/>
+    <line x1="326" y1="885" x2="1172" y2="885"/>
+  </g>
+  <g stroke="#e0a534" stroke-width="3" fill="none" marker-end="url(#arrowAmber)">
+    <line x1="1174" y1="445" x2="328" y2="445"/>
+    <line x1="1174" y1="570" x2="328" y2="570"/>
+    <line x1="1174" y1="695" x2="328" y2="695"/>
+    <line x1="1174" y1="820" x2="328" y2="820"/>
+  </g>
+  <line x1="1174" y1="945" x2="328" y2="945" stroke="#2da44e" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <g font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="750" y="211">tools/call run_profile_audit</text>
+    <text x="750" y="258" fill="#57606a">_meta: io.modelcontextprotocol/tasks</text>
+    <text x="750" y="316">task working</text>
+    <text x="750" y="371">tasks/get</text>
+    <text x="750" y="496">tasks/get</text>
+    <text x="750" y="621">tasks/get</text>
+    <text x="750" y="746">tasks/get</text>
+    <text x="750" y="871">tasks/get</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="750" y="431">checked 1 of 4 employees</text>
+    <text x="750" y="556">checked 2 of 4 employees</text>
+    <text x="750" y="681">checked 3 of 4 employees</text>
+    <text x="750" y="806">checked 4 of 4 employees</text>
+    <text x="750" y="931"><tspan font-family="Consolas, 'Courier New', monospace">completed</tspan> with the result</text>
+  </g>
+</svg>

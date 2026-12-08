@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/04-02-foundry-agent-connection.svg
-order: 10
+order: 14
 source: demos/02-mcp/04-azure-functions/demo-azure-functions.md
 gamma_prompt: >
   Slide titled "Connecting a Foundry agent" with subtitle "The function key travels in a project

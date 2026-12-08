@@ -8,7 +8,7 @@ visual-weight: 2/3
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/05-01-prompt-chain.svg
-order: 11
+order: 12
 source: demos/05-orchestration/05-task-decomposition/demo-task-decomposition.md
 gamma_prompt: >
   Slide titled "Prompt chain with a gate and a branch", subtitle "Code checks the metrics and

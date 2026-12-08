@@ -4,6 +4,8 @@ using OpenAI.Responses;
 
 record RouteOutcome(string Response, int AssignedTier, int TierUsed, int QualityScore, bool NeedsHumanReview, double Cost, double LatencyS);
 
+record CascadeOutcome(string Response, int DraftScore, int TierUsed, bool Escalated, double Cost, double LatencyS);
+
 class ModelRouter
 {
     static readonly Dictionary<int, (double Input, double Output)> IllustrativePricePerMillionTokens = new()
@@ -21,6 +23,10 @@ class ModelRouter
         [2] = Foundry.Model("TIER2_MODEL"),
         [3] = Foundry.Model("TIER3_MODEL"),
     };
+
+    const int JudgePassScore = 3;
+    const string AssistantInstructions = "You are a concise customer service assistant for a chocolate shop. Answer in at most three sentences.";
+    const string JudgeInstructions = "You grade customer service answers. Rate how directly and completely the answer addresses the question on a scale from 1 (does not address it) to 5 (fully addresses it). Reply with the digit only.";
 
     readonly Dictionary<int, int> qualityFloors = new() { [1] = 75, [2] = 85, [3] = 60 };
 
@@ -68,5 +74,35 @@ class ModelRouter
                 return new RouteOutcome(text, assignedTier, tier, quality, quality < qualityFloors[tier], totalCost, Stopwatch.GetElapsedTime(started).TotalSeconds);
             tier++;
         }
+    }
+
+    public async Task<(string Text, double Cost)> Answer(int tier, string request)
+    {
+        ResponseResult response = await Foundry.Respond(tierDeployments[tier], request, AssistantInstructions);
+        return (response.GetOutputText(), EstimateCost(tier, response));
+    }
+
+    public async Task<(int Score, double Cost)> Judge(string request, string answer)
+    {
+        ResponseResult response = await Foundry.Respond(tierDeployments[1], $"Question: {request}\nAnswer: {answer}", JudgeInstructions);
+        return (int.Parse(Regex.Match(response.GetOutputText(), "[1-5]").Value), EstimateCost(1, response));
+    }
+
+    public async Task<CascadeOutcome> RouteWithJudgedCascade(string request)
+    {
+        long started = Stopwatch.GetTimestamp();
+        (string draft, double totalCost) = await Answer(1, request);
+        (int score, double judgeCost) = await Judge(request, draft);
+        totalCost += judgeCost;
+        string final = draft;
+        int tierUsed = 1;
+        if (score < JudgePassScore)
+        {
+            (string escalated, double escalatedCost) = await Answer(2, request);
+            final = escalated;
+            totalCost += escalatedCost;
+            tierUsed = 2;
+        }
+        return new CascadeOutcome(final, score, tierUsed, tierUsed == 2, totalCost, Stopwatch.GetElapsedTime(started).TotalSeconds);
     }
 }

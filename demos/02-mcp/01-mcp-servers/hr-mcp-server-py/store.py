@@ -47,3 +47,13 @@ class EmployeeStore:
             e for e in self.all()
             if term in f"{e.first_name} {e.last_name} {e.email} {e.current_role} {' '.join(e.skills)}".lower()
         ]
+
+
+class TimeOffStore:
+    def __init__(self):
+        self._requests = []
+
+    def add(self, email, start_date, days, reason):
+        request = {"requestId": f"T-{len(self._requests) + 1:04d}", "email": email, "startDate": start_date, "days": days, "reason": reason}
+        self._requests.append(request)
+        return request

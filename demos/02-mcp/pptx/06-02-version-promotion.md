@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/06-02-version-promotion.svg
-order: 14
+order: 18
 source: demos/02-mcp/06-foundry-toolbox/demo-foundry-toolbox.md
 gamma_prompt: >
   Slide titled "Versions and promotion" with subtitle "The consumer endpoint follows the default

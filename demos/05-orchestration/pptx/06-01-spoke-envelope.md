@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/06-01-spoke-envelope.svg
-order: 14
+order: 15
 source: demos/05-orchestration/06-resilient-orchestration/readme.md
 gamma_prompt: >
   Slide titled "Spoke calls with a status envelope", subtitle "invoke_spoke returns a status instead of

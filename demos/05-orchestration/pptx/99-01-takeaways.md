@@ -22,7 +22,7 @@ visual-prompt: >
   only soft blurred shapes and colours, never readable UI. 2:3 portrait, people centered in the frame,
   contemporary editorial photography. Avoid: readable text, logos, watermarks, extra people, dark or moody
   lighting, vintage or retro decor, grime, clutter.
-order: 19
+order: 20
 source: demos/05-orchestration/readme.md
 gamma_prompt: >
   Closing slide titled "Takeaways", subtitle "What to take into the hosting module". Content card: five
@@ -39,7 +39,7 @@ gamma_prompt: >
 - **Checkpoints** at superstep boundaries let a run wait for a person and resume in another process
 - Pick the builder by control flow, and bound every manager loop with round and stall limits
 - Return a **status** from every spoke call, and decide in advance how many answers are enough
-- Export portal workflows as YAML before December 1, 2026 and run them with `WorkflowFactory`
+- Portal workflows retired on December 1, 2026: export them as YAML and run them with `WorkflowFactory`
 
 ## Speaker Notes
 
@@ -53,4 +53,4 @@ Builders: sequential, concurrent and handoff fix the control flow in advance, wh
 
 Resilience: a spoke call returns `success`, `timeout`, `error` or `circuit_open` instead of raising, and a quorum decides how many parallel answers are enough. A supervisor loop with `max_retries` ends with `approved: False` rather than looping forever.
 
-Migration: Foundry retires portal workflows on December 1, 2026, and the exported YAML runs in Agent Framework with `WorkflowFactory`. Run both with the same test requests and keep the original until the replacement is confirmed.
+Migration: Foundry retired portal workflows on December 1, 2026, and the exported YAML runs in Agent Framework with `WorkflowFactory`. Run both with the same test requests and keep the original until the replacement is confirmed.

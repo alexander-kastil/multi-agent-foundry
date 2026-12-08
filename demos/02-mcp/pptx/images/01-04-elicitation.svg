@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Human in the loop with elicitation</title>
+  <desc>Sequence of three runs between the user, the client feature_client.py and the HR MCP server tool submit_time_off. 3 days are booked at once as T-0001. 8 days send an elicitation form with the fields reason and approve; the user answers accept and the request is booked as T-0002. 8 days answered with decline end in Nothing booked.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#e0a534"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#2da44e"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <g fill="#f6f8fa">
+    <rect x="40" y="168" width="1840" height="118" rx="14"/>
+    <rect x="40" y="298" width="1840" height="338" rx="14"/>
+    <rect x="40" y="648" width="1840" height="338" rx="14"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#24292f">
+    <text x="60" y="237">3 days</text>
+    <text x="60" y="477">8 days</text>
+    <text x="60" y="827">8 days</text>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" stroke-dasharray="8 8">
+    <line x1="330" y1="150" x2="330" y2="1000"/>
+    <line x1="960" y1="150" x2="960" y2="1000"/>
+    <line x1="1590" y1="150" x2="1590" y2="1000"/>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2">
+    <rect x="150" y="30" width="360" height="120" rx="14" fill="#f3edff"/>
+    <rect x="720" y="30" width="480" height="120" rx="14" fill="#eaf2ff"/>
+    <rect x="1370" y="30" width="440" height="120" rx="14" fill="#fff6e5"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24292f" text-anchor="middle">
+    <text x="330" y="100">user</text>
+    <text x="960" y="80" font-family="Consolas, 'Courier New', monospace">feature_client.py</text>
+    <text x="1590" y="80" font-family="Consolas, 'Courier New', monospace">submit_time_off</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a" text-anchor="middle">
+    <text x="960" y="122">client</text>
+    <text x="1590" y="122">HR MCP server</text>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="966" y1="205" x2="1582" y2="205"/>
+    <line x1="1584" y1="260" x2="968" y2="260"/>
+    <line x1="966" y1="335" x2="1582" y2="335"/>
+    <line x1="336" y1="500" x2="952" y2="500"/>
+    <line x1="966" y1="555" x2="1582" y2="555"/>
+    <line x1="966" y1="685" x2="1582" y2="685"/>
+    <line x1="336" y1="850" x2="952" y2="850"/>
+    <line x1="966" y1="905" x2="1582" y2="905"/>
+    <line x1="1584" y1="960" x2="968" y2="960"/>
+  </g>
+  <g stroke="#e0a534" stroke-width="3" fill="none" marker-end="url(#arrowAmber)">
+    <line x1="1584" y1="390" x2="968" y2="390"/>
+    <line x1="954" y1="445" x2="338" y2="445"/>
+    <line x1="1584" y1="740" x2="968" y2="740"/>
+    <line x1="954" y1="795" x2="338" y2="795"/>
+  </g>
+  <line x1="1584" y1="610" x2="968" y2="610" stroke="#2da44e" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="1275" y="191">3 days</text>
+    <text x="1275" y="246" font-family="Consolas, 'Courier New', monospace">T-0001</text>
+    <text x="1275" y="321">8 days</text>
+    <text x="1275" y="376">elicitation form</text>
+    <text x="645" y="431">form: <tspan font-family="Consolas, 'Courier New', monospace">reason</tspan>, <tspan font-family="Consolas, 'Courier New', monospace">approve</tspan></text>
+    <text x="645" y="486" font-family="Consolas, 'Courier New', monospace">accept</text>
+    <text x="1275" y="541" font-family="Consolas, 'Courier New', monospace">accept</text>
+    <text x="1275" y="596" font-family="Consolas, 'Courier New', monospace">T-0002</text>
+    <text x="1275" y="671">8 days</text>
+    <text x="1275" y="726">elicitation form</text>
+    <text x="645" y="781">form: <tspan font-family="Consolas, 'Courier New', monospace">reason</tspan>, <tspan font-family="Consolas, 'Courier New', monospace">approve</tspan></text>
+    <text x="645" y="836" font-family="Consolas, 'Courier New', monospace">decline</text>
+    <text x="1275" y="891" font-family="Consolas, 'Courier New', monospace">decline</text>
+    <text x="1275" y="946">Nothing booked</text>
+  </g>
+</svg>

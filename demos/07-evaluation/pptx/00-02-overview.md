@@ -37,6 +37,6 @@ Evaluators and gates: topic 02 scores what the agent did with task and tool eval
 
 Live traffic: topic 04 scores a sample of live responses with continuous evaluation and attacks the agent on purpose with cloud red teaming.
 
-Optimizer and cost: topic 05 lets the agent optimizer rewrite instructions and tool descriptions against a dataset. Topic 06 measures routing, caching and token budgets against a tier-2-only baseline.
+Optimizer and cost: topic 05 lets the agent optimizer rewrite instructions and tool descriptions against a dataset. Topic 06 measures routing, a judged cascade that escalates once, caching and token budgets against a tier-2-only baseline.
 
 Incident response: topic 07 diagnoses a bad prompt release, replays and bisects a captured failure and writes a blameless postmortem.

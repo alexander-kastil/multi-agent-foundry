@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/07-evaluation/pptx/images/07-02-replay-bisection.svg
-order: 18
+order: 19
 source: demos/07-evaluation/07-incident-response/demo-incident-response.md
 gamma_prompt: >
   Slide titled "Snapshot replay and bisection", subtitle "Reproduce the failure and find the version

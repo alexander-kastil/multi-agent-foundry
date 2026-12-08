@@ -33,7 +33,7 @@ gamma_prompt: >
 
 This module takes a tool server from the first line of code to a hosted, secured and shared endpoint that Microsoft Foundry agents consume. Every demo is a finished, run-verified project in its topic folder.
 
-Build and debug: the servers are written in C# on `ModelContextProtocol` 2.2.0 and in Python on `mcp` 2.3.0. The MCP Inspector shows what they send and receive.
+Build and debug: the servers are written in C# on `ModelContextProtocol` 2.4.1 and in Python on `mcp` 2.3.0. The MCP Inspector shows what they send and receive.
 
 Protect and host: Microsoft Entra ID protects the servers, and Azure Functions hosts them at an endpoint a Foundry agent can reach.
 

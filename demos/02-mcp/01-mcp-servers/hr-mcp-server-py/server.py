@@ -1,12 +1,79 @@
 import sys
+from pathlib import Path
+from typing import Annotated
 
-from mcp.server.mcpserver import MCPServer
-from mcp.types import ToolAnnotations
+from mcp.server.apps import Apps
+from mcp.server.mcpserver import AcceptedElicitation, Context, Elicit, ElicitationResult, MCPServer, Resolve
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
+from pydantic import BaseModel, Field
 
-from store import Employee, EmployeeStore
+from store import Employee, EmployeeStore, TimeOffStore
+
+DIRECTORY_URI = "ui://hr/employee-directory.html"
+TIME_OFF_URI = "ui://hr/time-off-form.html"
+MAX_DAYS_WITHOUT_APPROVAL = 5
 
 store = EmployeeStore()
-mcp = MCPServer("hr-mcp-server-py", instructions="HR directory for a restaurant team.")
+time_off = TimeOffStore()
+apps = Apps()
+
+
+@apps.tool(
+    resource_uri=DIRECTORY_URI,
+    visibility=["model", "app"],
+    name="show_employee_directory",
+    annotations=ToolAnnotations(read_only_hint=True),
+    description="Shows every employee as an interactive table inside the conversation. The user can sort by name, role or email and open a row to see skills and languages. Use this when the user wants to look at or browse the team. Call list_employees instead when only raw data is needed.",
+)
+def show_employee_directory() -> CallToolResult:
+    employees = [
+        {
+            "name": f"{e.first_name} {e.last_name}",
+            "email": e.email,
+            "role": e.current_role,
+            "skills": e.skills,
+            "languages": e.spoken_languages,
+        }
+        for e in store.all()
+    ]
+    names = ", ".join(e["name"] for e in employees)
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"{len(employees)} employees: {names}.")],
+        structured_content={"employees": employees},
+    )
+
+
+@apps.tool(
+    resource_uri=TIME_OFF_URI,
+    visibility=["model", "app"],
+    name="open_time_off_form",
+    description="Opens the time off form: an interactive form with an employee picker, a first day and a number of days. Call this when the user wants to enter or submit a time off request. Not for reading employees; use list_employees for that.",
+)
+def open_time_off_form() -> CallToolResult:
+    people = [{"email": e.email, "name": f"{e.first_name} {e.last_name}"} for e in store.all()]
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"Time off form opened for {len(people)} employees. Waiting for the user to submit.")],
+        structured_content={"employees": people},
+    )
+
+
+apps.add_html_resource(DIRECTORY_URI, (Path(__file__).parent / "views" / "employee-directory.html").read_text(encoding="utf-8"), name="employee-directory")
+apps.add_html_resource(TIME_OFF_URI, (Path(__file__).parent / "views" / "time-off-form.html").read_text(encoding="utf-8"), name="time-off-form")
+
+mcp = MCPServer("hr-mcp-server-py", instructions="HR directory for a restaurant team.", extensions=[apps])
+
+
+class Approval(BaseModel):
+    reason: str = Field(title="Reason", description="Why the manager approves more than 5 days.")
+    approve: bool = Field(default=False, title="Approve the request")
+
+
+def approval_for(ctx: Context, email: str, days: int) -> Elicit[Approval] | Approval:
+    capabilities = ctx.client_capabilities
+    asks = capabilities is not None and capabilities.elicitation is not None
+    if days > MAX_DAYS_WITHOUT_APPROVAL and asks:
+        return Elicit(f"{email} asks for {days} days off, which needs a manager approval.", Approval)
+    return Approval(reason="", approve=True)
 
 
 @mcp.tool(name="list_employees", annotations=ToolAnnotations(read_only_hint=True))
@@ -32,6 +99,25 @@ def add_employee(first_name: str, last_name: str, email: str, current_role: str,
 def remove_employee(email: str) -> str:
     """Removes the employee with the given email."""
     return f"Removed {email}" if store.remove(email) else f"Employee {email} not found"
+
+
+@mcp.tool(name="submit_time_off")
+def submit_time_off(
+    email: str,
+    start_date: str,
+    days: int,
+    approval: Annotated[ElicitationResult[Approval], Resolve(approval_for)],
+) -> CallToolResult:
+    """Records a time off request. More than 5 days need a manager approval: when the client supports elicitation, the user is asked for a reason and a confirmation first, and without the confirmation nothing is booked. Returns the request id."""
+    if store.find(email) is None:
+        return CallToolResult(content=[TextContent(type="text", text=f"Employee {email} not found")], is_error=True)
+    if not isinstance(approval, AcceptedElicitation) or not approval.data.approve:
+        return CallToolResult(content=[TextContent(type="text", text="Nothing booked: the manager did not approve the request.")])
+    request = time_off.add(email, start_date, days, approval.data.reason or None)
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"Time off {request['requestId']} booked for {email}: {days} days from {start_date}.")],
+        structured_content=request,
+    )
 
 
 @mcp.resource("hr://policy/remote-work", name="remote_work_policy", mime_type="text/markdown")

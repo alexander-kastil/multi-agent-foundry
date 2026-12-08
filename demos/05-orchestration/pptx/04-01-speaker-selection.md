@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/04-01-speaker-selection.svg
-order: 9
+order: 10
 source: demos/05-orchestration/04-magentic/demo-magentic.md
 gamma_prompt: >
   Slide titled "Speaker selection in group chat", subtitle "Round robin and an orchestrator

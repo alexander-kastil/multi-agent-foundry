@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/05-03-handoff-limits.svg
-order: 13
+order: 14
 source: demos/05-orchestration/05-task-decomposition/demo-task-decomposition.md
 gamma_prompt: >
   Slide titled "Handoff collaboration with turn limits", subtitle "What the analyst finds

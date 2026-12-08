@@ -1,6 +1,6 @@
 {
   "topics": [
-    {"title": "MCP Servers: Tools, Resources & Prompts", "subtitle": "One HR server in C# and Python"},
+    {"title": "MCP Servers: Tools, Resources & Prompts", "subtitle": "One HR server, MCP Apps, elicitation, tasks and skills"},
     {"title": "Transports & MCP Inspector Debugging", "subtitle": "stdio versus Streamable HTTP"},
     {"title": "MCP Authorization: OAuth 2.1 & PRM", "subtitle": "Entra ID tokens, scopes and step-up"},
     {"title": "Hosting MCP on Azure Functions", "subtitle": "MCP tool triggers on Flex Consumption"},

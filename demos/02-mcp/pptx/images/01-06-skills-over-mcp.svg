@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Skills over MCP</title>
+  <desc>The C# HR MCP server holds the folder Skills/onboarding-plan with SKILL.md and references/first-week-checklist.md. The host with the model takes three steps: 1 skills/list returns name, description and the file manifest; 2 resources/read of skill://onboarding-plan/SKILL.md when a task matches; 3 a check of size and SHA-256 against the manifest.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#8c959f"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <g stroke="#8c959f" stroke-width="2">
+    <rect x="40" y="60" width="660" height="960" rx="14" fill="#fff6e5"/>
+    <rect x="1220" y="60" width="660" height="960" rx="14" fill="#eaf2ff"/>
+    <rect x="80" y="170" width="580" height="500" rx="14" fill="#ffffff"/>
+    <rect x="110" y="270" width="520" height="140" rx="10" fill="#f6f8fa"/>
+    <rect x="110" y="440" width="520" height="190" rx="10" fill="#f6f8fa"/>
+    <rect x="1260" y="170" width="580" height="160" rx="14" fill="#f3edff"/>
+  </g>
+  <rect x="1260" y="700" width="580" height="240" rx="14" fill="#e9f7ef" stroke="#2da44e" stroke-width="3"/>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24292f" text-anchor="middle">
+    <text x="370" y="115">C# HR MCP server</text>
+    <text x="1550" y="115">Host</text>
+    <text x="1550" y="235">model</text>
+  </g>
+
+  <g font-family="Consolas, 'Courier New', monospace" fill="#24292f">
+    <text x="110" y="232" font-size="28" font-weight="700">Skills/onboarding-plan</text>
+    <text x="140" y="330" font-size="28" font-weight="700">SKILL.md</text>
+    <text x="140" y="500" font-size="26" font-weight="700">references/</text>
+    <text x="140" y="540" font-size="26" font-weight="700">first-week-checklist.md</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a">
+    <text x="140" y="375">515 bytes</text>
+    <text x="140" y="595">306 bytes</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a" text-anchor="middle">
+    <text x="1550" y="285">sees name and description</text>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="1214" y1="230" x2="708" y2="230"/>
+    <line x1="706" y1="320" x2="1212" y2="320"/>
+    <line x1="1214" y1="520" x2="708" y2="520"/>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="960" y="214"><tspan font-weight="700">1 </tspan><tspan font-family="Consolas, 'Courier New', monospace">skills/list</tspan></text>
+    <text x="960" y="304">name, description</text>
+    <text x="960" y="360">file manifest</text>
+    <text x="960" y="504"><tspan font-weight="700">2 </tspan><tspan font-family="Consolas, 'Courier New', monospace">resources/read</tspan></text>
+    <text x="960" y="560" font-family="Consolas, 'Courier New', monospace">skill://onboarding-plan/SKILL.md</text>
+    <text x="960" y="600" fill="#57606a">when a task matches</text>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="1550" y="765" font-size="28" font-weight="700">3 check every file</text>
+    <text x="1550" y="815">size and SHA-256</text>
+    <text x="1550" y="855">against the manifest</text>
+    <text x="1550" y="905" font-family="Consolas, 'Courier New', monospace" fill="#2da44e" font-weight="700">verified</text>
+  </g>
+</svg>

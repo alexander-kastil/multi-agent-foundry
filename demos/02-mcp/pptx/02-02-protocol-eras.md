@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/02-02-protocol-eras.svg
-order: 6
+order: 10
 source: demos/02-mcp/02-transports/demo-transports.md
 gamma_prompt: >
   Slide titled "Two protocol eras on the wire", subtitle "A session handshake in 2025-11-25,
@@ -39,4 +39,4 @@ wire.py sends raw JSON-RPC to the same server in both protocol eras, so you can 
 
 Routing headers: the headers mirror body fields so gateways and load balancers can route without parsing JSON. Because no request depends on an earlier one, a load balancer can send each request to any instance.
 
-Both eras: ModelContextProtocol 2.2.0 and mcp 2.3.0 answer a legacy initialize and a modern per-request call on the same endpoint. The Inspector option --protocol-era forces either one, and both return 5.
+Both eras: ModelContextProtocol 2.4.1 and mcp 2.3.0 answer a legacy initialize and a modern per-request call on the same endpoint. The Inspector option --protocol-era forces either one, and both return 5.

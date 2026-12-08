@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/06-02-circuit-breaker.svg
-order: 15
+order: 16
 source: demos/05-orchestration/06-resilient-orchestration/demo-resilient-orchestration.md
 gamma_prompt: >
   Slide titled "Circuit breaker", subtitle "After three timeouts the next call returns at once". Two

@@ -13,7 +13,7 @@ Duration: about 40 minutes.
 
 ## Run it
 
-Work in `performance-cost-py/` for Python or `performance-cost-cs/` for C#. Each step runs one section; with no argument both programs run all five.
+Work in `performance-cost-py/` for Python or `performance-cost-cs/` for C#. Each step runs one section; with no argument both programs run all six.
 
 ```bash
 cd performance-cost-py
@@ -33,7 +33,7 @@ cp .env.example .env
 dotnet run -- routing
 ```
 
-Pass a section name (`routing`, `prefix`, `context`, `tradeoffs`, `parallel`) after `--`, or nothing to run all five.
+Pass a section name (`routing`, `cascade`, `prefix`, `context`, `tradeoffs`, `parallel`) after `--`, or nothing to run all five.
 
 ## Step 1: Route requests and cache the answers
 
@@ -110,7 +110,61 @@ Invalidated 8 entries after order-database change
 
 The exact repeat is a result cache hit; the reworded question is a semantic hit at similarity 0.86 against a threshold of 0.85. Wall time did not drop in this run (12.2 s against 10.5 s); the saving is cost, and only the two cache hits cost no time. The last line shows the dependency tag at work: one call to `invalidate_by_dependency("order-database")` removed 8 entries.
 
-## Step 2: See the service's prompt cache
+## Step 2: Let a judge decide, then escalate once
+
+
+
+The quality floor in Step 1 scores answers with word counts and stock phrases. The judged cascade asks a model instead: the tier 1 model drafts, a judge rates the draft from 1 to 5 and only a score below 3 sends the request to the tier 2 model. That is the scale and the default pass mark of Foundry's built-in LLM-judge evaluators, applied to one live request with a judge prompt. The judge runs on the tier 1 deployment, and the escalation happens at most once, so a request costs at most two answers and one judgment.
+
+
+
+```python
+
+draft, total_cost = self.answer(1, request_text)
+
+score, judge_cost = self.judge(request_text, draft)
+
+if score < JUDGE_PASS_SCORE:
+
+    final, escalated_cost = self.answer(2, request_text)
+
+```
+
+
+
+The section runs three of the six requests: the order status, the gift box and the return exception.
+
+
+
+```bash
+
+python main.py cascade
+
+```
+
+
+
+Expected result: one line per request in the form `judge <score>/5 <verdict> cost $<cost> <seconds>s | <question>`. The verdict reads `kept the tier 1 draft` when the judge scored the draft 3 or higher and `escalated to tier 2` when it scored below 3. Scores, verdicts, costs and times vary from run to run. The order status question is the one most likely to escalate, because the assistant has no order data and a draft that says so can score low.
+
+
+
+The C# `ModelRouter.RouteWithJudgedCascade` has the same steps and prints the same line format.
+
+
+
+```bash
+
+dotnet run -- cascade
+
+```
+
+
+
+Compare the cost of an escalated line with a kept line: the escalated request paid for a draft, a judgment and a stronger answer, so the cascade saves money only when most drafts pass.
+
+
+
+## Step 3: See the service's prompt cache
 
 The service caches an identical prefix of at least 1,024 tokens on its own. The section sends two calls with the same 2,000-token instruction prefix and prints `cached_tokens`.
 
@@ -151,7 +205,7 @@ call 1: input tokens 2069, cached 1920
 call 2: input tokens 2069, cached 1920
 ``` Move the variable part of your prompt to the end; one changed character inside the first 1,024 tokens and `cached_tokens` is 0.
 
-## Step 3: Hold each agent to a token budget
+## Step 4: Hold each agent to a token budget
 
 `context_assembler.py` builds a digest of facts, keeps the last three exchanges, keeps older turns that carry preferences or commitments, and compresses tool results to the fields the agent needs. It prunes in a fixed order only when the result is still over budget.
 
@@ -194,7 +248,7 @@ lookup: naive 1328 tokens -> assembled 99 tokens (budget 120) pruned ['window su
 reasoning: naive 1328 tokens -> assembled 175 tokens (budget 4000) pruned []
 ```
 
-## Step 4: Check segment targets and trip the quality breaker
+## Step 5: Check segment targets and trip the quality breaker
 
 `tradeoffs.py` holds a profile per segment and a circuit breaker on user ratings. The section checks a measured p95 of 2.5 seconds and an average cost of $0.004 against every profile, then feeds falling ratings to the breaker.
 
@@ -238,7 +292,7 @@ bulk_api: tiers [1] history 0 turns cache 0.85 SLO latency_ok=True cost_ok=False
 Circuit breaker open: True settings {model_tier: 3, cache_enabled: False, history_turns: 5}
 ```
 
-## Step 5: Run independent calls in parallel
+## Step 6: Run independent calls in parallel
 
 Three prompts that do not depend on each other are timed one after another and then in a thread pool.
 
@@ -280,8 +334,9 @@ Expected result (C#):
 ## Verify
 
 - Step 1 printed a baseline cost and a lower `routed with caches` cost, with one result cache hit and one semantic hit.
-- Step 2 printed a non-zero `cached` value for at least the second call.
-- Step 5 printed a parallel time well below the sequential time.
+- Step 2 printed a judge score for each request and escalated only the drafts scored below 3.
+- Step 3 printed a non-zero `cached` value for at least the second call.
+- Step 6 printed a parallel time well below the sequential time.
 
 ## Cleanup
 

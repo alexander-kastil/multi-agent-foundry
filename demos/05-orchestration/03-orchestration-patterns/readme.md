@@ -73,13 +73,39 @@ async for event in workflow.run(responses=responses, stream=True):
 
 `with_autonomous_mode(turn_limits={...})` lets agents keep going without a user reply up to a turn limit, and `termination_condition=` ends the conversation on a message predicate. Both are covered again in the task decomposition topic.
 
+## Critic: Parallel Reviewers with a Revision Cap
+
+The Azure Architecture Center calls this a maker-checker loop: one agent makes something, checkers evaluate it against defined criteria and push it back with specific feedback until they approve or an iteration limit is reached. It also names the failure to plan for: set the cap and define what happens when it is hit, for example escalate to a person or return the best draft with a quality warning.
+
+You get this pattern by combining two builders you already know. A concurrent panel of read-only critics, with no tools, checks the same draft in parallel and a custom aggregator reduces their replies to one verdict. An ordinary loop sends the feedback back to the writer and stops at `MAX_REVISIONS`.
+
+```python
+async def collect(results: list[AgentExecutorResponse]) -> dict:
+    verdicts = {r.executor_id: r.agent_response.text.strip() for r in results}
+    return {"approved": all(v.startswith("APPROVED") for v in verdicts.values()), "verdicts": verdicts}
+
+
+panel = ConcurrentBuilder(name="critic_panel", participants=critics).with_aggregator(collect).build()
+
+for round_number in range(MAX_REVISIONS + 1):
+    review = (await panel.run(draft)).get_outputs()[0]
+    if review["approved"] or round_number == MAX_REVISIONS:
+        break
+    draft = (await writer.run(f"Draft: {draft}
+
+Feedback:
+{feedback}")).text
+```
+
+Each critic checks one criterion and answers `APPROVED` or one sentence naming the problem, so the pass or fail decision is consistent. Wall-clock time per round is the slowest critic, and the cap bounds the total cost at one draft plus `MAX_REVISIONS` revisions and their panels. Agent Framework also ships `AgentLoopMiddleware` in Python and `LoopAgent` in C# for re-invoking one agent until a condition or judge says it is done, with `max_iterations` as the bound. Both are experimental, so the demo keeps the loop in plain code.
+
 ## Choosing a Pattern
 
 Handoff differs from agent-as-tools: with a handoff the receiving agent owns the rest of the task, while a tool call returns control to the caller. If you need a manager that plans and tracks progress, move on to group chat and Magentic in the next topic. If the steps and branches are known up front, a hand-built `WorkflowBuilder` graph is simpler and cheaper than any agent-driven routing.
 
 ## The Same Patterns in .NET
 
-`AgentWorkflowBuilder` provides `BuildSequential`, `BuildConcurrent` and `CreateHandoffBuilderWith`. Agents come from `AIProjectClient.AsAIAgent(model:, instructions:, name:, description:)`, which lives in the preview package `Microsoft.Agents.AI.Foundry` and pulls the matching preview of `Azure.AI.Projects`.
+`AgentWorkflowBuilder` provides `BuildSequential`, `BuildConcurrent` and `CreateHandoffBuilderWith`; the critic loop is a `for` loop around `BuildConcurrent`. Agents come from `AIProjectClient.AsAIAgent(model:, instructions:, name:, description:)`, which lives in the preview package `Microsoft.Agents.AI.Foundry` and pulls the matching preview of `Azure.AI.Projects`.
 
 ```csharp
 var sequential = AgentWorkflowBuilder.BuildSequential([writer, reviewer, polisher]);
@@ -97,12 +123,14 @@ The final `WorkflowOutputEvent` carries a `List<ChatMessage>`. Streaming updates
 
 ## Hands-On Demo
 
-[Run Three Agent Patterns with One Builder Each](demo-orchestration-patterns.md) builds a sequential announcement pipeline, a concurrent proposal review with a custom aggregator and a support handoff with a tool approval, then runs the same three in C#.
+[Run Three Agent Patterns with One Builder Each](demo-orchestration-patterns.md) builds a sequential announcement pipeline, a concurrent proposal review with a custom aggregator and a support handoff with a tool approval and a critic loop with a revision cap, then runs the same three in C#.
 
 ## Key Topics
 
 - [Sequential orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential)
 - [Concurrent orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent)
 - [Handoff orchestration](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff)
+- [AI agent orchestration patterns: maker-checker loops](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns#maker-checker-loops)
+- [Agent looping](https://learn.microsoft.com/en-us/agent-framework/agents/looping)
 - [Human-in-the-loop with orchestrations](https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop)
 - [Agents in workflows](https://learn.microsoft.com/en-us/agent-framework/workflows/agents-in-workflows)

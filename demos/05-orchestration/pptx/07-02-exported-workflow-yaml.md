@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/07-02-exported-workflow-yaml.svg
-order: 18
+order: 19
 source: demos/05-orchestration/07-declarative-workflows/demo-declarative-workflows.md
 gamma_prompt: >
   Slide titled "Running an exported Foundry workflow", subtitle "Local agents registered under the
@@ -32,7 +32,7 @@ gamma_prompt: >
 
 ## Speaker Notes
 
-Workflows built in the Foundry portal designer retire on December 1, 2026, and the way out is to export the YAML and run it in Agent Framework. This slide follows the migration of the published `m5-support-router` in the demo.
+Workflows built in the Foundry portal designer retired on December 1, 2026, and the way out is to export the YAML and run it in Agent Framework. This slide follows the migration of the published `m5-support-router` in the demo.
 
 Export: `export_workflow.py` reads the definition back from the published version and saves it as `migration/exported.workflow.yaml`. In the portal you open the YAML view and copy the file instead.
 

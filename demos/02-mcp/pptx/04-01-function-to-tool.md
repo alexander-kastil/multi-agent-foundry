@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/04-01-function-to-tool.svg
-order: 9
+order: 13
 source: demos/02-mcp/04-azure-functions/readme.md
 gamma_prompt: >
   Slide titled "MCP tool triggers" with subtitle "How a decorated function becomes a tool and reads its blob".

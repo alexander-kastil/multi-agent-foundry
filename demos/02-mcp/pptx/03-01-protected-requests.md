@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/03-01-protected-requests.svg
-order: 7
+order: 11
 source: demos/02-mcp/03-mcp-authorization/demo-mcp-authorization.md
 gamma_prompt: >
   Slide titled "Requests through the protected server", subtitle "Five demo requests and the

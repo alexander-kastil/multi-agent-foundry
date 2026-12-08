@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/07-evaluation/pptx/images/07-03-circuit-breaker.svg
-order: 19
+order: 20
 source: demos/07-evaluation/07-incident-response/demo-incident-response.md
 gamma_prompt: >
   Slide titled "Circuit breaker states", subtitle "How the payment step falls back to the backup

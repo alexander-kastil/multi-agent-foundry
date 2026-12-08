@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/05-02-outage-timeline.svg
-order: 12
+order: 16
 source: demos/02-mcp/05-mcp-resilience/demo-mcp-resilience.md
 gamma_prompt: >
   Slide titled "Outage and recovery in the probe" with subtitle "Three slow failures open the circuit

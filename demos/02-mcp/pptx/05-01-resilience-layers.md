@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/02-mcp/pptx/images/05-01-resilience-layers.svg
-order: 11
+order: 15
 source: demos/02-mcp/05-mcp-resilience/readme.md
 gamma_prompt: >
   Slide titled "Resilience layers in the server" with subtitle "The breaker wraps the retry, and the

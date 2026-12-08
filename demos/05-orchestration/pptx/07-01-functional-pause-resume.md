@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/05-orchestration/pptx/images/07-01-functional-pause-resume.svg
-order: 17
+order: 18
 source: demos/05-orchestration/07-declarative-workflows/demo-declarative-workflows.md
 gamma_prompt: >
   Slide titled "Pause and resume in a functional workflow", subtitle "Finished @step results come from

@@ -78,6 +78,15 @@ def routing(openai_client, embeddings_client):
     print(f"Invalidated {removed} entries after order-database change")
 
 
+def cascade(openai_client):
+    print("== Judged cascade ==")
+    router = ModelRouter(openai_client)
+    for question in [REQUESTS[0], REQUESTS[2], REQUESTS[3]]:
+        outcome = router.route_with_judged_cascade(question)
+        verdict = "escalated to tier 2" if outcome["escalated"] else "kept the tier 1 draft"
+        print(f"judge {outcome['draft_score']}/5 {verdict} cost ${outcome['cost']:.5f} {outcome['latency_s']:.1f}s | {question[:60]}")
+
+
 def prefix_caching(openai_client):
     print("== Prompt prefix caching ==")
     stable_prefix = "Return policy handbook. " + " ".join(
@@ -127,6 +136,7 @@ def parallel_calls(openai_client):
 
 SECTIONS = {
     "routing": lambda openai_client, embeddings_client: routing(openai_client, embeddings_client),
+    "cascade": lambda openai_client, embeddings_client: cascade(openai_client),
     "prefix": lambda openai_client, embeddings_client: prefix_caching(openai_client),
     "context": lambda openai_client, embeddings_client: context_budget(),
     "tradeoffs": lambda openai_client, embeddings_client: tradeoffs(),

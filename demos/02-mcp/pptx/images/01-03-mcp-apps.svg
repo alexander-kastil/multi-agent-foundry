@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Providing Rich UI using MCP Apps</title>
+  <desc>The HR MCP server holds the tool show_employee_directory, which declares its view in _meta.ui.resourceUri, and the resource ui://hr/employee-directory.html, which returns the HTML as text/html;profile=mcp-app. The host receives the tool result as a text block and as structuredContent, reads the HTML and renders the employee table in a sandboxed frame. The view sends ui/initialize to the host, receives ui/notifications/tool-result and reaches the server with tools/call.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="20" markerHeight="20" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#8c959f"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+
+  <g stroke="#8c959f" stroke-width="2">
+    <rect x="40" y="60" width="780" height="960" rx="14" fill="#fff6e5"/>
+    <rect x="1100" y="60" width="780" height="960" rx="14" fill="#eaf2ff"/>
+    <rect x="80" y="160" width="700" height="300" rx="14" fill="#ffffff"/>
+    <rect x="80" y="560" width="700" height="300" rx="14" fill="#ffffff"/>
+  </g>
+  <rect x="1140" y="150" width="700" height="340" rx="14" fill="#ffffff" stroke="#8c959f" stroke-width="2" stroke-dasharray="10 8"/>
+
+  <g stroke="#8c959f" stroke-width="2">
+    <rect x="1180" y="210" width="620" height="50" fill="#f6f8fa"/>
+    <rect x="1180" y="260" width="620" height="50" fill="#ffffff"/>
+    <rect x="1180" y="310" width="620" height="50" fill="#ffffff"/>
+    <rect x="1180" y="360" width="620" height="50" fill="#ffffff"/>
+    <rect x="1180" y="410" width="620" height="50" fill="#ffffff"/>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" stroke-dasharray="8 8">
+    <line x1="1240" y1="490" x2="1240" y2="960"/>
+    <line x1="1780" y1="600" x2="1780" y2="960"/>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#24292f" text-anchor="middle">
+    <text x="430" y="115">HR MCP server</text>
+    <text x="1490" y="115">Host</text>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a">
+    <text x="110" y="205">tool</text>
+    <text x="110" y="605">resource</text>
+    <text x="110" y="815">returns the HTML</text>
+    <text x="1170" y="190">sandboxed frame</text>
+    <text x="1256" y="532">view</text>
+    <text x="1780" y="585" text-anchor="middle">host</text>
+    <text x="450" y="518">points to</text>
+  </g>
+
+  <g font-family="Consolas, 'Courier New', monospace" fill="#24292f">
+    <text x="110" y="262" font-size="28" font-weight="700">show_employee_directory</text>
+    <text x="110" y="335" font-size="26">_meta.ui.resourceUri</text>
+    <text x="110" y="662" font-size="28" font-weight="700">ui://hr/employee-directory.html</text>
+    <text x="110" y="740" font-size="26">text/html;profile=mcp-app</text>
+  </g>
+  <text x="110" y="395" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#57606a">= ui://hr/employee-directory.html</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#24292f">
+    <text x="1200" y="244" font-weight="700">employee</text>
+    <text x="1200" y="294">Marie Dubois</text>
+    <text x="1200" y="344">Carlos Gomez</text>
+    <text x="1200" y="394">Anna Huber</text>
+    <text x="1200" y="444">Luca Rossi</text>
+  </g>
+
+  <g stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="430" y1="460" x2="430" y2="552"/>
+    <line x1="784" y1="310" x2="1092" y2="310"/>
+    <line x1="784" y1="710" x2="1092" y2="710"/>
+    <line x1="1246" y1="650" x2="1772" y2="650"/>
+    <line x1="1774" y1="760" x2="1248" y2="760"/>
+    <line x1="1246" y1="870" x2="1772" y2="870"/>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#57606a" text-anchor="middle">
+    <text x="960" y="222">tool result</text>
+    <text x="960" y="258" fill="#24292f">text block</text>
+    <text x="960" y="694" fill="#24292f">HTML</text>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#24292f" text-anchor="middle">
+    <text x="960" y="294">structuredContent</text>
+    <text x="1510" y="634">ui/initialize</text>
+    <text x="1510" y="744">ui/notifications/tool-result</text>
+    <text x="1510" y="854">tools/call</text>
+  </g>
+</svg>

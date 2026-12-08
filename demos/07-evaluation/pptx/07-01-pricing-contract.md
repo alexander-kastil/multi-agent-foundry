@@ -8,7 +8,7 @@ visual-weight: 1/2
 visual-type: svg
 media-source: opus-svg
 media-file: demos/07-evaluation/pptx/images/07-01-pricing-contract.svg
-order: 17
+order: 18
 source: demos/07-evaluation/07-incident-response/demo-incident-response.md
 gamma_prompt: >
   Slide titled "The pricing and payment contract", subtitle "One prompt change broke the number format

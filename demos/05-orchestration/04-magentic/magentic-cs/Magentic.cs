@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Workflows;
+using Microsoft.Agents.AI.Workflows.InProc;
 using Microsoft.Agents.AI.Workflows.Specialized.Magentic;
 using Microsoft.Extensions.AI;
 
@@ -20,8 +21,7 @@ static class Magentic
         AIAgent researcher = makeAgent("Researcher", "You propose venue, catering and agenda options with plausible prices. You do not add up costs.", "Finds options and prices", null);
         AIAgent analyst = makeAgent("Analyst", "You verify budgets. Always call SumCosts for the total.", "Checks totals against the budget", [AIFunctionFactory.Create(SumCosts)]);
         AIAgent manager = makeAgent("Manager", "You coordinate the team to complete the task efficiently.", "Plans and delegates", null);
-        return AgentWorkflowBuilder
-            .CreateMagenticBuilderWith(manager)
+        return new MagenticWorkflowBuilder(manager)
             .AddParticipants(researcher, analyst)
             .WithMaxRounds(12)
             .WithMaxStalls(2)
@@ -41,31 +41,64 @@ static class Magentic
     static async Task<string> RunWithReview(Workflow workflow)
     {
         int revisions = 0;
-        await using StreamingRun run = await InProcessExecution.RunStreamingAsync(workflow, new ChatMessage(ChatRole.User, Task));
-        await run.TrySendMessageAsync(new TurnToken(emitEvents: true));
-        await foreach (WorkflowEvent evt in run.WatchStreamAsync())
+        CheckpointManager checkpointManager = CheckpointManager.CreateInMemory();
+        InProcessExecutionEnvironment environment = InProcessExecution.Lockstep.WithCheckpointing(checkpointManager);
+        ExternalRequest? pendingRequest = null;
+        CheckpointInfo? lastCheckpoint = null;
+
+        async Task<string?> Drain(StreamingRun activeRun)
         {
-            if (evt is MagenticOrchestratorEvent)
+            await foreach (WorkflowEvent evt in activeRun.WatchStreamAsync(blockOnPendingRequest: false))
             {
-                Console.WriteLine(Describe(evt));
-            }
-            else if (evt is RequestInfoEvent info && info.Request.TryGetDataAs(out MagenticPlanReviewRequest? request))
-            {
-                Console.WriteLine($"plan under review, revision {revisions}: stalled={request.IsStalled}");
-                MagenticPlanReviewResponse response = revisions++ == 0 ? request.Revise(Feedback) : request.Approve();
-                await run.SendResponseAsync(info.Request.CreateResponse(response));
-            }
-            else if (evt is WorkflowOutputEvent output and not AgentResponseUpdateEvent)
-            {
-                return output.Data switch
+                if (evt is MagenticOrchestratorEvent)
                 {
-                    ChatMessage message => message.Text,
-                    IEnumerable<ChatMessage> messages => messages.Last().Text,
-                    var other => other?.ToString() ?? "",
-                };
+                    Console.WriteLine(Describe(evt));
+                }
+                else if (evt is RequestInfoEvent info && info.Request.TryGetDataAs(out MagenticPlanReviewRequest? _))
+                {
+                    pendingRequest = info.Request;
+                }
+                else if (evt is SuperStepCompletedEvent stepCompleted)
+                {
+                    lastCheckpoint = stepCompleted.CompletionInfo?.Checkpoint ?? lastCheckpoint;
+                }
+                else if (evt is WorkflowErrorEvent workflowError)
+                {
+                    Console.Error.WriteLine(workflowError.Exception?.ToString() ?? "Unknown workflow error.");
+                }
+                else if (evt is ExecutorFailedEvent executorFailed)
+                {
+                    Console.Error.WriteLine($"Executor '{executorFailed.ExecutorId}' failed: {executorFailed.Data?.ToString() ?? "unknown error"}");
+                }
+                else if (evt is WorkflowOutputEvent output and not AgentResponseUpdateEvent)
+                {
+                    return output.Data switch
+                    {
+                        ChatMessage message => message.Text,
+                        IEnumerable<ChatMessage> messages => messages.Last().Text,
+                        var other => other?.ToString() ?? "",
+                    };
+                }
             }
+            return null;
         }
-        return "";
+
+        await using StreamingRun run = await environment.OpenStreamingAsync(workflow);
+        await run.TrySendMessageAsync(new ChatMessage(ChatRole.User, Task));
+        await run.TrySendMessageAsync(new TurnToken(emitEvents: true));
+        string? result = await Drain(run);
+        while (result is null && pendingRequest is not null)
+        {
+            MagenticPlanReviewRequest request = pendingRequest.Data.As<MagenticPlanReviewRequest>()!;
+            Console.WriteLine($"plan under review, revision {revisions}: stalled={request.IsStalled}");
+            MagenticPlanReviewResponse review = revisions++ == 0 ? request.Revise(Feedback) : request.Approve();
+            ExternalResponse response = pendingRequest.CreateResponse(review);
+            pendingRequest = null;
+            await using StreamingRun resumed = await environment.ResumeStreamingAsync(workflow, lastCheckpoint!);
+            await resumed.SendResponseAsync(response);
+            result = await Drain(resumed);
+        }
+        return result ?? "";
     }
 
     public static async Task Run(bool useResponses)
