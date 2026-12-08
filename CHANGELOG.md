@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-08
+
+### Added
+
+- Critic pattern on the orchestration patterns topic, with its slide: several read-only reviewers check a draft in parallel.
+- Judged cascade on the performance and cost topic, with its slide: a cheap model drafts, a judge decides, and the request escalates when needed.
+- Module 2 topics with their slides: MCP Apps for a rich UI, Elicitation, MCP Tasks, and Skills over MCP.
+
+### Changed
+
+- The Magentic demo is updated to the current Microsoft Learn guidance.
+- The MCP servers topic links the MCP Apps interactive data visualization article on integrations.at.
+- Module 2 in `demos/readme.md` lists the MCP topics, including the new ones.
+
 ## 2026-12-06
 
 ### Added

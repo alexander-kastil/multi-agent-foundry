@@ -33,7 +33,7 @@ The old content is archived under `archive/demos/` (read-only source). The new t
 
 ### Method
 
-Follow the `create-class` skill by reading its files (do not call it as a Skill): `D:\git-projects\integrations-marketplace\plugins\content\class-authoring-plugin\skills\create-class\SKILL.md`, then `references/create-teaching.md`, `references/create-guide.md` (Template A, code walkthrough), `references/port-legacy-module.md` (porting from the archive) and `references/run-foundry-demo.md`. The repo-local brand voice is `.claude/skills/brand-voice-code/` (read `SKILL.md` and `references/rules.md`, apply it to every Markdown file you write).
+Follow the `create-class` skill by reading its files (do not call it as a Skill): `D:\git-projects\integrations-marketplace\plugins\class-authoring-plugin\skills\create-class\SKILL.md`, then `references/create-teaching.md`, `references/create-guide.md` (Template A, code walkthrough), `references/port-legacy-module.md` (porting from the archive) and `references/run-foundry-demo.md`. The repo-local brand voice is `.claude/skills/brand-voice-code/` (read `SKILL.md` and `references/rules.md`, apply it to every Markdown file you write).
 
 The create-guide confirmation gate is settled by this contract: format `walkthrough` (code), audience developer, demos only, runtime and sources as listed per module below.
 
@@ -65,7 +65,7 @@ Every demo is run for real before its guide is final (create-guide "Run-verify f
 - You may kill processes in this session: servers you started, stuck runs, and build or language servers that lock a folder you need.
 - Capture real output and paste it, trimmed, into the guide's Expected output blocks. When a demo builds code live, create the `-solution` sibling from the run-verified code. When a demo cannot run (gated model, region, quota, missing access), say exactly why in the report and describe the expected result in prose; never invent output.
 - Every project carries its own `.gitignore`: Python `.venv/`, `__pycache__/`, `*.pyc`, `.env`; C# `bin/`, `obj/`, `.vs/`, `*.user`, `.env`; Node `node_modules/`, `dist/`, `.env`; Azure Functions also `local.settings.json`.
-- Before reporting, run `python D:\git-projects\integrations-marketplace\plugins\content\class-authoring-plugin\skills\create-class\scripts\fence-lang.py demos\<NN-module>` and `bash D:/git-projects/integrations-marketplace/plugins/content/class-authoring-plugin/skills/create-class/scripts/link-check.sh --root D:/git-classes/multi-agent-foundry --scope demos/<NN-module>`; both must be clean.
+- Before reporting, run `python D:\git-projects\integrations-marketplace\plugins\class-authoring-plugin\skills\create-class\scripts\fence-lang.py demos\<NN-module>` and `bash D:/git-projects/integrations-marketplace/plugins/class-authoring-plugin/skills/create-class/scripts/link-check.sh --root D:/git-classes/multi-agent-foundry --scope demos/<NN-module>`; both must be clean.
 
 ## Modules
 

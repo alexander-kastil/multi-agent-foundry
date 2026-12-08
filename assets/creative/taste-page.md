@@ -3,6 +3,7 @@
 ## Never
 
 - "dont make things up ... we dont have a 13 week payment calender", "this is completely made up:"
+- "the title does not get longer but you add a line for the new features!!!", "the line does not get longer!!! add a line"
 
 ## Tendencies
 
@@ -41,7 +42,9 @@
   Source: "its localization support not "englisch and german""
 - The contact form is not presented as a feature.
   Source: "cares about a contact form Contact Requests ... especially not in the way you present it"
-- A class's readme and its website page carry the same description.
-  Source: "is not in sync at all", "d:\git-classes\multi-agent-foundry\demos\readme.md and integrations.at class at the same time"
+- A class's readme and its website page carry the same description and the same topic list.
+  Source: "is not in sync at all", "d:\git-classes\multi-agent-foundry\demos\readme.md and integrations.at class at the same time", "the update the class here D:\git-projects\integrations.at\src\integrations.at\content\classes"
 - A class description reads as one story told along its modules.
   Source: "read the Modules and create a perfect story"
+- A released feature keeps its spec name in a topic line.
+  Source: "and it is MCP Apps you asshole!!!"
