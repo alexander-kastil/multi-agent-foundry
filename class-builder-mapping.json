@@ -18,7 +18,8 @@
     ],
     "setupRequirements": [],
     "durationDays": 4,
-    "image": "https://integrations.at/images/class-pictures/multi-agent-foundry.webp"
+    "image": "https://integrations.at/images/class-pictures/multi-agent-foundry-v2.webp",
+    "banner": "https://integrations.at/images/class-pictures/multi-agent-foundry-v2.banner.webp"
   },
   "deployment": {
     "title": "General deployment",
