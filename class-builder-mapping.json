@@ -1,0 +1,1503 @@
+{
+  "schema": "class-builder-mapping/1",
+  "type": "it-training",
+  "slug": "multi-agent-foundry",
+  "course": {
+    "title": "Multi-Agent Solutions with Microsoft Foundry & Microsoft Agent Framework",
+    "description": "Companion Material for Class Delivery by [Alexander Kastil](https://www.linkedin.com/in/alexander-kastil/) containing:",
+    "language": "en",
+    "lastUpdated": "2026-12-08",
+    "audience": [
+      "AI Architects & Engineers for Agentic AI Solutions"
+    ],
+    "prerequisites": [
+      "Python, C#, Typescript",
+      "GitHub Account",
+      "Azure Subscription with access to Microsoft Foundry",
+      "Azure Development Skills helpful"
+    ],
+    "setupRequirements": [],
+    "durationDays": 4,
+    "image": "https://integrations.at/images/class-pictures/multi-agent-foundry.webp"
+  },
+  "deployment": {
+    "title": "General deployment",
+    "guide": "setup/readme.md"
+  },
+  "modules": [
+    {
+      "number": 1,
+      "id": "01-foundry-essentials",
+      "title": "Foundry Essentials for Agent Developers",
+      "knowledge": "demos/01-foundry-essentials/readme.md",
+      "slides": [
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 10
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 13
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 17
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 20
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 23
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 27
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 28
+        },
+        {
+          "file": "demos/01-foundry-essentials/pptx/01-foundry-essentials.pdf",
+          "pdfPage": 29
+        }
+      ],
+      "narration": [
+        "demos/01-foundry-essentials/pptx/00-01-foundry-essentials.md",
+        "demos/01-foundry-essentials/pptx/00-02-overview.md",
+        "demos/01-foundry-essentials/pptx/01-01-project-endpoint.md",
+        "demos/01-foundry-essentials/pptx/01-02-planes-and-roles.md",
+        "demos/01-foundry-essentials/pptx/01-03-token-to-call.md",
+        "demos/01-foundry-essentials/pptx/02-01-router-request-flow.md",
+        "demos/01-foundry-essentials/pptx/02-02-routing-modes.md",
+        "demos/01-foundry-essentials/pptx/03-01-two-clients.md",
+        "demos/01-foundry-essentials/pptx/03-02-function-calling-loop.md",
+        "demos/01-foundry-essentials/pptx/03-03-ichatclient-stack.md",
+        "demos/01-foundry-essentials/pptx/04-01-carry-history.md",
+        "demos/01-foundry-essentials/pptx/04-02-conversation-items.md",
+        "demos/01-foundry-essentials/pptx/04-03-streaming-events.md",
+        "demos/01-foundry-essentials/pptx/05-01-foundry-mcp-server.md",
+        "demos/01-foundry-essentials/pptx/05-02-agent-inspector.md",
+        "demos/01-foundry-essentials/pptx/06-01-trim-compact.md",
+        "demos/01-foundry-essentials/pptx/06-02-server-compaction.md",
+        "demos/01-foundry-essentials/pptx/06-03-stable-prefix.md",
+        "demos/01-foundry-essentials/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "01-foundry-essentials/01-foundry-projects",
+          "title": "Microsoft Foundry: Projects & Resources"
+        },
+        {
+          "id": "01-foundry-essentials/02-model-router",
+          "title": "Model Deployments & Model Router"
+        },
+        {
+          "id": "01-foundry-essentials/03-foundry-sdk",
+          "title": "Foundry SDK & Microsoft.Extensions.AI"
+        },
+        {
+          "id": "01-foundry-essentials/04-responses-api",
+          "title": "Responses API: Conversations & Streaming"
+        },
+        {
+          "id": "01-foundry-essentials/05-foundry-toolkit",
+          "title": "Foundry Toolkit & Foundry MCP Server"
+        },
+        {
+          "id": "01-foundry-essentials/06-context-engineering",
+          "title": "Context Engineering: Budgets, Compaction & Caching"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Microsoft Foundry: Projects & Resources",
+          "guide": "demos/01-foundry-essentials/01-foundry-projects/readme.md"
+        },
+        {
+          "title": "Model Deployments & Model Router",
+          "guide": "demos/01-foundry-essentials/02-model-router/readme.md"
+        },
+        {
+          "title": "Foundry SDK & Microsoft.Extensions.AI",
+          "guide": "demos/01-foundry-essentials/03-foundry-sdk/readme.md"
+        },
+        {
+          "title": "Responses API: Conversations & Streaming",
+          "guide": "demos/01-foundry-essentials/04-responses-api/readme.md"
+        },
+        {
+          "title": "Foundry Toolkit & Foundry MCP Server",
+          "guide": "demos/01-foundry-essentials/05-foundry-toolkit/readme.md"
+        },
+        {
+          "title": "Context Engineering: Budgets, Compaction & Caching",
+          "guide": "demos/01-foundry-essentials/06-context-engineering/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Explore an AI development project",
+          "guide": "labs/01-essentials/01-foundry/lab-01/instructions.md"
+        },
+        {
+          "title": "Explore and compare language models",
+          "guide": "labs/01-essentials/01-foundry/lab-02/instructions.md"
+        },
+        {
+          "title": "Create a generative AI chat app",
+          "guide": "labs/01-essentials/01-foundry/lab-03/instructions.md"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "02-mcp",
+      "title": "MCP Servers, Security & Hosting",
+      "knowledge": "demos/02-mcp/readme.md",
+      "slides": [
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 10
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 11
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 13
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 27
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 28
+        },
+        {
+          "file": "demos/02-mcp/pptx/02-mcp.pdf",
+          "pdfPage": 29
+        }
+      ],
+      "narration": [
+        "demos/02-mcp/pptx/00-01-mcp-for-agents.md",
+        "demos/02-mcp/pptx/00-02-overview.md",
+        "demos/02-mcp/pptx/01-01-tool-schemas.md",
+        "demos/02-mcp/pptx/01-02-agent-tool-call.md",
+        "demos/02-mcp/pptx/01-03-mcp-apps.md",
+        "demos/02-mcp/pptx/01-04-elicitation.md",
+        "demos/02-mcp/pptx/01-05-mcp-tasks.md",
+        "demos/02-mcp/pptx/01-06-skills-over-mcp.md",
+        "demos/02-mcp/pptx/02-01-server-processes.md",
+        "demos/02-mcp/pptx/02-02-protocol-eras.md",
+        "demos/02-mcp/pptx/03-01-protected-requests.md",
+        "demos/02-mcp/pptx/03-02-registration-token-checks.md",
+        "demos/02-mcp/pptx/04-01-function-to-tool.md",
+        "demos/02-mcp/pptx/04-02-foundry-agent-connection.md",
+        "demos/02-mcp/pptx/05-01-resilience-layers.md",
+        "demos/02-mcp/pptx/05-02-outage-timeline.md",
+        "demos/02-mcp/pptx/06-01-toolbox-endpoint.md",
+        "demos/02-mcp/pptx/06-02-version-promotion.md",
+        "demos/02-mcp/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "02-mcp/01-mcp-servers",
+          "title": "MCP Servers: Tools, Resources & Prompts"
+        },
+        {
+          "id": "02-mcp/02-transports",
+          "title": "Transports & MCP Inspector Debugging"
+        },
+        {
+          "id": "02-mcp/03-mcp-authorization",
+          "title": "MCP Authorization: OAuth 2.1 & PRM"
+        },
+        {
+          "id": "02-mcp/04-azure-functions",
+          "title": "Hosting MCP on Azure Functions"
+        },
+        {
+          "id": "02-mcp/05-mcp-resilience",
+          "title": "MCP Resilience: Retry & Circuit Breaker"
+        },
+        {
+          "id": "02-mcp/06-foundry-toolbox",
+          "title": "Foundry Toolbox: Managed MCP Endpoints"
+        }
+      ],
+      "demos": [
+        {
+          "title": "MCP Servers: Tools, Resources & Prompts",
+          "guide": "demos/02-mcp/01-mcp-servers/readme.md"
+        },
+        {
+          "title": "Transports & MCP Inspector Debugging",
+          "guide": "demos/02-mcp/02-transports/readme.md"
+        },
+        {
+          "title": "MCP Authorization: OAuth 2.1 & PRM",
+          "guide": "demos/02-mcp/03-mcp-authorization/readme.md"
+        },
+        {
+          "title": "Hosting MCP on Azure Functions",
+          "guide": "demos/02-mcp/04-azure-functions/readme.md"
+        },
+        {
+          "title": "MCP Resilience: Retry & Circuit Breaker",
+          "guide": "demos/02-mcp/05-mcp-resilience/readme.md"
+        },
+        {
+          "title": "Foundry Toolbox: Managed MCP Endpoints",
+          "guide": "demos/02-mcp/06-foundry-toolbox/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Lab Guide: Building a Remote MCP Server with Azure Functions (Python)",
+          "guide": "labs/01-essentials/03-mcp/py/readme.md"
+        },
+        {
+          "title": "Lab Guide: Building a Remote MCP Server with Azure Functions (.NET)",
+          "guide": "labs/01-essentials/03-mcp/cs/readme.md"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "03-agent-service",
+      "title": "Foundry Agent Service: Tools, Knowledge & Memory",
+      "knowledge": "demos/03-agent-service/readme.md",
+      "slides": [
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 10
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 13
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 17
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 20
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 23
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 27
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 30
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 31
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 33
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 34
+        },
+        {
+          "file": "demos/03-agent-service/pptx/03-agent-service.pdf",
+          "pdfPage": 35
+        }
+      ],
+      "narration": [
+        "demos/03-agent-service/pptx/00-01-agent-service.md",
+        "demos/03-agent-service/pptx/00-02-overview.md",
+        "demos/03-agent-service/pptx/01-01-version-references.md",
+        "demos/03-agent-service/pptx/01-02-conversation-across-versions.md",
+        "demos/03-agent-service/pptx/01-03-chaining-turns.md",
+        "demos/03-agent-service/pptx/02-01-tool-output-items.md",
+        "demos/03-agent-service/pptx/02-02-tool-reach.md",
+        "demos/03-agent-service/pptx/03-01-browser-session-trail.md",
+        "demos/03-agent-service/pptx/03-02-computer-use-loop.md",
+        "demos/03-agent-service/pptx/03-03-workspace-connection-setup.md",
+        "demos/03-agent-service/pptx/04-01-reasoning-effort.md",
+        "demos/03-agent-service/pptx/04-02-knowledge-base-connection.md",
+        "demos/03-agent-service/pptx/05-01-hybrid-rank-fusion.md",
+        "demos/03-agent-service/pptx/05-02-semantic-reranking.md",
+        "demos/03-agent-service/pptx/05-03-source-routing.md",
+        "demos/03-agent-service/pptx/06-01-three-memory-phases.md",
+        "demos/03-agent-service/pptx/06-02-memory-scope.md",
+        "demos/03-agent-service/pptx/07-01-inner-tool-loop.md",
+        "demos/03-agent-service/pptx/07-02-response-chain.md",
+        "demos/03-agent-service/pptx/07-03-persist-resume.md",
+        "demos/03-agent-service/pptx/08-01-realtime-session-events.md",
+        "demos/03-agent-service/pptx/08-02-voice-settings-metadata.md",
+        "demos/03-agent-service/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "03-agent-service/01-prompt-agents",
+          "title": "Prompt Agents: Versions & Conversations"
+        },
+        {
+          "id": "03-agent-service/02-builtin-tools",
+          "title": "Code Interpreter, File & Web Search"
+        },
+        {
+          "id": "03-agent-service/03-browser-automation",
+          "title": "Browser Automation & Computer Use"
+        },
+        {
+          "id": "03-agent-service/04-foundry-iq",
+          "title": "Foundry IQ: Knowledge Bases & Retrieval"
+        },
+        {
+          "id": "03-agent-service/05-advanced-rag",
+          "title": "Advanced RAG: Hybrid Search & Reranking"
+        },
+        {
+          "id": "03-agent-service/06-agent-memory",
+          "title": "Agent Memory: User & Procedural Memory"
+        },
+        {
+          "id": "03-agent-service/07-agentic-loops",
+          "title": "Stateful Agentic Loops: Plan & Resume"
+        },
+        {
+          "id": "03-agent-service/08-voice-agents",
+          "title": "Voice Agents: Voice Live API"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Prompt Agents: Versions & Conversations",
+          "guide": "demos/03-agent-service/01-prompt-agents/readme.md"
+        },
+        {
+          "title": "Code Interpreter, File & Web Search",
+          "guide": "demos/03-agent-service/02-builtin-tools/readme.md"
+        },
+        {
+          "title": "Browser Automation & Computer Use",
+          "guide": "demos/03-agent-service/03-browser-automation/readme.md"
+        },
+        {
+          "title": "Foundry IQ: Knowledge Bases & Retrieval",
+          "guide": "demos/03-agent-service/04-foundry-iq/readme.md"
+        },
+        {
+          "title": "Advanced RAG: Hybrid Search & Reranking",
+          "guide": "demos/03-agent-service/05-advanced-rag/readme.md"
+        },
+        {
+          "title": "Agent Memory: User & Procedural Memory",
+          "guide": "demos/03-agent-service/06-agent-memory/readme.md"
+        },
+        {
+          "title": "Stateful Agentic Loops: Plan & Resume",
+          "guide": "demos/03-agent-service/07-agentic-loops/readme.md"
+        },
+        {
+          "title": "Voice Agents: Voice Live API",
+          "guide": "demos/03-agent-service/08-voice-agents/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Explore AI Agent development",
+          "guide": "labs/01-essentials/02-agentic-ai/02-agents/lab-01/instructions.md"
+        },
+        {
+          "title": "Develop an AI agent",
+          "guide": "labs/02-agent-service/lab-01/instructions.md"
+        },
+        {
+          "title": "Develop an AI agent",
+          "guide": "labs/02-agent-service-cs/lab-01/instructions.md"
+        },
+        {
+          "title": "Use a custom function in an AI agent",
+          "guide": "labs/02-agent-service/lab-02/instructions.md"
+        },
+        {
+          "title": "Use a custom function in an AI agent",
+          "guide": "labs/02-agent-service-cs/lab-02/instructions.md"
+        },
+        {
+          "title": "Develop a multi-agent solution",
+          "guide": "labs/02-agent-service/lab-03/instructions.md"
+        },
+        {
+          "title": "Develop a multi-agent solution",
+          "guide": "labs/02-agent-service-cs/lab-03/instructions.md"
+        },
+        {
+          "title": "Develop an AI agent with VS Code extension",
+          "guide": "labs/02-agent-service/lab-07/instructions.md"
+        },
+        {
+          "title": "Agentic AI Concepts",
+          "guide": "labs/01-essentials/02-agentic-ai/01-notebooks/readme.md"
+        },
+        {
+          "title": "C# Notebooks for Agentic AI",
+          "guide": "labs/01-essentials/02-agentic-ai/01-notebooks-cs/readme.md"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "04-agent-framework",
+      "title": "Agent Framework: Agents, Tools & Skills",
+      "knowledge": "demos/04-agent-framework/readme.md",
+      "slides": [
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 11
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 14
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 17
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 28
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 30
+        },
+        {
+          "file": "demos/04-agent-framework/pptx/04-agent-framework.pdf",
+          "pdfPage": 31
+        }
+      ],
+      "narration": [
+        "demos/04-agent-framework/pptx/00-01-agent-framework.md",
+        "demos/04-agent-framework/pptx/00-02-overview.md",
+        "demos/04-agent-framework/pptx/01-01-agent-chat-client.md",
+        "demos/04-agent-framework/pptx/01-02-agent-definition-owner.md",
+        "demos/04-agent-framework/pptx/02-01-where-history-lives.md",
+        "demos/04-agent-framework/pptx/02-02-save-resume-session.md",
+        "demos/04-agent-framework/pptx/03-01-provider-lifecycle.md",
+        "demos/04-agent-framework/pptx/03-02-history-and-memory.md",
+        "demos/04-agent-framework/pptx/04-01-interception-points.md",
+        "demos/04-agent-framework/pptx/04-02-registration-order.md",
+        "demos/04-agent-framework/pptx/04-03-early-termination.md",
+        "demos/04-agent-framework/pptx/05-01-where-tools-run.md",
+        "demos/04-agent-framework/pptx/05-02-approval-loop.md",
+        "demos/04-agent-framework/pptx/06-01-progressive-disclosure.md",
+        "demos/04-agent-framework/pptx/06-02-tokens-per-stage.md",
+        "demos/04-agent-framework/pptx/06-03-mixed-skill-sources.md",
+        "demos/04-agent-framework/pptx/07-01-plan-execute-modes.md",
+        "demos/04-agent-framework/pptx/07-02-todo-driven-looping.md",
+        "demos/04-agent-framework/pptx/07-03-history-compaction.md",
+        "demos/04-agent-framework/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "04-agent-framework/01-chat-clients",
+          "title": "Chat Clients: Foundry, OpenAI & Claude"
+        },
+        {
+          "id": "04-agent-framework/02-agent-session",
+          "title": "AgentSession: State & Persistence"
+        },
+        {
+          "id": "04-agent-framework/03-context-providers",
+          "title": "Context Providers & Long-Term Memory"
+        },
+        {
+          "id": "04-agent-framework/04-middleware",
+          "title": "Middleware: Agent, Function & Chat"
+        },
+        {
+          "id": "04-agent-framework/05-tools-approvals",
+          "title": "Function Tools, MCP & Approvals"
+        },
+        {
+          "id": "04-agent-framework/06-agent-skills",
+          "title": "Agent Skills: SKILL.md & Progressive Disclosure"
+        },
+        {
+          "id": "04-agent-framework/07-harness-agent",
+          "title": "Harness Agent: Plan, Execute & Compaction"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Chat Clients: Foundry, OpenAI & Claude",
+          "guide": "demos/04-agent-framework/01-chat-clients/readme.md"
+        },
+        {
+          "title": "AgentSession: State & Persistence",
+          "guide": "demos/04-agent-framework/02-agent-session/readme.md"
+        },
+        {
+          "title": "Context Providers & Long-Term Memory",
+          "guide": "demos/04-agent-framework/03-context-providers/readme.md"
+        },
+        {
+          "title": "Middleware: Agent, Function & Chat",
+          "guide": "demos/04-agent-framework/04-middleware/readme.md"
+        },
+        {
+          "title": "Function Tools, MCP & Approvals",
+          "guide": "demos/04-agent-framework/05-tools-approvals/readme.md"
+        },
+        {
+          "title": "Agent Skills: SKILL.md & Progressive Disclosure",
+          "guide": "demos/04-agent-framework/06-agent-skills/readme.md"
+        },
+        {
+          "title": "Harness Agent: Plan, Execute & Compaction",
+          "guide": "demos/04-agent-framework/07-harness-agent/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Develop an Azure AI chat agent with the Microsoft Agent Framework SDK",
+          "guide": "labs/03-agent-framework/lab-01/instructions.md"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "05-orchestration",
+      "title": "Workflows & Multi-Agent Orchestration",
+      "knowledge": "demos/05-orchestration/readme.md",
+      "slides": [
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 11
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 14
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 23
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 27
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 30
+        },
+        {
+          "file": "demos/05-orchestration/pptx/05-orchestration.pdf",
+          "pdfPage": 31
+        }
+      ],
+      "narration": [
+        "demos/05-orchestration/pptx/00-01-workflows-orchestration.md",
+        "demos/05-orchestration/pptx/00-02-overview.md",
+        "demos/05-orchestration/pptx/01-01-supersteps-fan-out.md",
+        "demos/05-orchestration/pptx/01-02-executors-agent-nodes.md",
+        "demos/05-orchestration/pptx/02-01-approval-two-processes.md",
+        "demos/05-orchestration/pptx/02-02-resume-and-rewind.md",
+        "demos/05-orchestration/pptx/03-01-orchestration-builders.md",
+        "demos/05-orchestration/pptx/03-02-handoff-tool-approval.md",
+        "demos/05-orchestration/pptx/03-03-critic-loop.md",
+        "demos/05-orchestration/pptx/04-01-speaker-selection.md",
+        "demos/05-orchestration/pptx/04-02-manager-loop.md",
+        "demos/05-orchestration/pptx/05-01-prompt-chain.md",
+        "demos/05-orchestration/pptx/05-02-plan-waves.md",
+        "demos/05-orchestration/pptx/05-03-handoff-limits.md",
+        "demos/05-orchestration/pptx/06-01-spoke-envelope.md",
+        "demos/05-orchestration/pptx/06-02-circuit-breaker.md",
+        "demos/05-orchestration/pptx/06-03-quorum-parallel-spokes.md",
+        "demos/05-orchestration/pptx/07-01-functional-pause-resume.md",
+        "demos/05-orchestration/pptx/07-02-exported-workflow-yaml.md",
+        "demos/05-orchestration/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "05-orchestration/01-workflows",
+          "title": "Workflows: Executors, Edges & Supersteps"
+        },
+        {
+          "id": "05-orchestration/02-checkpoints-hitl",
+          "title": "Checkpointing & Human-in-the-Loop Requests"
+        },
+        {
+          "id": "05-orchestration/03-orchestration-patterns",
+          "title": "Sequential, Concurrent & Handoff Orchestration"
+        },
+        {
+          "id": "05-orchestration/04-magentic",
+          "title": "Group Chat & Magentic Orchestration"
+        },
+        {
+          "id": "05-orchestration/05-task-decomposition",
+          "title": "Task Decomposition: Planner & Waves"
+        },
+        {
+          "id": "05-orchestration/06-resilient-orchestration",
+          "title": "Resilient Orchestration: Quorum & Supervisors"
+        },
+        {
+          "id": "05-orchestration/07-declarative-workflows",
+          "title": "Declarative YAML & Functional Workflows"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Workflows: Executors, Edges & Supersteps",
+          "guide": "demos/05-orchestration/01-workflows/readme.md"
+        },
+        {
+          "title": "Checkpointing & Human-in-the-Loop Requests",
+          "guide": "demos/05-orchestration/02-checkpoints-hitl/readme.md"
+        },
+        {
+          "title": "Sequential, Concurrent & Handoff Orchestration",
+          "guide": "demos/05-orchestration/03-orchestration-patterns/readme.md"
+        },
+        {
+          "title": "Group Chat & Magentic Orchestration",
+          "guide": "demos/05-orchestration/04-magentic/readme.md"
+        },
+        {
+          "title": "Task Decomposition: Planner & Waves",
+          "guide": "demos/05-orchestration/05-task-decomposition/readme.md"
+        },
+        {
+          "title": "Resilient Orchestration: Quorum & Supervisors",
+          "guide": "demos/05-orchestration/06-resilient-orchestration/readme.md"
+        },
+        {
+          "title": "Declarative YAML & Functional Workflows",
+          "guide": "demos/05-orchestration/07-declarative-workflows/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Develop a multi-agent solution",
+          "guide": "labs/03-agent-framework/lab-02/instructions.md"
+        },
+        {
+          "title": "Develop a multi-agent solution",
+          "guide": "labs/02-agent-service-cs/lab-04/instructions.md"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "06-hosting",
+      "title": "Hosting, Durable Agents & Protocols",
+      "knowledge": "demos/06-hosting/readme.md",
+      "slides": [
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 10
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 13
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 28
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 30
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 32
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 33
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 34
+        },
+        {
+          "file": "demos/06-hosting/pptx/06-hosting.pdf",
+          "pdfPage": 35
+        }
+      ],
+      "narration": [
+        "demos/06-hosting/pptx/00-01-hosting-protocols.md",
+        "demos/06-hosting/pptx/00-02-overview.md",
+        "demos/06-hosting/pptx/01-01-sandbox-lifecycle.md",
+        "demos/06-hosting/pptx/01-02-local-and-hosted.md",
+        "demos/06-hosting/pptx/01-03-agent-identity-roles.md",
+        "demos/06-hosting/pptx/02-01-routine-run-flow.md",
+        "demos/06-hosting/pptx/02-02-delivery-retries.md",
+        "demos/06-hosting/pptx/03-01-azd-agent-loop.md",
+        "demos/06-hosting/pptx/03-02-azure-yaml-services.md",
+        "demos/06-hosting/pptx/04-01-approval-orchestration.md",
+        "demos/06-hosting/pptx/04-02-restart-timeline.md",
+        "demos/06-hosting/pptx/05-01-responses-route.md",
+        "demos/06-hosting/pptx/05-02-conversation-ids.md",
+        "demos/06-hosting/pptx/06-01-card-discovery.md",
+        "demos/06-hosting/pptx/06-02-router-remote-agents.md",
+        "demos/06-hosting/pptx/06-03-foundry-a2a.md",
+        "demos/06-hosting/pptx/07-01-capability-routing.md",
+        "demos/06-hosting/pptx/07-02-etag-writes.md",
+        "demos/06-hosting/pptx/07-03-conflict-resolution.md",
+        "demos/06-hosting/pptx/08-01-event-stream.md",
+        "demos/06-hosting/pptx/08-02-approval-interrupt.md",
+        "demos/06-hosting/pptx/08-03-workflow-steps.md",
+        "demos/06-hosting/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "06-hosting/01-hosted-agents",
+          "title": "Hosted Agents: Containers & Agent Identity"
+        },
+        {
+          "id": "06-hosting/02-routines",
+          "title": "Foundry Routines: Schedules & Event Triggers"
+        },
+        {
+          "id": "06-hosting/03-azd-ai-agent",
+          "title": "azd AI Agent: Deploy & Monitor"
+        },
+        {
+          "id": "06-hosting/04-durable-agents",
+          "title": "Durable Agents: Functions & Task Scheduler"
+        },
+        {
+          "id": "06-hosting/05-self-hosting",
+          "title": "Self-Hosting: ASP.NET Core & Responses"
+        },
+        {
+          "id": "06-hosting/06-a2a-protocol",
+          "title": "A2A Protocol: Agent Cards & Endpoints"
+        },
+        {
+          "id": "06-hosting/07-enterprise-a2a",
+          "title": "Enterprise A2A: Registry & Shared State"
+        },
+        {
+          "id": "06-hosting/08-ag-ui",
+          "title": "AG-UI & CopilotKit: Web Front Ends"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Hosted Agents: Containers & Agent Identity",
+          "guide": "demos/06-hosting/01-hosted-agents/readme.md"
+        },
+        {
+          "title": "Foundry Routines: Schedules & Event Triggers",
+          "guide": "demos/06-hosting/02-routines/readme.md"
+        },
+        {
+          "title": "azd AI Agent: Deploy & Monitor",
+          "guide": "demos/06-hosting/03-azd-ai-agent/readme.md"
+        },
+        {
+          "title": "Durable Agents: Functions & Task Scheduler",
+          "guide": "demos/06-hosting/04-durable-agents/readme.md"
+        },
+        {
+          "title": "Self-Hosting: ASP.NET Core & Responses",
+          "guide": "demos/06-hosting/05-self-hosting/readme.md"
+        },
+        {
+          "title": "A2A Protocol: Agent Cards & Endpoints",
+          "guide": "demos/06-hosting/06-a2a-protocol/readme.md"
+        },
+        {
+          "title": "Enterprise A2A: Registry & Shared State",
+          "guide": "demos/06-hosting/07-enterprise-a2a/readme.md"
+        },
+        {
+          "title": "AG-UI & CopilotKit: Web Front Ends",
+          "guide": "demos/06-hosting/08-ag-ui/readme.md"
+        }
+      ],
+      "labs": [
+        {
+          "title": "Connect to remote agents with A2A protocol",
+          "guide": "labs/02-agent-service/lab-05/instructions.md"
+        },
+        {
+          "title": "Connect to remote agents with A2A protocol",
+          "guide": "labs/02-agent-service-cs/lab-05/instructions.md"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "07-evaluation",
+      "title": "Evaluation, Observability & Optimization",
+      "knowledge": "demos/07-evaluation/readme.md",
+      "slides": [
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 11
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 14
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 23
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 27
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 30
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 31
+        },
+        {
+          "file": "demos/07-evaluation/pptx/07-evaluation.pdf",
+          "pdfPage": 32
+        }
+      ],
+      "narration": [
+        "demos/07-evaluation/pptx/00-01-evaluation-observability.md",
+        "demos/07-evaluation/pptx/00-02-overview.md",
+        "demos/07-evaluation/pptx/01-01-trace-across-services.md",
+        "demos/07-evaluation/pptx/01-02-spans-logs-tables.md",
+        "demos/07-evaluation/pptx/02-01-what-evaluators-read.md",
+        "demos/07-evaluation/pptx/02-02-defect-evaluator-matrix.md",
+        "demos/07-evaluation/pptx/03-01-suite-from-grid.md",
+        "demos/07-evaluation/pptx/03-02-staged-regression-gate.md",
+        "demos/07-evaluation/pptx/03-03-judge-and-policy.md",
+        "demos/07-evaluation/pptx/04-01-evaluating-live-traffic.md",
+        "demos/07-evaluation/pptx/04-02-red-team-run.md",
+        "demos/07-evaluation/pptx/05-01-optimization-loop.md",
+        "demos/07-evaluation/pptx/05-02-candidate-scores.md",
+        "demos/07-evaluation/pptx/05-03-tool-description-tuning.md",
+        "demos/07-evaluation/pptx/06-01-routing-cache.md",
+        "demos/07-evaluation/pptx/06-02-token-budgets.md",
+        "demos/07-evaluation/pptx/06-03-judged-cascade.md",
+        "demos/07-evaluation/pptx/07-01-pricing-contract.md",
+        "demos/07-evaluation/pptx/07-02-replay-bisection.md",
+        "demos/07-evaluation/pptx/07-03-circuit-breaker.md",
+        "demos/07-evaluation/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "07-evaluation/01-tracing",
+          "title": "Tracing: OpenTelemetry & Application Insights"
+        },
+        {
+          "id": "07-evaluation/02-agent-evaluators",
+          "title": "Agent Evaluators: Task Adherence & Tools"
+        },
+        {
+          "id": "07-evaluation/03-evaluation-suites",
+          "title": "Evaluation Suites: Judges & Baselines"
+        },
+        {
+          "id": "07-evaluation/04-continuous-evaluation",
+          "title": "Continuous Evaluation & AI Red Teaming"
+        },
+        {
+          "id": "07-evaluation/05-agent-optimizer",
+          "title": "Agent Optimizer: Instructions & Tool Tuning"
+        },
+        {
+          "id": "07-evaluation/06-performance-cost",
+          "title": "Performance & Cost: Routing & Caching"
+        },
+        {
+          "id": "07-evaluation/07-incident-response",
+          "title": "Incident Response: Replay & Postmortem"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Tracing: OpenTelemetry & Application Insights",
+          "guide": "demos/07-evaluation/01-tracing/readme.md"
+        },
+        {
+          "title": "Agent Evaluators: Task Adherence & Tools",
+          "guide": "demos/07-evaluation/02-agent-evaluators/readme.md"
+        },
+        {
+          "title": "Evaluation Suites: Judges & Baselines",
+          "guide": "demos/07-evaluation/03-evaluation-suites/readme.md"
+        },
+        {
+          "title": "Continuous Evaluation & AI Red Teaming",
+          "guide": "demos/07-evaluation/04-continuous-evaluation/readme.md"
+        },
+        {
+          "title": "Agent Optimizer: Instructions & Tool Tuning",
+          "guide": "demos/07-evaluation/05-agent-optimizer/readme.md"
+        },
+        {
+          "title": "Performance & Cost: Routing & Caching",
+          "guide": "demos/07-evaluation/06-performance-cost/readme.md"
+        },
+        {
+          "title": "Incident Response: Replay & Postmortem",
+          "guide": "demos/07-evaluation/07-incident-response/readme.md"
+        }
+      ],
+      "labs": []
+    },
+    {
+      "number": 8,
+      "id": "08-governance",
+      "title": "Security, Governance & Delivery",
+      "knowledge": "demos/08-governance/readme.md",
+      "slides": [
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 5
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 6
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 8
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 9
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 11
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 12
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 14
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 15
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 16
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 18
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 19
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 21
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 22
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 24
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 25
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 26
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 28
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 29
+        },
+        {
+          "file": "demos/08-governance/pptx/08-governance.pdf",
+          "pdfPage": 30
+        }
+      ],
+      "narration": [
+        "demos/08-governance/pptx/00-01-governance.md",
+        "demos/08-governance/pptx/00-02-overview.md",
+        "demos/08-governance/pptx/01-01-intervention-points.md",
+        "demos/08-governance/pptx/01-02-block-signals.md",
+        "demos/08-governance/pptx/02-01-defense-layers.md",
+        "demos/08-governance/pptx/02-02-attack-results.md",
+        "demos/08-governance/pptx/03-01-token-exchange.md",
+        "demos/08-governance/pptx/03-02-consent-round-trip.md",
+        "demos/08-governance/pptx/03-03-agent-scope.md",
+        "demos/08-governance/pptx/04-01-key-rotation.md",
+        "demos/08-governance/pptx/04-02-tenant-from-token.md",
+        "demos/08-governance/pptx/05-01-dependency-contract-gate.md",
+        "demos/08-governance/pptx/05-02-canary-gate.md",
+        "demos/08-governance/pptx/06-01-version-selector.md",
+        "demos/08-governance/pptx/06-02-token-gateway.md",
+        "demos/08-governance/pptx/06-03-retirement-sequence.md",
+        "demos/08-governance/pptx/07-01-consistency-probe.md",
+        "demos/08-governance/pptx/07-02-audit-trail.md",
+        "demos/08-governance/pptx/99-01-takeaways.md"
+      ],
+      "topics": [
+        {
+          "id": "08-governance/01-guardrails",
+          "title": "Guardrails: Prompt Shields & Intervention Points"
+        },
+        {
+          "id": "08-governance/02-prompt-injection",
+          "title": "Prompt Injection: Layered Defenses"
+        },
+        {
+          "id": "08-governance/03-agent-identity",
+          "title": "Entra Agent ID: On-Behalf-Of Flows"
+        },
+        {
+          "id": "08-governance/04-zero-trust",
+          "title": "Zero Trust: Tenant Isolation & Secrets"
+        },
+        {
+          "id": "08-governance/05-cicd-gates",
+          "title": "CI/CD: GitHub Actions Quality Gates"
+        },
+        {
+          "id": "08-governance/06-agent-lifecycle",
+          "title": "Agent Lifecycle: Versions, Quotas & Retirement"
+        },
+        {
+          "id": "08-governance/07-responsible-ai",
+          "title": "Responsible AI: Fairness Probes & Audit"
+        }
+      ],
+      "demos": [
+        {
+          "title": "Guardrails: Prompt Shields & Intervention Points",
+          "guide": "demos/08-governance/01-guardrails/readme.md"
+        },
+        {
+          "title": "Prompt Injection: Layered Defenses",
+          "guide": "demos/08-governance/02-prompt-injection/readme.md"
+        },
+        {
+          "title": "Entra Agent ID: On-Behalf-Of Flows",
+          "guide": "demos/08-governance/03-agent-identity/readme.md"
+        },
+        {
+          "title": "Zero Trust: Tenant Isolation & Secrets",
+          "guide": "demos/08-governance/04-zero-trust/readme.md"
+        },
+        {
+          "title": "CI/CD: GitHub Actions Quality Gates",
+          "guide": "demos/08-governance/05-cicd-gates/readme.md"
+        },
+        {
+          "title": "Agent Lifecycle: Versions, Quotas & Retirement",
+          "guide": "demos/08-governance/06-agent-lifecycle/readme.md"
+        },
+        {
+          "title": "Responsible AI: Fairness Probes & Audit",
+          "guide": "demos/08-governance/07-responsible-ai/readme.md"
+        }
+      ],
+      "labs": []
+    }
+  ]
+}
