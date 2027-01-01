@@ -8,7 +8,7 @@ using Microsoft.Extensions.Configuration;
 
 // Load configuration
 var builder = new ConfigurationBuilder()
-    .SetBasePath(Directory.GetCurrentDirectory())
+    .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), ".."))
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
 
 IConfiguration configuration = builder.Build();

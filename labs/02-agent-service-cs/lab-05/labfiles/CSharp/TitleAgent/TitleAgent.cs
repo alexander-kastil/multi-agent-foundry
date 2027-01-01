@@ -7,7 +7,7 @@ using Microsoft.Extensions.Configuration;
 var builder = WebApplication.CreateBuilder(args);
 
 // Load configuration
-builder.Configuration.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+builder.Configuration.AddJsonFile(Path.Combine(Directory.GetCurrentDirectory(), "..", "appsettings.json"), optional: false, reloadOnChange: true);
 var config = builder.Configuration.Get<AppConfig>() 
     ?? throw new InvalidOperationException("Failed to load configuration");
 
@@ -33,7 +33,7 @@ var app = builder.Build();
 // Health check endpoint
 app.MapGet("/health", () => "AI Foundry Title Agent is running!");
 
-// TODO: Add A2A endpoints when implementing the full solution
+// Add A2A endpoints
 
 Console.WriteLine($"Title Agent starting on http://{host}:{port}");
 app.Run();

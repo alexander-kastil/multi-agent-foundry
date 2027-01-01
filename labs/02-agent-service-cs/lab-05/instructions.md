@@ -114,7 +114,7 @@ In this task, you create the title agent that helps writers create trendy headli
    ```csharp
    // Add references
    using A2A;
-   using A2A.Server;
+   using A2A.AspNetCore;
    using Azure.AI.Agents.Persistent;
    using Azure.Identity;
    ```
@@ -137,7 +137,7 @@ In this task, you create the title agent that helps writers create trendy headli
 
    ```csharp
    // Create the title agent
-   var agent = await agentsClient.Administration.CreateAgentAsync(
+   PersistentAgent agent = await agentsClient.Administration.CreateAgentAsync(
        model: config.Model,
        name: "title-agent-xxx",
        instructions: """
@@ -188,6 +188,44 @@ In this task, you create the title agent that helps writers create trendy headli
    };
    ```
 
+1. Find the comment **Add A2A endpoints** and add the following code, which answers each message with a run of the title agent:
+
+   ```csharp
+   // Add A2A endpoints
+   var taskManager = new TaskManager
+   {
+       OnAgentCardQuery = (_, _) => Task.FromResult(agentCard),
+       OnMessageReceived = async (message, cancellationToken) =>
+       {
+           PersistentAgentThread thread = await agentsClient.Threads.CreateThreadAsync(cancellationToken: cancellationToken);
+           await agentsClient.Messages.CreateMessageAsync(thread.Id, Azure.AI.Agents.Persistent.MessageRole.User,
+               string.Concat(message.Message.Parts.OfType<TextPart>().Select(p => p.Text)), cancellationToken: cancellationToken);
+           ThreadRun run = await agentsClient.Runs.CreateRunAsync(thread.Id, agent.Id, cancellationToken: cancellationToken);
+           while (run.Status == RunStatus.Queued || run.Status == RunStatus.InProgress)
+           {
+               await Task.Delay(1000, cancellationToken);
+               run = await agentsClient.Runs.GetRunAsync(thread.Id, run.Id, cancellationToken);
+           }
+           var reply = run.LastError?.Message ?? "";
+           await foreach (var entry in agentsClient.Messages.GetMessagesAsync(thread.Id, order: ListSortOrder.Descending, cancellationToken: cancellationToken))
+           {
+               if (entry.Role != Azure.AI.Agents.Persistent.MessageRole.Agent)
+                   continue;
+               reply = string.Concat(entry.ContentItems.OfType<MessageTextContent>().Select(c => c.Text));
+               break;
+           }
+           return new AgentMessage
+           {
+               Role = A2A.MessageRole.Agent,
+               MessageId = Guid.NewGuid().ToString(),
+               Parts = new List<Part> { new TextPart { Text = reply } }
+           };
+       }
+   };
+   app.MapA2A(taskManager, "/");
+   app.MapWellKnownAgentCard(taskManager, "/");
+   ```
+
 1. Save the code file when you have finished.
 
 ### Enable messages between the agents
@@ -214,9 +252,9 @@ In this task, you use the A2A protocol to enable the routing agent to send messa
    var messageId = Guid.NewGuid().ToString();
    var payload = new MessageSendParams
    {
-       Message = new Message
+       Message = new AgentMessage
        {
-           Role = "user",
+           Role = A2A.MessageRole.User,
            Parts = new List<Part> { new TextPart { Text = task } },
            MessageId = messageId
        }
@@ -227,8 +265,7 @@ In this task, you use the A2A protocol to enable the routing agent to send messa
 
    ```csharp
    // Send the message to the remote agent client and await the response
-   var request = new SendMessageRequest { Id = messageId, Params = payload };
-   var response = await client.SendMessageAsync(request);
+   var response = await client.SendMessageAsync(payload);
    ```
 
 1. Save the code file when you have finished.
