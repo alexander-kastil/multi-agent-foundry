@@ -61,12 +61,13 @@ Open a terminal in your chosen environment and navigate to the lab files.
    ```
    python -m venv labenv
    source labenv/bin/activate  # On Windows: labenv\Scripts\activate
-   pip install azure-identity agent-framework
+   pip install -r requirements.txt
    ```
 
-1. Enter the following command to edit the configuration file that has been provided:
+1. Enter the following commands to edit the configuration file that has been provided:
 
    ```
+   cp .env.example .env
    code .env
    ```
 

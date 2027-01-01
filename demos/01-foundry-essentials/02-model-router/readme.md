@@ -87,7 +87,7 @@ Stateless Chat Completions conversations can ask the router to prefer the same m
 
 ## Hands-On Demo
 
-[Compare Model Router Modes and Subsets](./demo-model-router.md) deploys four router deployments (Balanced, Quality, Cost and a subset), sends the same prompts to each, and compares which models served them and at what cost. Every step runs in Python from `model-router-py/` and in C# from `model-router-cs/`.
+[Compare Model Router Modes and Subsets](./demo-model-router.md) deploys four router deployments (Balanced, Quality, Cost and a subset), sends the same prompts to each, and compares which models served them and at what cost. Every step runs in Python from `model-router-py/` and in C# from `model-router-cs/`. [`provision.azcli`](./provision.azcli) creates the deployments and [`deprovision.azcli`](./deprovision.azcli) deletes them.
 
 ## Key Topics
 

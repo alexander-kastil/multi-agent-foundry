@@ -687,11 +687,12 @@ Congratulations! You've successfully built a Remote MCP Server with Azure Functi
 
 ### Deploy to Azure
 
-Follow the deployment guide in the main README.md to deploy your MCP server to Azure:
+Follow the deployment guide in the [README.md](./solution/README.md) to deploy your MCP server to Azure:
 
 ```bash
 # Install Azure Developer CLI if not already installed
 # Then deploy
+cd solution
 azd up
 ```
 

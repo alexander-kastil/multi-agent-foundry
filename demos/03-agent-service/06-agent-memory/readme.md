@@ -139,7 +139,7 @@ Treat `delete_scope` as the building block for a right-to-erasure workflow. Dele
 
 ## Hands-On Demo
 
-[Give an Agent a Memory and Teach It a Routine](demo-agent-memory.md) creates a memory store, writes and searches memories for two users, attaches the store to an agent through the memory search tool, proves scope isolation and removes everything it created. The runnable projects are `agent-memory-py/` (Python) and `agent-memory-cs/` (C#).
+[Give an Agent a Memory and Teach It a Routine](demo-agent-memory.md) creates a memory store, writes and searches memories for two users, attaches the store to an agent through the memory search tool, proves scope isolation and removes everything it created. The runnable projects are `agent-memory-py/` (Python) and `agent-memory-cs/` (C#). [`provision.azcli`](./provision.azcli) assigns the Foundry User role to the project identity and [`deprovision.azcli`](./deprovision.azcli) removes it.
 
 ## Key Topics
 

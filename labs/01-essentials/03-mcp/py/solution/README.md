@@ -8,7 +8,7 @@ If you're looking for this sample in more languages check out the [.NET/C#](http
 
 Below is the architecture diagram for the Remote MCP Server using Azure Functions:
 
-![Architecture Diagram](architecture-diagram.png)
+![Architecture Diagram](../_images/architecture-diagram.png)
 
 ## Prerequisites
 
@@ -147,7 +147,7 @@ You can opt-in to a VNet being used in the sample. To do so, do this before `azd
 azd env set VNET_ENABLED true
 ```
 
-Additionally, [API Management]() can be used for improved security and policies over your MCP Server, and [App Service built-in authentication](https://learn.microsoft.com/azure/app-service/overview-authentication-authorization) can be used to set up your favorite OAuth provider including Entra.
+Additionally, [API Management](https://aka.ms/mcp-remote-apim-auth) can be used for improved security and policies over your MCP Server, and [App Service built-in authentication](https://learn.microsoft.com/azure/app-service/overview-authentication-authorization) can be used to set up your favorite OAuth provider including Entra.
 
 ## Connect to your _remote_ MCP server function app from a client
 

@@ -109,7 +109,7 @@ An attack success rate is a model's judgement of another model's behavior, so it
 
 ## Hands-On Demo
 
-[Monitor a Live Agent With Continuous Evaluation and Red Teaming](demo-continuous-evaluation.md) turns on a continuous evaluation rule, evaluates stored responses and traces, runs a cloud red team against a prompt agent and reviews the flagged attacks. The Python project is `continuous-evaluation-py/`; the C# project `continuous-evaluation-cs/` runs the same steps against the REST API with `HttpClient`.
+[Monitor a Live Agent With Continuous Evaluation and Red Teaming](demo-continuous-evaluation.md) turns on a continuous evaluation rule, evaluates stored responses and traces, runs a cloud red team against a prompt agent and reviews the flagged attacks. The Python project is `continuous-evaluation-py/`; the C# project `continuous-evaluation-cs/` runs the same steps against the REST API with `HttpClient`. [`provision.azcli`](./provision.azcli) assigns the roles the project identity needs, and [`deprovision.azcli`](./deprovision.azcli) removes the two reader roles.
 
 ## Key Topics
 

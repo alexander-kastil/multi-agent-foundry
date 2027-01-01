@@ -152,6 +152,7 @@ Open a terminal in your chosen environment and navigate to the lab files.
    using Azure.AI.Agents.Persistent;
    using Azure.Identity;
    using AgentLab02;
+   using System.Text.Json;
    ```
 
 1. Find the comment **Connect to the Agent client** and add the following code to connect to the Azure AI project using the current Azure credentials.
@@ -216,13 +217,13 @@ Open a terminal in your chosen environment and navigate to the lab files.
            var toolOutputs = new List<ToolOutput>();
            foreach (var toolCall in submitToolOutputsAction.ToolCalls)
            {
-               if (toolCall is FunctionToolCall functionToolCall)
+               if (toolCall is RequiredFunctionToolCall functionToolCall)
                {
                    if (functionToolCall.Name == "submit_support_ticket")
                    {
-                       var args = JsonSerializer.Deserialize<Dictionary<string, string>>(functionToolCall.Arguments);
-                       string emailAddress = args?["emailAddress"] ?? "";
-                       string description = args?["description"] ?? "";
+                       var arguments = JsonSerializer.Deserialize<Dictionary<string, string>>(functionToolCall.Arguments);
+                       string emailAddress = arguments?["emailAddress"] ?? "";
+                       string description = arguments?["description"] ?? "";
                        
                        string result = UserFunctions.SubmitSupportTicket(emailAddress, description);
                        toolOutputs.Add(new ToolOutput(functionToolCall.Id, result));
@@ -230,7 +231,7 @@ Open a terminal in your chosen environment and navigate to the lab files.
                }
            }
            
-           run = await agentsClient.Runs.SubmitToolOutputsAsync(run, toolOutputs);
+           run = await agentsClient.Runs.SubmitToolOutputsToRunAsync(run, toolOutputs);
        }
        
        await Task.Delay(1000);
@@ -345,8 +346,8 @@ Open a terminal in your chosen environment and navigate to the lab files.
 1. The tool should have saved support tickets in the app folder. You can use the `ls` command to check, and then use the `cat` command to view the file contents, like this:
 
    ```bash
-   ls ticket-*.txt
-   cat ticket-<ticket_num>.txt
+   ls bin/Debug/net10.0/ticket-*.txt
+   cat bin/Debug/net10.0/ticket-<ticket_num>.txt
    ```
 
    Replace `<ticket_num>` with the actual ticket number from the output.

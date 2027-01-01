@@ -67,12 +67,13 @@ Open a terminal in your chosen environment and navigate to the lab files.
    ```
    python -m venv labenv
    source labenv/bin/activate  # On Windows: labenv\Scripts\activate
-   pip install azure-identity agent-framework
+   pip install -r requirements.txt
    ```
 
-1. Enter the following command to edit the configuration file that is provided:
+1. Enter the following commands to edit the configuration file that is provided:
 
    ```
+   cp .env.example .env
    code .env
    ```
 
@@ -154,7 +155,7 @@ Now you're ready to create the agents for your multi-agent solution! Let's get s
    """
    ```
 
-1. Under the comment **Build a sequential orchestration**, add the following code to define a sequential orchestration with the agents you defined:
+1. Under the comment **Build sequential orchestration**, add the following code to define a sequential orchestration with the agents you defined:
 
    ```python
    # Build sequential orchestration

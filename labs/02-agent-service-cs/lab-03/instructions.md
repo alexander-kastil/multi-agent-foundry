@@ -191,29 +191,29 @@ Now you're ready to create the agents for your multi-agent solution! Let's get s
 
    > **Note**: Use the same suffix (first three letters of your first name) for this agent name.
 
-   So far, you've created three agents; each of which has a specific role in triaging a support ticket. Now let's create AgentToolDefinition objects for each of these agents so they can be used by other agents.
+   So far, you've created three agents; each of which has a specific role in triaging a support ticket. Now let's create ConnectedAgentToolDefinition objects for each of these agents so they can be used by other agents.
 
 1. Find the comment **Create connected agent tools for the support agents**, and enter the following code:
 
    ```csharp
    // Create connected agent tools for the support agents
-   var priorityAgentTool = new AgentToolDefinition(
-       agentId: priorityAgent.Id,
+   var priorityAgentTool = new ConnectedAgentToolDefinition(new ConnectedAgentDetails(
+       id: priorityAgent.Id,
        name: priorityAgentName,
        description: "Assess the priority of a ticket"
-   );
+   ));
 
-   var teamAgentTool = new AgentToolDefinition(
-       agentId: teamAgent.Id,
+   var teamAgentTool = new ConnectedAgentToolDefinition(new ConnectedAgentDetails(
+       id: teamAgent.Id,
        name: teamAgentName,
        description: "Determines which team should take the ticket"
-   );
+   ));
 
-   var effortAgentTool = new AgentToolDefinition(
-       agentId: effortAgent.Id,
+   var effortAgentTool = new ConnectedAgentToolDefinition(new ConnectedAgentDetails(
+       id: effortAgent.Id,
        name: effortAgentName,
        description: "Determines the effort required to complete the ticket"
-   );
+   ));
    ```
 
    Now you're ready to create a primary agent that will coordinate the ticket triage process, using the connected agents as required.

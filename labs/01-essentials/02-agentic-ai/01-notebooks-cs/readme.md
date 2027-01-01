@@ -4,10 +4,9 @@ This directory contains C# implementations of the agentic AI notebooks using .NE
 
 ## Quick Start
 
-Run the automated setup script:
+Run the automated [setup script](./setup-notebooks.ps1):
 
 ```powershell
-cd labs/01-essentials/02-agentic-ai/01-notebooks-cs
 .\setup-notebooks.ps1
 ```
 
@@ -44,7 +43,7 @@ This script will:
 
 ## Notebooks
 
-### 1. agentic-rag.ipynb
+### 1. [agentic-rag.ipynb](./agentic-rag.ipynb)
 
 **Agentic RAG (Retrieval-Augmented Generation)**
 
@@ -59,7 +58,7 @@ Demonstrates building an agentic RAG system that combines retrieval-augmented ge
 - Multi-step reasoning
 - Adaptive retrieval strategies
 
-### 2. deep-reasoning.ipynb
+### 2. [deep-reasoning.ipynb](./deep-reasoning.ipynb)
 
 **Deep Reasoning with Large Language Models**
 
@@ -75,7 +74,7 @@ Explores advanced reasoning techniques for complex problem-solving with LLMs.
 - Self-Verification and error correction
 - Multi-Agent verification
 
-### 3. react-framework.ipynb
+### 3. [react-framework.ipynb](./react-framework.ipynb)
 
 **ReAct Framework: Reasoning and Acting**
 
@@ -164,7 +163,7 @@ MODEL=gpt-4o
 1. **Open in VS Code**
 
    ```bash
-   code labs/01-essentials/02-agentic-ai/01-notebooks-cs
+   code .
    ```
 
 2. **Open a notebook**

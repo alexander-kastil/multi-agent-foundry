@@ -151,6 +151,8 @@ Anyone with access to the project can read a key stored in a connection, so use 
 
 - [Host an MCP Server on Azure Functions and Call It from a Foundry Agent](./demo-azure-functions.md)
 
+[`provision.azcli`](./provision.azcli) creates the function app, and [`create-connection.azcli`](./create-connection.azcli) stores its key in a project connection.
+
 ## Key Topics
 
 - [Connect an MCP server on Azure Functions to a Foundry Agent Service agent](https://learn.microsoft.com/azure/azure-functions/functions-mcp-foundry-tools)

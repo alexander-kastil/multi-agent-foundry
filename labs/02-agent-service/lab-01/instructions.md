@@ -67,9 +67,10 @@ Open a terminal in your chosen environment and navigate to the lab files.
    pip install -r requirements.txt azure-ai-projects azure-ai-agents
    ```
 
-1. Enter the following command to edit the configuration file that has been provided:
+1. Enter the following commands to edit the configuration file that has been provided:
 
    ```
+   cp .env.example .env
    code .env
    ```
 

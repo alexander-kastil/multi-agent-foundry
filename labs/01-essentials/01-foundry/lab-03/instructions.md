@@ -61,6 +61,7 @@ Now that you have deployed a model, you can use the Foundry and Azure OpenAI SDK
    ```
    rm -r mslearn-ai-foundry -f
    git clone https://github.com/microsoftlearning/mslearn-ai-studio mslearn-ai-foundry
+   git -C mslearn-ai-foundry checkout 738ae76b0a2a2c666446aad406de28ca92e1bebc
    ```
 
    > **Tip**: As you enter commands into the cloudshell, the output may take up a large amount of the screen buffer. You can clear the screen by entering the `cls` command to make it easier to focus on each task.
@@ -132,7 +133,7 @@ Now that you have deployed a model, you can use the Foundry and Azure OpenAI SDK
 
    ```python
    # Get a chat client
-   openai_client = project_client.get_openai_client(api_version="2024-10-21")
+   openai_client = project_client.get_openai_client()
    ```
 
 1. Find the comment **Initialize prompt with system message**, and add the following code to initialize a collection of messages with a system prompt.

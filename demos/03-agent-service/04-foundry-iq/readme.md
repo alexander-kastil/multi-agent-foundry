@@ -138,7 +138,7 @@ When a knowledge source holds permission-protected content, the retrieval engine
 
 ## Hands-On Demo
 
-[Build a Knowledge Base and Connect an Agent to It](demo-foundry-iq.md) indexes two document sets, builds a two-source knowledge base, compares minimal, low and medium reasoning effort on a two-hop question and connects the knowledge base to a Python agent and a C# agent over MCP.
+[Build a Knowledge Base and Connect an Agent to It](demo-foundry-iq.md) indexes two document sets, builds a two-source knowledge base, compares minimal, low and medium reasoning effort on a two-hop question and connects the knowledge base to a Python agent and a C# agent over MCP. [`provision.azcli`](./provision.azcli) creates the Azure AI Search service and assigns the roles.
 
 ## Key Topics
 

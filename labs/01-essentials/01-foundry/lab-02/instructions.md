@@ -87,9 +87,9 @@ Now that you have access to the project with deployed models, you can use the pl
 
 1. View the response. Then, enter the following follow-up query:
 
-   ````
-   Explain your reasoning.    ```
-   ````
+   ```
+   Explain your reasoning.
+   ```
 
 ## Chat with the _Phi-4_ model
 

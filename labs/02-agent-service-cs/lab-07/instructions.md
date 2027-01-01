@@ -47,7 +47,7 @@ You'll use the existing Foundry project that has been pre-configured for this la
 
 The project has several pre-deployed models available for use, including **gpt-4o**, **gpt-4o-mini**, **gpt-4.1-mini**, **gpt-5-mini**, and **text-embedding-ada-002**.
 
-1. Wait for the deployment to complete. Your deployed model will appear under the **Models** section in the Resources view.
+1. Your deployed model will appear under the **Models** section in the Resources view.
 
 ## Create an AI agent with the designer view
 

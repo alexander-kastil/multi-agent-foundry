@@ -39,7 +39,7 @@ Every topic has a Python project. Topics 1 to 8 also have a C# project, because 
 Each project folder is a finished, runnable project with its own `requirements.txt` or `.csproj` and a `.env.example`. Create a virtual environment inside the project, install the pinned requirements and copy `.env.example` to `.env`. Set `PROJECT_ENDPOINT` to your Foundry project endpoint and `MODEL_DEPLOYMENT_NAME` to a chat model deployment such as `gpt-5.4`, and sign in with `az login`.
 
 ```bash
-cd demos/06-hosting/01-hosted-agents/hosted-agents-py
+cd hosted-agents-py
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
 cp .env.example .env

@@ -69,9 +69,10 @@ Open a terminal in your chosen environment and navigate to the lab files.
 
    > **Note:** You can ignore any warning or error messages displayed during the library installation.
 
-1. Enter the following command to edit the configuration file that has been provided:
+1. Enter the following commands to edit the configuration file that has been provided:
 
    ```
+   cp .env.example .env
    code .env
    ```
 

@@ -18,12 +18,6 @@ Run the unified script to create 8 student users, add them to the "pro-code-agen
 .\setup\create-students.ps1
 ```
 
-**Bash:**
-
-```bash
-bash ./setup/create-students.sh
-```
-
 This creates users: student01@yourdomain through student08@yourdomain with password "TiTp4student@", adds them to the group, and grants access to the Azure AI project.
 
 ## Student Login Information
@@ -44,12 +38,6 @@ To remove student accounts after the training:
 
    ```powershell
    .\setup\clean-users.ps1
-   ```
-
-   **Bash:**
-
-   ```bash
-   bash ./setup/clean-users.sh
    ```
 
    This removes the Azure AI Developer role assignments and deletes the user accounts. The "pro-code-agents" group is left intact.

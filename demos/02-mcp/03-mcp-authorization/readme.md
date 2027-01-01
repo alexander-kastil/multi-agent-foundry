@@ -220,6 +220,8 @@ Agent Service accepts only a remote endpoint. Key-based authentication against a
 
 - [Secure an MCP Server with Microsoft Entra ID](./demo-mcp-authorization.md)
 
+[`provision-entra.azcli`](./provision-entra.azcli) creates the app registration, and [`grant-write.azcli`](./grant-write.azcli) lets the Azure CLI request `hr.write` as well.
+
 ## Key Topics
 
 - [Secure a Model Context Protocol (MCP) server with Microsoft Entra ID](https://learn.microsoft.com/entra/agent-id/secure-mcp-server-with-entra-id)

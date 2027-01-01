@@ -109,4 +109,4 @@ Provide both `runFunc` and `runStreamingFunc` when you need to see streaming out
 - [Agent middleware](https://learn.microsoft.com/en-us/agent-framework/agents/middleware/)
 - [Agent hooks](https://learn.microsoft.com/en-us/agent-framework/agents/agent-hooks)
 - [Function tools](https://learn.microsoft.com/en-us/agent-framework/agents/tools/function-tools)
-- [Custom IChatClient middleware](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai#custom-ichatclient-middleware)
+- [Custom IChatClient middleware](https://learn.microsoft.com/en-us/dotnet/ai/ichatclient#custom-ichatclient-middleware)

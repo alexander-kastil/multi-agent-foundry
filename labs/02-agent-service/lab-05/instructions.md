@@ -83,12 +83,13 @@ Open a terminal in your chosen environment and navigate to the lab files.
    ```
    python -m venv labenv
    source labenv/bin/activate  # On Windows: labenv\Scripts\activate
-   pip install -r requirements.txt azure-ai-projects azure-ai-agents a2a-sdk
+   pip install -r requirements.txt azure-ai-projects azure-ai-agents a2a-sdk==0.3.26
    ```
 
-1. Enter the following command to edit the configuration file that has been provided:
+1. Enter the following commands to edit the configuration file that has been provided:
 
    ```
+   cp .env.example .env
    code .env
    ```
 

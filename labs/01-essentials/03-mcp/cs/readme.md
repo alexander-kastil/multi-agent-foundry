@@ -116,10 +116,10 @@ docker run -p 10000:10000 -p 10001:10001 -p 10002:10002 \
 
 #### Option 2: Install Locally (Windows)
 
-Install Azurite using winget:
+Install Azurite using npm:
 
 ```powershell
-winget install Microsoft.Azurite
+npm install -g azurite
 ```
 
 Then start Azurite:
@@ -395,7 +395,7 @@ MCP Inspector is a web-based tool for testing MCP servers. Let's use it to test 
 In a **new terminal window** (keep the Functions host running), install and run MCP Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector node build/index.js
+npx @modelcontextprotocol/inspector
 ```
 
 You'll see output with a URL like:
@@ -595,11 +595,12 @@ Congratulations! You've successfully built a Remote MCP Server with Azure Functi
 
 ### Deploy to Azure
 
-Follow the deployment guide in the main README.md to deploy your MCP server to Azure:
+Follow the deployment guide in the [README.md](https://github.com/Azure-Samples/remote-mcp-functions-dotnet/blob/a72301ead8b0308e363ac9ec156e0e3783f932f4/README.md) to deploy your MCP server to Azure:
 
 ```bash
 # Install Azure Developer CLI if not already installed
 # Then deploy
+cd solution
 azd up
 ```
 

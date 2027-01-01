@@ -140,7 +140,7 @@ Bring your own compute runs the same agents in a container, Kubernetes pod or co
 
 ## Hands-On Demo
 
-[Run an Approval Workflow That Survives a Restart](demo-durable-agents.md) hosts a writer agent in Azure Functions, adds a reviewer approval loop, restarts the host in the middle of the wait, and deploys the same app to Flex Consumption with a Durable Task Scheduler. Python and C# versions are included.
+[Run an Approval Workflow That Survives a Restart](demo-durable-agents.md) hosts a writer agent in Azure Functions, adds a reviewer approval loop, restarts the host in the middle of the wait, and deploys the same app to Flex Consumption with a Durable Task Scheduler. Python and C# versions are included. [`provision.azcli`](./provision.azcli) creates the function app and the scheduler, and [`deprovision.azcli`](./deprovision.azcli) deletes them.
 
 ## Key Topics
 

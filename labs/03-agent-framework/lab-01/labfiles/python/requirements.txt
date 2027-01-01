@@ -1,0 +1,5 @@
+azure-identity
+agent-framework-core==1.0.0b251120
+agent-framework-azure-ai==1.0.0b251120
+azure-ai-projects==2.0.0b2
+mcp[ws]==1.22.0

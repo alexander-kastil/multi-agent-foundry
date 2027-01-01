@@ -165,7 +165,7 @@ When the service returns `pending_safety_checks`, it detected a risk such as pro
 
 ## Hands-On Demo
 
-[Drive a Managed Browser from an Agent](demo-browser-automation.md) provisions a Playwright workspace and a project connection with `provision.azcli`, runs a three-task browsing session in Python and C#, and then probes the Computer Use access gate. The Computer Use loop is not run because the model is gated for the demo subscription.
+[Drive a Managed Browser from an Agent](demo-browser-automation.md) provisions a Playwright workspace and a project connection with [`provision.azcli`](./provision.azcli), runs a three-task browsing session in Python and C#, and then probes the Computer Use access gate. The Computer Use loop is not run because the model is gated for the demo subscription. [`deprovision.azcli`](./deprovision.azcli) deletes the connections and the workspace.
 
 ## Key Topics
 

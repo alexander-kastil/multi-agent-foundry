@@ -103,7 +103,7 @@ The same instrumentation exports anywhere OpenTelemetry does. `ENABLE_CONSOLE_EX
 
 ## Hands-On Demo
 
-[Trace a Multi-Agent Request Across Services](demo-tracing.md) traces a Foundry agent and a two-service orchestration, exports both to the project's Application Insights, follows one trace into the Foundry service spans and queries it with KQL. The finished projects are `tracing-py/` (Python) and `tracing-cs/` (C#, `dotnet run -- agent | distributed | anomaly`).
+[Trace a Multi-Agent Request Across Services](demo-tracing.md) traces a Foundry agent and a two-service orchestration, exports both to the project's Application Insights, follows one trace into the Foundry service spans and queries it with KQL. The finished projects are `tracing-py/` (Python) and `tracing-cs/` (C#, `dotnet run -- agent | distributed | anomaly`). [`provision.azcli`](./provision.azcli) creates the Application Insights resource and connects it to the project, and [`deprovision.azcli`](./deprovision.azcli) removes it again.
 
 ## Key Topics
 
